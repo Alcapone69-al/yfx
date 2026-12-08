@@ -396,7 +396,9 @@ var nav = document.getElementById('nav');
 var hasGsap = !!(window.gsap && window.ScrollTrigger);
 var lenis = null;
 if (hasGsap) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
-if (!reduce && window.Lenis) {
+/* scroll suave só com rato/trackpad; no telemóvel (iPhone incluído) fica o scroll nativo */
+var coarse = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0 && !window.matchMedia('(hover: hover)').matches);
+if (!reduce && !coarse && window.Lenis) {
   lenis = new Lenis({ lerp: 0.14, smoothWheel: true, syncTouch: false });
   if (hasGsap) {
     lenis.on('scroll', ScrollTrigger.update);
@@ -459,8 +461,8 @@ if (window.THREE) {
 if (!renderer) { root.classList.add('no-webgl'); ready(); return; }
 
 var BG = 0x0E1013, AMBER = 0xFFB81C, RUST = 0xC2562E, STEEL = 0x4E6476, BONE = 0xE4DFD4;
-var isTouch = window.matchMedia('(pointer: coarse)').matches;
-var pr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 1.75);
+var isTouch = coarse;
+var pr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 1.75), PR_MIN = isTouch ? 1 : 0.75;
 renderer.setPixelRatio(pr);
 renderer.setClearColor(BG, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -486,9 +488,10 @@ var M = {
 /* texturas de contentor desenhadas em canvas */
 var labelCanvases = [];
 function drawContainer(g, w, h, hex, label){
+  var k = w / 1024;
   g.fillStyle = hex; g.fillRect(0, 0, w, h);
-  for (var x = 0; x < w; x += 18) { g.fillStyle = 'rgba(0,0,0,.17)'; g.fillRect(x, 0, 7, h); g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(x + 8, 0, 3, h); }
-  g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 16; g.strokeRect(8, 8, w - 16, h - 16);
+  for (var x = 0; x < w; x += 18 * k) { g.fillStyle = 'rgba(0,0,0,.17)'; g.fillRect(x, 0, 7 * k, h); g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(x + 8 * k, 0, 3 * k, h); }
+  g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 16 * k; g.strokeRect(8 * k, 8 * k, w - 16 * k, h - 16 * k);
   if (label) {
     g.fillStyle = 'rgba(255,255,255,.93)';
     g.textBaseline = 'alphabetic';
@@ -499,27 +502,33 @@ function drawContainer(g, w, h, hex, label){
   }
 }
 function containerTex(hex, label){
-  var c = document.createElement('canvas'); c.width = 1024; c.height = 424;
+  var c = document.createElement('canvas'); c.width = 640; c.height = 265;
   var g = c.getContext('2d'); drawContainer(g, c.width, c.height, hex, label);
   var t = new THREE.CanvasTexture(c); t.anisotropy = 4;
   if (label) labelCanvases.push({ c: c, g: g, hex: hex, t: t });
   return t;
 }
 function doorTex(hex){
-  var c = document.createElement('canvas'); c.width = 256; c.height = 256; var g = c.getContext('2d');
-  g.fillStyle = hex; g.fillRect(0, 0, 256, 256);
-  for (var x = 0; x < 256; x += 14) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x, 0, 5, 256); }
-  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(124, 8, 8, 240);
-  g.fillStyle = 'rgba(0,0,0,.5)'; [70, 186].forEach(function(xx){ g.fillRect(xx, 10, 6, 236); });
-  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 12; g.strokeRect(6, 6, 244, 244);
+  var c = document.createElement('canvas'); c.width = 128; c.height = 128; var g = c.getContext('2d');
+  g.fillStyle = hex; g.fillRect(0, 0, 128, 128);
+  for (var x = 0; x < 128; x += 7) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x, 0, 2.5, 128); }
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(62, 4, 4, 120);
+  g.fillStyle = 'rgba(0,0,0,.5)'; [35, 93].forEach(function(xx){ g.fillRect(xx, 5, 3, 118); });
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122);
   return new THREE.CanvasTexture(c);
 }
 var CGEO = new THREE.BoxGeometry(5.8, 2.4, 2.4);
+/* contentores da mesma cor partilham texturas e materiais: menos memória e menos envios para a GPU */
+var matCache = {};
 function makeContainer(hex, label){
-  var side = new THREE.MeshStandardMaterial({ map: containerTex(hex, label), roughness: 0.7, metalness: 0.15 });
-  var end = new THREE.MeshStandardMaterial({ map: doorTex(hex), roughness: 0.7, metalness: 0.15 });
-  var top = std(new THREE.Color(hex).multiplyScalar(0.8), 0.8, 0.1);
-  return new THREE.Mesh(CGEO, [end, end, top, top, side, side]);
+  var key = hex + (label ? '+L' : '');
+  if (!matCache[key]) {
+    var side = new THREE.MeshStandardMaterial({ map: containerTex(hex, label), roughness: 0.7, metalness: 0.15 });
+    var end = new THREE.MeshStandardMaterial({ map: doorTex(hex), roughness: 0.7, metalness: 0.15 });
+    var top = std(new THREE.Color(hex).multiplyScalar(0.8), 0.8, 0.1);
+    matCache[key] = [end, end, top, top, side, side];
+  }
+  return new THREE.Mesh(CGEO, matCache[key]);
 }
 
 function box(w, h, d, mat, x, y, z, parent){ var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; }
@@ -743,8 +752,21 @@ function checkPerf(dt, time){
   if (perfDrops >= 3 || time < 2) return;
   perfAcc += dt; perfN++;
   if (perfN < 40) return;
-  if (perfAcc / perfN > 0.026 && pr > 0.75) { pr = Math.max(0.75, pr - 0.25); renderer.setPixelRatio(pr); perfDrops++; }
+  if (perfAcc / perfN > 0.026 && pr > PR_MIN) { pr = Math.max(PR_MIN, pr - 0.25); renderer.setPixelRatio(pr); perfDrops++; }
   perfAcc = 0; perfN = 0;
+}
+/* pré-aquecimento: compila todos os shaders e envia todas as texturas à GPU de uma vez, atrás do ecrã de abertura.
+   Sem isto, cada secção nova (contentores, frota, mapa) travava o scroll na primeira passagem, sobretudo no iPhone. */
+var needWarm = true;
+var matsHidden = [roadMat, dashMat, landMat];
+function warmUp(){
+  var saved = [];
+  scene.traverse(function(o){ saved.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+  var mv = matsHidden.map(function(m){ var v = m.visible; m.visible = true; return v; });
+  try { renderer.compile(scene, camera); renderer.render(scene, camera); } catch (e) {}
+  saved.forEach(function(sv){ sv[0].visible = sv[1]; sv[0].frustumCulled = sv[2]; });
+  matsHidden.forEach(function(m, i){ m.visible = mv[i]; });
+  needWarm = false;
 }
 function setLabel(ct, op){ if (ct.op !== op) { ct.el.style.opacity = op; ct.op = op; } }
 
@@ -869,6 +891,7 @@ function frame(){
     for (var q2 = 0; q2 < cities.length; q2++) setLabel(cities[q2], '0');
   }
 
+  if (needWarm) warmUp();
   renderer.render(scene, camera);
   if (first) { first = false; ready(); }
   requestAnimationFrame(frame);
@@ -878,6 +901,7 @@ function frame(){
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(function(){
     labelCanvases.forEach(function(L){ drawContainer(L.g, L.c.width, L.c.height, L.hex, true); L.t.needsUpdate = true; });
+    needWarm = true;
     measureLabels();
     measure();
   });
