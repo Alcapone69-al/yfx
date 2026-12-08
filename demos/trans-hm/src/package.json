@@ -1,0 +1,16 @@
+{
+  "name": "trans-hm-site",
+  "private": true,
+  "description": "Código-fonte do 3D do site Trans HM (YFX). Compilar: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=../assets/app.js"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "gsap": "3.12.5",
+    "lenis": "1.1.13"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
