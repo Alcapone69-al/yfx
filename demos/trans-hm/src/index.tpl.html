@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Trans HM Lda · Transporte rodoviário de mercadorias</title>
+<meta name="description" content="Trans HM Lda: transporte rodoviário de mercadorias em Moçambique. Carga geral, contentores, materiais de construção e rotas para os países vizinhos. Peça a sua cotação.">
+<meta name="theme-color" content="#070A0F">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/app.js">
+<style>
+/* ============================================================
+   MARCA OFICIAL TRANS HM LDA — azul #0B65B2, cinza #363435, preto.
+   No fundo escuro usa-se o azul claro #3A93E6 (mesmo tom, mais luz).
+   ============================================================ */
+:root{
+  --brand:#0B65B2; --brand-l:#3A93E6; --brand-d:#084F8C; --brand-glow:rgba(58,147,230,.55);
+  --bg:#070A0F; --bg2:#0B1019; --ink:#F2F5F9; --mute:#9AA6B4; --line:rgba(255,255,255,.09);
+  --panel:rgba(9,13,20,.64); --amber:#F2B632;
+  --wrap:1240px; --pad:clamp(20px,5vw,60px);
+}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(assets/fonts/archivo.woff2) format("woff2-variations"),url(assets/fonts/archivo.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(assets/fonts/archivo-ext.woff2) format("woff2-variations"),url(assets/fonts/archivo-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:115%;letter-spacing:-.02em;line-height:1.03}
+p{margin:0}
+::selection{background:var(--brand);color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;font-stretch:125%;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-l)}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--brand-l),var(--brand))}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:16px 26px;border-radius:999px;font:700 .95rem/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:1.5px solid transparent;cursor:pointer;overflow:hidden;transition:transform .2s,background .25s,color .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-brand{background:linear-gradient(135deg,#1C7FD6,var(--brand) 55%,var(--brand-d));color:#fff;box-shadow:0 12px 34px -12px var(--brand-glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn-brand:hover::after{transform:translateX(120%)}
+.btn-brand:hover{box-shadow:0 16px 42px -10px rgba(58,147,230,.85),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-ghost{border-color:rgba(255,255,255,.26);color:var(--ink);background:rgba(255,255,255,.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--brand-l);outline-offset:3px}
+
+/* ---------- 3D ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(7,10,15,.86) 0%,rgba(7,10,15,.55) 32%,rgba(7,10,15,0) 58%),
+  linear-gradient(0deg,rgba(7,10,15,.6) 0%,rgba(7,10,15,0) 26%);transition:opacity .6s}
+.no-gl #gl,.no-gl .shade{display:none}
+.fallback{display:none}
+.no-gl .fallback{display:block;position:fixed;inset:0;z-index:0;background:
+  radial-gradient(70% 60% at 72% 45%,rgba(11,101,178,.32),transparent 62%),
+  radial-gradient(60% 50% at 18% 85%,rgba(255,255,255,.05),transparent 60%),var(--bg)}
+.no-gl .fallback img{position:absolute;right:5vw;top:50%;width:min(40vw,560px);transform:translateY(-50%)}
+@media (max-width:860px){.no-gl .fallback img{top:13%;right:50%;width:84vw;transform:translateX(50%)}}
+
+/* ---------- abertura: logótipo animado ---------- */
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 50%,#0d1626,var(--bg) 70%);transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .box{display:grid;justify-items:center;gap:30px;width:min(78vw,520px)}
+#loader svg{width:100%;height:auto;overflow:visible}
+.lg-blue{clip-path:inset(0 100% 0 0);animation:wipe 1.25s cubic-bezier(.65,0,.25,1) .15s forwards}
+.lg-road{clip-path:inset(0 100% 0 0);animation:wipe 1.1s cubic-bezier(.65,0,.25,1) .55s forwards}
+.lg-text{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.lg-hm{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) .95s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{to{opacity:1;transform:none}}
+#loader .bar{width:200px;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-l));transition:width .35s}
+#loader small{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);font-stretch:125%}
+
+/* ---------- menu ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(7,10,15,.74);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.nav .logo img{height:66px;width:auto}
+.nav nav{display:flex;align-items:center;gap:28px}
+.nav nav a{font-size:.9rem;font-weight:600;text-decoration:none;color:var(--mute);transition:color .2s}
+.nav nav a:hover{color:#fff}
+.nav nav a.btn{color:#fff;padding:12px 20px;font-size:.86rem}
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;place-items:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:21;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--brand-l))}
+
+/* ---------- secções ---------- */
+main{position:relative;z-index:2}
+.sec{min-height:115vh;display:flex;align-items:center;padding:120px 0}
+.sec .wrap{width:100%}
+.panel{max-width:560px}
+.sec.right .panel{margin-left:auto}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3.2vw,42px);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 30px 80px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05)}
+.sec h2{font-size:clamp(2rem,4.2vw,3.3rem);margin:16px 0 18px}
+.lead{font-size:1.08rem;color:#d0d8e2;max-width:54ch}
+.hero{min-height:100vh;min-height:100svh;padding-top:110px}
+.hero .panel{max-width:610px}
+.hero h1{font-size:clamp(2.5rem,5.1vw,4.6rem);margin:20px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand-l),#a9d3ff 55%,var(--brand-l));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.15rem}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font-size:.8rem;font-weight:600;color:#cfd7e1;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-stretch:125%}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--brand-l),transparent);animation:drop 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* faixa de serviços em movimento */
+.marquee{position:relative;z-index:2;overflow:hidden;border-block:1px solid var(--line);background:rgba(7,10,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px 0}
+.marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(1.05rem,2vw,1.5rem);font-weight:800;font-stretch:120%;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#dfe6ee}
+.marquee span b{width:9px;height:9px;border-radius:50%;background:var(--brand-l);box-shadow:0 0 14px var(--brand-glow)}
+.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(223,230,238,.55)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.card{position:relative;padding:20px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid var(--line);transition:border-color .25s,background .25s,transform .25s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(240px 120px at var(--mx,50%) var(--my,0%),rgba(58,147,230,.22),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(58,147,230,.5);transform:translateY(-2px)}
+.card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(58,147,230,.25),rgba(11,101,178,.12));color:var(--brand-l);margin-bottom:14px}
+.card .ic svg{width:22px;height:22px}
+.card h3{font-size:1.04rem;font-stretch:110%;letter-spacing:-.01em;margin-bottom:6px}
+.card p{font-size:.9rem;color:var(--mute);line-height:1.5}
+.card a{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--brand-l);text-decoration:none}
+
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-stretch:125%;font-size:1.25rem;color:var(--brand-l);line-height:1.3}
+.steps b{display:block;font-size:1rem;margin-bottom:3px}
+.steps span{font-size:.9rem;color:var(--mute)}
+
+/* rotas */
+.rotas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(20px,4vw,60px);align-items:center}
+.rotas .panel{max-width:520px}
+.corr{display:grid;gap:10px;margin-top:24px}
+.corr div{display:flex;gap:14px;align-items:baseline;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.corr b{font-size:.98rem;white-space:nowrap}
+.corr span{font-size:.88rem;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:.8rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:-1px}
+.legend i.b{border-radius:2px;transform:rotate(45deg);background:none;border:2px solid var(--amber)}
+.mapcard{padding:10px;border-radius:30px}
+.map{width:100%;height:auto;border-radius:22px}
+.map .nei{fill:#0c1522;stroke:#1b3655;stroke-width:1}
+.map .moz{fill:url(#mz);stroke:var(--brand-l);stroke-width:1.6}
+.map .cl{fill:#4e6b8c;font:600 11.5px Archivo,sans-serif;letter-spacing:.14em;text-anchor:middle;text-transform:uppercase}
+.map .rt{fill:none;stroke:var(--brand-l);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}
+.map .bd rect{fill:#0b0f15;stroke:var(--amber);stroke-width:2}
+.map .bd text{fill:var(--amber);font:700 11px Archivo,sans-serif;text-anchor:end}
+.map .city .dot{fill:#fff}
+.map .city .pulse{fill:rgba(58,147,230,.45);transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.map .city text{fill:#eef3f9;font:700 13px Archivo,sans-serif}
+.map .city.big text{font-size:14.5px}
+.map .trk{fill:#fff;filter:url(#glow)}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+
+.points{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:26px}
+.points div{padding-top:16px;border-top:2px solid rgba(58,147,230,.6)}
+.points b{display:block;font-size:1.02rem;font-stretch:110%;margin-bottom:4px}
+.points span{font-size:.9rem;color:var(--mute);line-height:1.5}
+
+/* cotação */
+#cotacao .panel{max-width:640px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.f{display:grid;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{width:100%;font:500 1rem/1.4 Archivo,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA6B4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+select option{color:#111}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand-l);background:rgba(58,147,230,.07);box-shadow:0 0 0 4px rgba(58,147,230,.15)}
+input::placeholder,textarea::placeholder{color:#6c7785}
+input[type=date]{color-scheme:dark}
+.f-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+#f-note{font-size:.86rem;color:var(--mute)}
+#f-note.err{color:#ff9b8a}
+
+/* chamada final */
+.final{position:relative;z-index:2;padding:clamp(90px,14vw,170px) 0;text-align:center;overflow:hidden;background:radial-gradient(60% 80% at 50% 100%,rgba(11,101,178,.45),transparent 70%),linear-gradient(180deg,rgba(7,10,15,0),#070A0F 40%)}
+.final h2{font-size:clamp(2.2rem,6vw,5rem);font-stretch:120%;margin:18px auto 20px;max-width:14ch}
+.final .lead{margin:0 auto;text-align:center}
+.final .ctas{justify-content:center}
+.final .road{position:absolute;left:0;right:0;bottom:46px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 60px,transparent 60px 120px);animation:lane 1.2s linear infinite;opacity:.4}
+@keyframes lane{to{background-position:-120px 0}}
+
+footer{position:relative;z-index:2;background:#05070B;border-top:1px solid var(--line);padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+footer img{height:86px;width:auto}
+footer .links{display:flex;gap:22px;flex-wrap:wrap}
+footer .links a{font-size:.88rem;color:var(--mute);text-decoration:none}
+footer .links a:hover{color:#fff}
+footer p{font-size:.86rem;color:var(--mute)}
+footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:22px;margin-top:4px}
+
+.reveal{opacity:0;transform:translateY(26px)}
+.no-js .reveal,.reduced .reveal{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .rotas .wrap{grid-template-columns:1fr}
+  .rotas .panel{max-width:none}
+  .mapcard{max-width:480px;width:100%;margin:0 auto}
+}
+@media (max-width:860px){
+  .nav nav{display:none}
+  .nav nav.open{display:flex;position:fixed;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:6px;padding:14px;background:rgba(7,10,15,.95);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .nav nav.open a{padding:12px 10px;font-size:1rem}
+  .nav nav.open .btn{margin-top:6px}
+  .menu-btn{display:grid}
+  .nav .wrap{height:76px}
+  .nav .logo img{height:50px}
+  .shade{background:linear-gradient(0deg,rgba(7,10,15,.9) 0%,rgba(7,10,15,.55) 36%,rgba(7,10,15,0) 60%)}
+  .sec{min-height:125vh;align-items:flex-end;padding:90px 0 60px}
+  .hero{min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:80px}
+  .hero .lead{font-size:1.02rem}
+  .hero .chips{display:none}
+  .hero h1{margin:14px 0 14px}
+  .panel{max-width:none}
+  .sec.right .panel{margin-left:0}
+  .cards,.points{grid-template-columns:1fr}
+  .cards{gap:10px}
+  .card{padding:16px;display:grid;grid-template-columns:42px 1fr;gap:4px 14px}
+  .card .ic{margin:0;grid-row:span 3}
+  form{grid-template-columns:1fr}
+  .scroll-hint{display:none}
+  #cotacao,.rotas{align-items:flex-start;padding-top:110px}
+  #cotacao .glass{background:rgba(9,13,20,.88)}
+  .corr div{flex-direction:column;gap:2px}
+  footer img{height:70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lg-blue,.lg-road{clip-path:none}.lg-text,.lg-hm{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js')</script>
+
+<div id="loader" role="status" aria-label="A carregar">
+  <div class="box">
+    {{LOADER_LOGO}}
+    <div class="bar"><i id="load-bar"></i></div>
+    <small>Transporte rodoviário de mercadorias</small>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="fallback" aria-hidden="true"><img src="assets/logo-branco.svg" alt=""></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Trans HM Lda, início"><img src="assets/logo-branco.svg" alt="Trans HM Lda" width="1032" height="466"></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#rotas">Rotas</a>
+      <a href="#estrada">Como trabalhamos</a>
+      <a class="btn btn-brand" href="#cotacao">Pedir cotação</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="sec hero" id="inicio" data-cam="hero">
+    <div class="wrap">
+      <div class="panel">
+        <span class="eyebrow reveal">Trans HM Lda · Moçambique</span>
+        <h1 class="reveal">A sua carga, <em>no destino certo.</em></h1>
+        <p class="lead reveal">Transporte rodoviário de mercadorias com camiões preparados, motoristas experientes e acompanhamento em cada viagem, do carregamento à entrega.</p>
+        <div class="ctas reveal">
+          <a class="btn btn-brand" href="#cotacao">Pedir cotação
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#servicos">Os nossos serviços</a>
+        </div>
+        <div class="chips reveal"><span class="chip">Carga geral</span><span class="chip">Contentores 20' e 40'</span><span class="chip">Materiais de construção</span><span class="chip">Rotas regionais</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Descer<i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track">{{MARQUEE}}{{MARQUEE}}</div></div>
+
+  <section class="sec right" id="sobre" data-cam="side">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Quem somos</span>
+        <h2 class="reveal">Cada carga tratada como se fosse nossa.</h2>
+        <p class="lead reveal">A Trans HM Lda é uma transportadora moçambicana de carga rodoviária. Planeamos a rota, cumprimos o prazo combinado e mantemos o cliente informado em cada etapa da viagem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicos" data-cam="detail">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Serviços</span>
+        <h2 class="reveal">O que transportamos.</h2>
+        <div class="cards reveal">
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg></div>
+            <h3>Carga geral</h3><p>Paletes, caixas e mercadoria diversa, bem amarrada e protegida.</p><a href="#cotacao" data-carga="Carga geral">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6.5 9v6M10 9v6M13.5 9v6M17 9v6"/></svg></div>
+            <h3>Contentores</h3><p>Contentores de 20' e 40', de e para o porto.</p><a href="#cotacao" data-carga="Contentor">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-6h6v6"/></svg></div>
+            <h3>Materiais de construção</h3><p>Cimento, ferro, blocos e granel para obras e armazéns.</p><a href="#cotacao" data-carga="Materiais de construção">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></div>
+            <h3>Rotas nacionais e regionais</h3><p>Viagens dentro de Moçambique e para os países vizinhos.</p><a href="#cotacao" data-carga="Rota regional">Pedir cotação →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estrada" data-cam="road">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Como trabalhamos</span>
+        <h2 class="reveal">Da cotação à entrega, sem surpresas.</h2>
+        <ol class="steps reveal">
+          <li><div><b>Pede a cotação</b><span>Diga-nos a carga, a origem, o destino e a data.</span></div></li>
+          <li><div><b>Confirmamos preço e data</b><span>Recebe um valor claro, sem custos escondidos.</span></div></li>
+          <li><div><b>Carregamos e seguimos viagem</b><span>Carga amarrada, documentação em ordem e contacto direto durante a viagem.</span></div></li>
+          <li><div><b>Entrega com comprovativo</b><span>A carga chega ao destino e recebe a confirmação da entrega.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rotas" id="rotas" data-cam="aerial">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Rotas</span>
+        <h2 class="reveal">Moçambique de norte a sul.</h2>
+        <p class="lead reveal">Ligamos os principais corredores do país e as fronteiras com os países vizinhos.</p>
+        <div class="corr reveal">
+          <div><b>Corredor de Maputo</b><span>Maputo · Ressano Garcia · África do Sul</span></div>
+          <div><b>Corredor da Beira</b><span>Beira · Chimoio · Tete · Zimbabwe e Malawi</span></div>
+          <div><b>Corredor de Nacala</b><span>Nampula · Nacala · Pemba · Malawi</span></div>
+        </div>
+        <div class="legend reveal"><span><i></i>Cidades</span><span><i class="b"></i>Fronteiras</span></div>
+      </div>
+      <div class="glass mapcard reveal">{{MAP_SVG}}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="porque" data-cam="wheels">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Porquê a Trans HM</span>
+        <h2 class="reveal">Compromisso em cada quilómetro.</h2>
+        <div class="points reveal">
+          <div><b>Pontualidade</b><span>Cumprimos as datas de carregamento e de entrega combinadas.</span></div>
+          <div><b>Carga protegida</b><span>Amarração correta e camiões revistos antes de cada viagem.</span></div>
+          <div><b>Contacto direto</b><span>Sabe sempre onde está a sua carga e com quem falar.</span></div>
+          <div><b>Preço justo</b><span>Cotações claras, por viagem, adaptadas à sua carga.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cotacao" data-cam="rear">
+    <div class="wrap">
+      <div class="panel glass">
+        <span class="eyebrow reveal">Cotação</span>
+        <h2 class="reveal">Peça já a sua cotação.</h2>
+        <p class="lead reveal">Preencha os dados da carga. A mensagem abre no WhatsApp, pronta a enviar.</p>
+        <form id="quote" class="reveal" novalidate>
+          <div class="f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="O seu nome" required></div>
+          <div class="f"><label for="f-empresa">Empresa (opcional)</label><input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa"></div>
+          <div class="f"><label for="f-carga">Tipo de carga</label>
+            <select id="f-carga" name="carga" required>
+              <option value="">Escolha…</option>
+              <option>Carga geral</option><option>Contentor</option><option>Materiais de construção</option><option>Carga a granel</option><option>Rota regional</option><option>Outra</option>
+            </select></div>
+          <div class="f"><label for="f-data">Data pretendida</label><input id="f-data" name="data" type="date"></div>
+          <div class="f"><label for="f-origem">Origem</label><input id="f-origem" name="origem" placeholder="Ex.: Maputo" required></div>
+          <div class="f"><label for="f-destino">Destino</label><input id="f-destino" name="destino" placeholder="Ex.: Beira" required></div>
+          <div class="f full"><label for="f-peso">Peso ou volume aproximado</label><input id="f-peso" name="peso" placeholder="Ex.: 30 toneladas, 1 contentor de 40'"></div>
+          <div class="f full"><label for="f-obs">Observações</label><textarea id="f-obs" name="obs" placeholder="Detalhes da carga, horários, contactos…"></textarea></div>
+          <div class="f-actions">
+            <button class="btn btn-brand" type="submit">Enviar pelo WhatsApp
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm5.82 14.06c-.24.68-1.41 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.76-1.09-4.5-3.91-4.64-4.09-.13-.18-1.1-1.47-1.1-2.81 0-1.33.7-1.99.95-2.26.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.24.55.79 1.89.86 2.03.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.14-.28.28-.12.55.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg></button>
+            <span id="f-note" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow reveal">Trans HM Lda</span>
+    <h2 class="reveal">Pronto para mover a sua carga?</h2>
+    <p class="lead reveal">Diga-nos o que precisa de transportar e respondemos com uma cotação clara.</p>
+    <div class="ctas reveal">
+      <a class="btn btn-brand" href="#cotacao">Pedir cotação</a>
+      <a class="btn btn-ghost" href="#rotas">Ver rotas</a>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-branco.svg" alt="Trans HM Lda" width="1032" height="466" loading="lazy">
+    <div class="links"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#rotas">Rotas</a><a href="#estrada">Como trabalhamos</a><a href="#cotacao">Cotação</a></div>
+    <div class="credit"><p>© <span id="yr">2026</span> Trans HM Lda · Transporte rodoviário de mercadorias</p><p>Proposta de site preparada pela YFX</p></div>
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
