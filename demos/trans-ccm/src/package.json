@@ -1,0 +1,17 @@
+{
+  "name": "trans-ccm-site",
+  "private": true,
+  "description": "Código-fonte do site Trans CCM (YFX). Na pasta acima de src: python3 src/build.py",
+  "dependencies": {
+    "three": "0.187.0",
+    "gsap": "3.12.5",
+    "lenis": "1.1.13",
+    "world-atlas": "2.0.2",
+    "topojson-client": "3.1.0",
+    "d3-geo": "3.1.2",
+    "@fontsource-variable/saira": "5.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

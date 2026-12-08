@@ -1,0 +1,15 @@
+{
+  "_nota": "Dados do site da Trans CCM. Lidos das portas dos camiões (fotos de 8 Dez 2026). Depois de editar: python3 src/build.py",
+  "whatsapp": "258870731213",
+  "telefones": ["87 07 31 213", "87 30 69 190"],
+  "endereco": "Av. da Matola, n.º 1078, R/C · Maputo",
+  "nuit": "400 209 588",
+  "fotos": [
+    {"ficheiro": "cavalo-lateral", "legenda": "Freightliner da Trans CCM com carga coberta", "en": "Trans CCM Freightliner with covered cargo"},
+    {"ficheiro": "frota-tres", "legenda": "Três cavalos mecânicos no parque", "en": "Three tractor units in the yard"},
+    {"ficheiro": "grua-tanque", "legenda": "Tanque a ser colocado no reboque com grua", "en": "A tank being craned onto the trailer"},
+    {"ficheiro": "paletes", "legenda": "Semi-reboque carregado com paletes", "en": "Semi-trailer loaded with pallets"},
+    {"ficheiro": "ligeiro-caixas", "legenda": "Camião ligeiro com caixas de equipamento", "en": "Light truck with equipment crates"},
+    {"ficheiro": "tanques-estrada", "legenda": "Tanques industriais prontos para a viagem", "en": "Industrial tanks ready for the trip"}
+  ]
+}

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Trans CCM · Transporte rodoviário de carga · Maputo</title>
+<meta name="description" content="Trans CCM: transporte rodoviário de carga a partir de Maputo, com cavalos mecânicos Freightliner e semi-reboques de plataforma. Rotas para Beira, Chimoio, Nampula e Pemba.">
+<meta name="theme-color" content="#ffffff">
+<meta name="x-whatsapp" content="{{WA}}">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/saira-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/app.js">
+<style>
+/* ============================================================
+   MARCA TRANS CCM — azul do logótipo #0000FE, anel branco e cinzento (#E6E6E8) do autocolante,
+   letra larga e rápida (Saira expandida). Fundo branco como o do logótipo.
+   Cores secundárias tiradas das fotos da frota: céu azul e terra vermelha.
+   ============================================================ */
+:root{
+  --blue:#0000FE; --blue-d:#0000B4; --blue-l:#5F5FFE; --ring:#E6E6E8;
+  --ink:#0B0D1A; --mute:#565E77; --line:#E3E6EE; --bg:#FFFFFF; --bg2:#F4F6FB; --earth:#B5643F; --earth-d:#8C4A2C;
+  --panel:rgba(255,255,255,.9);
+  --wrap:1240px; --pad:clamp(18px,5vw,60px);
+}
+@font-face{font-family:Saira;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:50% 125%;
+  src:url(assets/fonts/saira.woff2) format("woff2-variations"),url(assets/fonts/saira.woff2) format("woff2")}
+@font-face{font-family:Saira;font-style:italic;font-display:swap;font-weight:100 900;font-stretch:50% 125%;
+  src:url(assets/fonts/saira-italic.woff2) format("woff2-variations"),url(assets/fonts/saira-italic.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.6 Saira,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:850;font-style:italic;font-stretch:125%;letter-spacing:-.015em;line-height:1.02}
+p{margin:0}
+::selection{background:var(--blue);color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+/* traços de velocidade, como no "T" do logótipo */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.76rem;font-weight:800;font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:46px;height:5px;background:repeating-linear-gradient(90deg,var(--blue) 0 9px,transparent 9px 13px);border-radius:1px}
+.lead{font-size:clamp(1.02rem,1.25vw,1.15rem);color:var(--mute);line-height:1.6}
+/* botões com o anel branco + cinzento do autocolante */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:15px 26px;border-radius:14px;font:800 .95rem/1 Saira,sans-serif;font-stretch:118%;font-style:italic;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring),0 14px 30px -12px rgba(0,0,254,.55)}
+.btn-blue:hover{background:#1414ff;box-shadow:0 0 0 3px #fff,0 0 0 5px #cfd2d9,0 18px 36px -12px rgba(0,0,254,.7)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ring)}
+.btn-line:hover{box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---------- 3D ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.no-gl #gl{display:none}
+.fallback{display:none}
+.no-gl .fallback{display:block;position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#cfe6ff,#fff 55%),#fff}
+.no-gl .fallback img{position:absolute;right:0;bottom:0;width:min(70vw,900px);opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+
+/* ---------- abertura: o autocolante cola-se ao ecrã ---------- */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;transition:opacity .7s .1s,visibility 0s .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .stk{width:min(560px,78vw);animation:slap 1s cubic-bezier(.2,1.5,.35,1) both .15s}
+#loader .stk svg{width:100%;height:auto;overflow:visible}
+@keyframes slap{0%{transform:scale(1.5) rotate(-8deg);opacity:0;filter:blur(6px)}55%{opacity:1;filter:blur(0)}100%{transform:none;opacity:1}}
+#loader .road{width:min(560px,78vw);height:6px;margin-top:26px;border-radius:4px;background:repeating-linear-gradient(90deg,#e6e6e8 0 26px,transparent 26px 38px);overflow:hidden;position:relative}
+#loader .road i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--blue) 0 26px,transparent 26px 38px);transition:width .35s}
+#loader .in{display:grid;justify-items:center}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .35s,box-shadow .35s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:18px}
+.nav.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:44px;width:auto}
+.links{display:flex;align-items:center;gap:4px}
+.links a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;font-stretch:110%;color:var(--ink)}
+.links a:hover{color:var(--blue)}
+.links .btn{margin-left:8px;padding:12px 20px}
+.lang{margin-left:6px;padding:9px 12px;border-radius:10px;border:2px solid var(--ring);background:#fff;font:800 .78rem/1 Saira,sans-serif;font-stretch:120%;letter-spacing:.06em;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--blue);color:var(--blue)}
+#menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--ring);background:#fff;cursor:pointer;place-items:center}
+#menu-btn span,#menu-btn span::before,#menu-btn span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);position:relative;content:"";transition:transform .3s}
+#menu-btn span::before{position:absolute;top:-6px}#menu-btn span::after{position:absolute;top:6px}
+#menu-btn[aria-expanded=true] span{background:transparent}
+#menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+#menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:41;background:repeating-linear-gradient(90deg,var(--blue) 0 22px,transparent 22px 28px)}
+
+/* ---------- marco quilométrico (acompanha a viagem Maputo → Pemba ao fazer scroll) ---------- */
+.km{position:fixed;right:clamp(14px,2.4vw,34px);bottom:clamp(14px,3vh,34px);z-index:30;width:118px;border-radius:16px 16px 8px 8px;background:#fbfbf8;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring),0 18px 40px -16px rgba(11,13,26,.45);overflow:hidden;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.km.on{opacity:1;transform:none}
+.km .cap{background:#c8231c;color:#fff;font:850 .74rem/1 Saira,sans-serif;font-stretch:125%;letter-spacing:.12em;padding:8px 0 7px}
+.km b{display:block;font:850 1.9rem/1 Saira,sans-serif;font-stretch:115%;font-style:italic;padding:10px 6px 2px;font-variant-numeric:tabular-nums}
+.km small{display:block;font-size:.66rem;font-weight:700;color:var(--mute);line-height:1.25;padding:2px 8px 10px;min-height:30px}
+
+/* ---------- secções ---------- */
+main{position:relative;z-index:2}
+.sec{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 90px}
+.sec .wrap{width:100%}
+.card{position:relative;background:var(--panel);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:26px;padding:clamp(24px,3.2vw,44px);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(230,230,232,.85),0 30px 70px -34px rgba(11,13,26,.4)}
+.card h2{font-size:clamp(2rem,3.6vw,3.2rem);margin:14px 0 16px}
+.reveal{opacity:0;transform:translateY(22px)}
+.reduced .reveal,.no-js .reveal{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100vh;align-items:flex-end;padding-bottom:clamp(40px,9vh,96px)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 85% at 0% 100%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.78) 34%,rgba(255,255,255,0) 64%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.6rem,4.6vw,4.4rem);max-width:12ch;margin:16px 0 18px;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero .lead{max-width:540px;color:#3a415a}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 2px var(--ring);font-weight:750;font-size:.84rem;font-stretch:110%}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(0,0,254,.15)}
+.scroll-cue{position:absolute;right:var(--pad);bottom:-4px;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl;display:flex;gap:10px;align-items:center}
+.scroll-cue::after{content:"";width:2px;height:56px;background:linear-gradient(var(--blue),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* rotas */
+.rotas .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:40px;align-items:center}
+.rt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 14px;padding:5px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 2px var(--ring)}
+.rt-tabs button{padding:12px 10px;border:0;border-radius:12px;background:none;font:850 .95rem/1.15 Saira,sans-serif;font-stretch:115%;font-style:italic;color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.rt-tabs button small{display:block;font-style:normal;font-weight:600;font-size:.74rem;font-stretch:100%;margin-top:3px;opacity:.8}
+.rt-tabs button[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,254,.6)}
+.dests{display:grid;gap:10px}
+.dest-b{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--ring);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.dest-b:hover{transform:translateX(3px)}
+.dest-b[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--blue)}
+.dest-b .pin{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--bg2);color:var(--blue)}
+.dest-b[aria-pressed=true] .pin{background:var(--blue);color:#fff}
+.dest-b .pin svg{width:20px;height:20px}
+.dest-b b{display:block;font-size:1.06rem;font-weight:850;font-stretch:115%;font-style:italic}
+.dest-b span{display:block;font-size:.84rem;color:var(--mute);line-height:1.35}
+.dest-b em{font-style:normal;font-weight:850;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:14px;font-size:.8rem;color:var(--mute)}
+.map-box{position:relative;justify-self:end;width:min(100%,460px)}
+.map{width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring),0 30px 70px -30px rgba(11,13,26,.45)}
+.map .nei{fill:#f4f6fb;stroke:#d5dcec;stroke-width:1}
+.map .moz{fill:#fff;stroke:#b9c3dd;stroke-width:1.2}
+.map .cl{font:650 11px Saira,sans-serif;fill:#8f9ab3;text-anchor:middle;letter-spacing:.08em;text-transform:uppercase}
+.map .sea{font:italic 650 13px Saira,sans-serif;fill:#8aa3e0;text-anchor:middle}
+.map .seg-bg{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round}
+.map .seg{fill:none;stroke:#c7cbe0;stroke-width:4;stroke-linecap:round;transition:stroke .4s}
+.map .seg.on{stroke:var(--blue)}
+.map .trip{fill:none;stroke:none}
+.map .town circle{fill:#fff;stroke:#7b86a6;stroke-width:1.4}
+.map .town text{font:600 10.5px Saira,sans-serif;fill:#5d6784;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.map .dest .halo{fill:rgba(0,0,254,.12);transition:opacity .4s}
+.map .dest .dot{fill:#9aa1bd;stroke:#fff;stroke-width:2.5;transition:fill .4s}
+.map .dest.on .dot,.map .dest.origin .dot{fill:var(--blue)}
+.map .dest:not(.on):not(.origin) .halo{opacity:0}
+.map .dest text{font:850 15px Saira,sans-serif;font-style:italic;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.map .dest.goal .halo{animation:halo 1.6s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.map .mt-halo{fill:rgba(0,0,254,.18)}.map .mt-dot{fill:var(--blue)}
+.trip-read{position:absolute;left:18px;bottom:18px;display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px var(--ring),0 12px 26px -14px rgba(11,13,26,.5)}
+.trip-read b{font:850 1.5rem/1 Saira,sans-serif;font-style:italic;font-stretch:115%;color:var(--blue);font-variant-numeric:tabular-nums}
+.trip-read span{font-size:.8rem;font-weight:700;color:var(--mute)}
+
+/* carga */
+.carga{min-height:92vh}
+.carga .card{max-width:520px}
+.carga .step-n{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--blue);color:#fff;font:850 1.2rem/1 Saira,sans-serif;font-style:italic;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring);margin-bottom:16px}
+.carga h3{font-size:clamp(1.7rem,2.8vw,2.4rem);margin-bottom:12px}
+.carga .ph{margin-top:20px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 0 0 2px var(--ring)}
+.carga .ph img{width:100%;height:100%;object-fit:cover}
+.carga-head{min-height:62vh}
+.carga-head .card{max-width:560px}
+
+/* frota */
+.frota .card{max-width:560px}
+.facts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--ring)}
+.facts .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--blue)}
+.facts .ic svg{width:22px;height:22px}
+.facts b{display:block;font-weight:850;font-stretch:112%;font-size:.98rem}
+.facts span{display:block;font-size:.85rem;color:var(--mute);line-height:1.4}
+.galeria{position:relative;z-index:2;background:var(--bg);padding:110px 0;box-shadow:0 -30px 60px -20px rgba(255,255,255,1)}
+.galeria::before{content:"";position:absolute;left:0;right:0;top:-120px;height:120px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 50px;margin-bottom:34px}
+.gal-head h2{font-size:clamp(2rem,3.6vw,3.2rem);margin-top:14px}
+.gal-head .lead{max-width:460px}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(130px,15vw,210px);gap:14px}
+.gallery figure{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 2px var(--ring);cursor:zoom-in}
+.gallery figure:nth-child(1){grid-column:span 7;grid-row:span 2}
+.gallery figure:nth-child(2){grid-column:span 5;grid-row:span 2}
+.gallery figure:nth-child(3){grid-column:span 4;grid-row:span 2}
+.gallery figure:nth-child(4){grid-column:span 4;grid-row:span 2}
+.gallery figure:nth-child(5){grid-column:span 4;grid-row:span 2}
+.gallery figure:nth-child(6){grid-column:span 12;grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.045)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:inline-flex;width:fit-content;max-width:calc(100% - 24px);padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.92);font-size:.8rem;font-weight:700;line-height:1.3}
+.lightbox{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:64px 1fr 64px;align-items:center;background:rgba(244,246,251,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;display:grid;justify-items:center;gap:12px}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:16px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring),0 30px 60px -30px rgba(0,0,0,.5)}
+.lightbox figcaption{color:var(--ink);font-weight:700;font-size:.92rem}
+.lightbox button{width:48px;height:48px;border-radius:14px;border:2px solid var(--ring);background:#fff;color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer;justify-self:center}
+.lb-close{position:absolute;top:18px;right:18px}
+
+/* pedido */
+.pedido .card{max-width:640px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.form .full{grid-column:1/-1}
+.form label{display:grid;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--ring);background:#fff;font:500 1rem/1.3 Saira,sans-serif;color:var(--ink);outline:none;transition:border-color .2s;text-transform:none;letter-spacing:0}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--blue)}
+.form textarea{min-height:84px;resize:vertical}
+.seg-pick{display:flex;flex-wrap:wrap;gap:8px}
+.seg-pick button{padding:10px 14px;border-radius:11px;border:2px solid var(--ring);background:#fff;font:800 .9rem/1 Saira,sans-serif;font-stretch:112%;font-style:italic;color:var(--ink);cursor:pointer;transition:all .2s}
+.seg-pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dir{display:flex;gap:8px;flex-wrap:wrap}
+.dir button{flex:1;min-width:150px;padding:11px 12px;border-radius:11px;border:2px solid var(--ring);background:#fff;font:700 .88rem/1.2 Saira,sans-serif;color:var(--mute);cursor:pointer}
+.dir button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#f3f3ff}
+.other{display:none;grid-template-columns:1fr 1fr;gap:14px}
+.other.on{display:grid}
+.summary{margin-top:20px;padding:18px;border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 2px var(--ring)}
+.sum-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font:850 1.1rem/1.1 Saira,sans-serif;font-style:italic;font-stretch:112%}
+.sum-route .line{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--blue) 0 12px,transparent 12px 18px);position:relative}
+.sum-route .line i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:8px;background:var(--blue);box-shadow:0 0 0 3px #fff;display:grid;place-items:center;left:0;transition:left 1.2s cubic-bezier(.4,0,.2,1)}
+.sum-route .line i svg{width:15px;height:15px;color:#fff}
+.sum-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.86rem;color:var(--mute)}
+.sum-meta b{color:var(--ink)}
+.form-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+#f-note{font-size:.88rem;color:var(--mute);min-height:1.3em}
+#f-note.err{color:#c8231c;font-weight:700}
+
+/* contactos */
+.contactos .card{max-width:620px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.ccard{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--ring);text-decoration:none;transition:box-shadow .2s,transform .2s}
+a.ccard:hover{box-shadow:inset 0 0 0 2.5px var(--blue);transform:translateY(-2px)}
+.ccard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff}
+.ccard .ic svg{width:21px;height:21px}
+.ccard small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ccard b{display:block;font-weight:800;font-size:1rem;line-height:1.3}
+.ccard.wide{grid-column:1/-1}
+
+footer{position:relative;z-index:2;background:#fff;border-top:2px solid var(--ring);padding:46px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+footer img{height:56px;width:auto}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9rem;font-weight:700}
+footer .fl a{text-decoration:none}
+footer .fl a:hover{color:var(--blue)}
+footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--mute);padding-top:18px;border-top:1px solid var(--line)}
+
+/* ---------- telemóvel ---------- */
+@media (max-width:980px){
+  .links{position:fixed;top:78px;left:12px;right:12px;flex-direction:column;align-items:stretch;padding:12px;border-radius:20px;background:#fff;box-shadow:0 0 0 2px var(--ring),0 30px 60px -20px rgba(0,0,0,.3);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .25s}
+  .links.open{opacity:1;transform:none;pointer-events:auto}
+  .links a{padding:14px}
+  .links .btn{margin:6px 0 0}
+  .lang{margin:6px 0 0;padding:13px}
+  #menu-btn{display:grid}
+  .rotas .wrap{grid-template-columns:1fr}
+  .map-box{justify-self:center}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .gallery figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .gallery figure:nth-child(1),.gallery figure:nth-child(6){grid-column:span 2;grid-row:span 2}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav .wrap{height:66px}
+  .brand img{height:36px}
+  .links{top:68px}
+  .sec{padding:96px 0 70px;align-items:flex-end}
+  .hero{padding-bottom:28px}
+  .hero::before{background:linear-gradient(0deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,0) 64%)}
+  .hero h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+  .scroll-cue{display:none}
+  .card{border-radius:22px;padding:22px}
+  .form{grid-template-columns:1fr}
+  .other.on{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .km{width:auto;right:10px;top:76px;bottom:auto;display:flex;align-items:stretch;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ring),0 10px 24px -12px rgba(11,13,26,.45)}
+  .km .cap{display:grid;place-items:center;padding:0 8px;font-size:.62rem}
+  .km b{font-size:1.05rem;padding:6px 8px 0;text-align:left}
+  .km small{display:none}
+  .trip-read{left:10px;bottom:10px}
+  .carga .ph{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"><img src="assets/frota/cavalo-lateral.webp" alt=""></div>
+<div id="progress" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="in"><div class="stk">{{LOADER_LOGO}}</div><div class="road"><i id="load-bar"></i></div></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Trans CCM, início"><img src="assets/logo.svg" alt="Trans CCM" width="160" height="56"></a>
+    <nav class="links" id="menu" aria-label="Principal">
+      <a href="#rotas" data-en="Routes">Rotas</a>
+      <a href="#carga" data-en="Cargo">Carga</a>
+      <a href="#frota" data-en="Fleet">Frota</a>
+      <a href="#contactos" data-en="Contact">Contactos</a>
+      <button class="lang" id="lang" type="button" aria-label="Mudar para inglês" data-en-aria="Switch to Portuguese">EN</button>
+      <a class="btn btn-blue" href="#pedido" data-en="Request transport">Pedir transporte</a>
+    </nav>
+    <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<aside class="km" id="km" aria-hidden="true"><div class="cap">EN1</div><b id="km-n">0</b><small id="km-t">Maputo</small></aside>
+
+<main>
+  <section class="sec hero" id="inicio" data-cam="hero">
+    <div class="wrap">
+      <span class="eyebrow reveal" data-en="Road freight · Maputo, Mozambique">Transporte rodoviário de carga · Maputo</span>
+      <h1 class="reveal" data-en="Your cargo, from Maputo <em>to Pemba.</em>">A sua carga, de Maputo <em>a Pemba.</em></h1>
+      <p class="lead reveal" data-en="Freightliner tractor units and flatbed semi-trailers on trips to Beira, Chimoio, Nampula and Pemba, along the EN1.">Cavalos mecânicos Freightliner e semi-reboques de plataforma em viagens para Beira, Chimoio, Nampula e Pemba, pela EN1.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-blue" href="#pedido" data-en="Request transport">Pedir transporte</a>
+        <a class="btn btn-line" href="#rotas" data-en="See the routes">Ver as rotas</a>
+      </div>
+      <div class="chips reveal" aria-label="Rotas">
+        <span class="chip"><i></i>Maputo ⇄ Beira</span><span class="chip"><i></i>Maputo ⇄ Chimoio</span><span class="chip"><i></i>Maputo ⇄ Nampula</span><span class="chip"><i></i>Maputo ⇄ Pemba</span>
+      </div>
+      <span class="scroll-cue" data-en="Scroll">Descer</span>
+    </div>
+  </section>
+
+  <section class="sec rotas" id="rotas" data-cam="road">
+    <div class="wrap">
+      <div class="card">
+        <span class="eyebrow reveal" data-en="Routes">Rotas</span>
+        <h2 class="reveal" data-en="Two routes on the EN1, from the South to the North.">Duas rotas pela EN1, do Sul ao Norte.</h2>
+        <p class="lead reveal" data-en="We work inside Mozambique. Trucks leave Maputo and follow the EN1 to the centre or to the north of the country.">Trabalhamos dentro de Moçambique. Os camiões saem de Maputo e seguem pela EN1 até ao Centro ou até ao Norte do país.</p>
+        <div class="rt-tabs reveal" role="tablist" aria-label="Rotas">
+          <button role="tab" id="rt-a" aria-selected="true" data-route="a"><span data-en="Centre route">Rota Centro</span><small>Beira · Chimoio</small></button>
+          <button role="tab" id="rt-b" aria-selected="false" data-route="b" tabindex="-1"><span data-en="North route">Rota Norte</span><small>Nampula · Pemba</small></button>
+        </div>
+        <div class="dests reveal" id="dests"></div>
+        <p class="note reveal" data-en="Approximate road distances from Maputo.">Distâncias aproximadas por estrada, a partir de Maputo.</p>
+      </div>
+      <div class="map-box reveal">
+        {{MAP_SVG}}
+        <div class="trip-read" aria-live="polite"><b id="trip-km">0 km</b><span id="trip-to">Maputo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec carga carga-head" id="carga" data-cam="deck0">
+    <div class="wrap">
+      <div class="card">
+        <span class="eyebrow reveal" data-en="What we carry">O que levamos</span>
+        <h2 class="reveal" data-en="From a pallet to an industrial tank.">Da palete ao tanque industrial.</h2>
+        <p class="lead reveal" data-en="The flatbed semi-trailer takes cargo of many shapes. Scroll down and watch the trailer being loaded.">O semi-reboque de plataforma leva carga de muitas formas. Desça a página e veja o reboque a ser carregado.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec carga" data-cam="deck1" data-cargo="0">
+    <div class="wrap"><div class="card">
+      <span class="step-n">1</span>
+      <h3 data-en="Pallets and packed goods">Paletes e carga embalada</h3>
+      <p class="lead" data-en="Palletised, film-wrapped goods, lined up in rows and strapped along the whole trailer.">Mercadoria em paletes e filmada, arrumada em filas e presa com cintas ao longo de todo o reboque.</p>
+      <div class="ph"><img src="assets/frota/paletes-s.webp" alt="Semi-reboque da Trans CCM carregado com paletes" data-en-alt="Trans CCM semi-trailer loaded with pallets" loading="lazy"></div>
+    </div></div>
+  </section>
+  <section class="sec carga" data-cam="deck2" data-cargo="1">
+    <div class="wrap"><div class="card">
+      <span class="step-n">2</span>
+      <h3 data-en="Tanks and large equipment">Tanques e equipamento grande</h3>
+      <p class="lead" data-en="Bulky pieces, such as industrial tanks, are lifted onto the trailer by crane and tied down for the trip.">Peças volumosas, como tanques industriais, sobem para o reboque com grua e ficam bem amarradas para a viagem.</p>
+      <div class="ph"><img src="assets/frota/tanques-estrada-s.webp" alt="Tanques industriais num semi-reboque da Trans CCM" data-en-alt="Industrial tanks on a Trans CCM semi-trailer" loading="lazy"></div>
+    </div></div>
+  </section>
+  <section class="sec carga" data-cam="deck3" data-cargo="2">
+    <div class="wrap"><div class="card">
+      <span class="step-n">3</span>
+      <h3 data-en="Cargo covered with a tarpaulin">Carga coberta com lona</h3>
+      <p class="lead" data-en="When the cargo needs protection from rain and dust, it travels under a tarpaulin, roped down.">Quando a carga precisa de proteção contra a chuva e o pó, viaja coberta com lona e bem amarrada.</p>
+      <div class="ph"><img src="assets/frota/cavalo-lateral-s.webp" alt="Camião da Trans CCM com carga coberta com lona" data-en-alt="Trans CCM truck with tarpaulin-covered cargo" loading="lazy"></div>
+    </div></div>
+  </section>
+  <section class="sec carga" data-cam="deck4" data-cargo="3">
+    <div class="wrap"><div class="card">
+      <span class="step-n">4</span>
+      <h3 data-en="Boxes and smaller loads">Caixas e volumes</h3>
+      <p class="lead" data-en="Crates and smaller loads travel with us too, on the flatbed or on the light open truck.">Caixas e volumes mais pequenos também seguem connosco, no semi-reboque ou no camião ligeiro de caixa aberta.</p>
+      <div class="ph"><img src="assets/frota/ligeiro-caixas-s.webp" alt="Camião ligeiro da Trans CCM com caixas" data-en-alt="Trans CCM light truck with crates" loading="lazy"></div>
+    </div></div>
+  </section>
+
+  <section class="sec frota" id="frota" data-cam="fleet">
+    <div class="wrap">
+      <div class="card">
+        <span class="eyebrow reveal" data-en="Fleet">Frota</span>
+        <h2 class="reveal" data-en="Real trucks, with our name on the door.">Camiões a sério, com o nosso nome na porta.</h2>
+        <ul class="facts reveal">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 16V8h11v8M13 11h4l3 3v2h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="Freightliner tractor units">Cavalos mecânicos Freightliner</b><span data-en="White and blue, painted in the Trans CCM colours.">Brancos e azuis, com a pintura da Trans CCM.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 14h20M4 14v3M20 14v3M6 10h12v4H6z"/><circle cx="16" cy="18.5" r="1.5"/><circle cx="19.5" cy="18.5" r="1.5"/></svg></span><div><b data-en="Flatbed semi-trailers">Semi-reboques de plataforma</b><span data-en="For pallets, tanks, covered cargo and crates.">Para paletes, tanques, carga com lona e caixas.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7h7v9H2zM9 10h7v6H9M16 12h3l3 3v1h-6"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="18" cy="17.5" r="1.6"/></svg></span><div><b data-en="Light open truck">Camião ligeiro de caixa aberta</b><span data-en="For smaller loads and crates.">Para volumes e caixas mais pequenos.</span></div></li>
+        </ul>
+        <div class="ctas reveal"><a class="btn btn-line" href="#galeria" data-en="See the photos">Ver as fotos</a></div>
+      </div>
+    </div>
+  </section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="gal-head">
+      <div><span class="eyebrow reveal" data-en="Photos">Fotografias</span><h2 class="reveal" data-en="The fleet, on the job.">A frota, a trabalhar.</h2></div>
+      <p class="lead reveal" data-en="Real photos of the Trans CCM trucks, in the yard and with cargo. Tap a photo to see it larger.">Fotografias reais dos camiões da Trans CCM, no parque e com carga. Toque numa foto para a ver maior.</p>
+    </div>
+    <div class="gallery reveal">{{GALLERY}}</div>
+  </div>
+</section>
+
+  <section class="sec pedido" id="pedido" data-cam="chase">
+    <div class="wrap">
+      <div class="card">
+        <span class="eyebrow reveal" data-en="Transport request">Pedido de transporte</span>
+        <h2 class="reveal" data-en="Tell us what you need to move.">Diga-nos o que precisa de levar.</h2>
+        <p class="lead reveal" data-en="Choose the destination and the type of cargo. You will see the trip distance straight away, then send the request on WhatsApp. Trans CCM replies with the price and the date.">Escolha o destino e o tipo de carga. Vê logo a distância da viagem e envia o pedido pelo WhatsApp. A Trans CCM responde com o preço e a data.</p>
+        <form class="form" id="quote" novalidate>
+          <div class="full"><label id="l-dest" data-en="Destination">Destino</label>
+            <div class="seg-pick" id="pick" role="group" aria-labelledby="l-dest">
+              <button type="button" data-d="beira" aria-pressed="false">Beira</button>
+              <button type="button" data-d="chimoio" aria-pressed="false">Chimoio</button>
+              <button type="button" data-d="nampula" aria-pressed="false">Nampula</button>
+              <button type="button" data-d="pemba" aria-pressed="true">Pemba</button>
+              <button type="button" data-d="outro" aria-pressed="false" data-en="Other">Outro</button>
+            </div>
+          </div>
+          <div class="full dir" id="dir" role="group" aria-label="Sentido">
+            <button type="button" data-dir="out" aria-pressed="true" data-en="Leaving Maputo">A sair de Maputo</button>
+            <button type="button" data-dir="in" aria-pressed="false" data-en="Coming to Maputo">Com destino a Maputo</button>
+          </div>
+          <div class="full other" id="other">
+            <label><span data-en="From">Origem</span><input id="f-origem" autocomplete="off" placeholder="Ex.: Matola" data-en-placeholder="E.g. Matola"></label>
+            <label><span data-en="To">Destino</span><input id="f-destino" autocomplete="off" placeholder="Ex.: Quelimane" data-en-placeholder="E.g. Quelimane"></label>
+          </div>
+          <label><span data-en="Type of cargo">Tipo de carga</span>
+            <select id="f-carga">
+              <option value="" data-en="Choose…">Escolha…</option>
+              <option value="Paletes e carga embalada" data-en="Pallets and packed goods">Paletes e carga embalada</option>
+              <option value="Tanques e equipamento grande" data-en="Tanks and large equipment">Tanques e equipamento grande</option>
+              <option value="Carga coberta com lona" data-en="Cargo covered with a tarpaulin">Carga coberta com lona</option>
+              <option value="Caixas e volumes" data-en="Boxes and smaller loads">Caixas e volumes</option>
+              <option value="Outra" data-en="Other">Outra</option>
+            </select>
+          </label>
+          <label><span data-en="Approx. weight (tonnes)">Peso aproximado (toneladas)</span><input id="f-peso" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ex.: 20" data-en-placeholder="E.g. 20"></label>
+          <label><span data-en="Your name">O seu nome</span><input id="f-nome" autocomplete="name"></label>
+          <label><span data-en="Company (optional)">Empresa (opcional)</span><input id="f-empresa" autocomplete="organization"></label>
+          <label><span data-en="Preferred date">Data pretendida</span><input id="f-data" type="date"></label>
+          <label class="full"><span data-en="Notes">Observações</span><textarea id="f-obs" placeholder="Ex.: carga e descarga com grua no local" data-en-placeholder="E.g. crane available for loading and unloading"></textarea></label>
+          <div class="full summary" aria-live="polite">
+            <div class="sum-route"><span id="s-from">Maputo</span><span class="line"><i id="s-truck"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8z"/></svg></i></span><span id="s-to">Pemba</span></div>
+            <div class="sum-meta"><span><span data-en="Distance">Distância</span>: <b id="s-km">≈ 2 430 km</b></span><span><span data-en="Cargo">Carga</span>: <b id="s-carga">—</b></span><span><span data-en="Weight">Peso</span>: <b id="s-peso">—</b></span></div>
+          </div>
+          <div class="full form-actions">
+            <button class="btn btn-blue" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Z"/></svg><span data-en="Send on WhatsApp">Enviar pelo WhatsApp</span></button>
+            <a class="btn btn-line" href="tel:+258870731213" data-en="Call">Ligar</a>
+            <span id="f-note" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contactos" id="contactos" data-cam="sunset">
+    <div class="wrap">
+      <div class="card">
+        <span class="eyebrow reveal" data-en="Contact">Contactos</span>
+        <h2 class="reveal" data-en="Talk to Trans CCM.">Fale com a Trans CCM.</h2>
+        <p class="lead reveal" data-en="Call us or send a message. Our office is in Maputo.">Ligue ou envie mensagem. O escritório fica em Maputo.</p>
+        <div class="cgrid reveal">{{CONTACTS}}</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.svg" alt="Trans CCM" width="160" height="56" loading="lazy">
+    <div class="fl"><a href="#rotas" data-en="Routes">Rotas</a><a href="#carga" data-en="Cargo">Carga</a><a href="#frota" data-en="Fleet">Frota</a><a href="#galeria" data-en="Photos">Fotografias</a><a href="#pedido" data-en="Request transport">Pedir transporte</a><a href="#contactos" data-en="Contact">Contactos</a></div>
+    <div class="legal"><span>© <span id="yr">2026</span> Trans CCM · NUIT 400 209 588 · Maputo, Moçambique</span><span data-en="Website proposal by YFX">Proposta de website por YFX</span></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia" hidden>
+  <button class="lb-close" aria-label="Fechar">×</button>
+  <button class="lb-prev" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Seguinte">›</button>
+</div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
