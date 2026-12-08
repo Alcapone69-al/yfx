@@ -7,6 +7,7 @@
 <title>Trans HM Lda · Transporte rodoviário de mercadorias</title>
 <meta name="description" content="Trans HM Lda: transporte rodoviário de mercadorias em Moçambique. Carga geral, contentores, materiais de construção e rotas para os países vizinhos. Peça a sua cotação.">
 <meta name="theme-color" content="#070A0F">
+<meta name="x-whatsapp" content="">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -184,6 +185,58 @@ input[type=date]{color-scheme:dark}
 #f-note{font-size:.86rem;color:var(--mute)}
 #f-note.err{color:#ff9b8a}
 
+/* missão, visão, valores */
+.tabs{position:relative;display:flex;gap:4px;margin-top:26px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tabs button{position:relative;z-index:1;flex:1;padding:11px 10px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 .9rem/1 Archivo,sans-serif;font-stretch:112%;cursor:pointer;transition:color .25s}
+.tabs button[aria-selected=true]{color:#fff}
+.tab-ink{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:10px;background:linear-gradient(135deg,#1C7FD6,var(--brand));box-shadow:0 8px 22px -10px var(--brand-glow);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.tabpanels{margin-top:16px;min-height:150px}
+.tabpanels p{font-size:1.02rem;color:#d6dde6;line-height:1.6}
+.tabpanels [role=tabpanel]{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.values{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.values li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;font-size:.92rem}
+.values b{color:var(--brand-l);font-stretch:110%}
+.values span{color:#cdd5df}
+#sobre .panel{max-width:500px}
+#sobre h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+
+/* frota */
+.frota .wrap{display:block}
+.frota-box{padding:clamp(22px,3vw,40px)}
+.frota-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px 48px;align-items:end;margin-bottom:26px}
+.frota-head h2{margin-bottom:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+.gallery .ph{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03);margin:0}
+.gallery .ph:first-child{grid-column:span 2;grid-row:span 2}
+.gallery .ph:nth-child(4),.gallery .ph:nth-child(5),.gallery .ph:nth-child(6){grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
+.gallery .ph:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gallery .ph.empty{display:grid;place-items:center;text-align:center;border:1.5px dashed rgba(58,147,230,.35);background:repeating-linear-gradient(135deg,rgba(58,147,230,.05) 0 12px,transparent 12px 24px)}
+.gallery .ph.empty div{display:grid;justify-items:center;gap:10px;padding:14px;color:var(--mute);font-size:.84rem;line-height:1.35}
+.gallery .ph.empty svg{width:30px;height:30px;color:var(--brand-l);opacity:.8}
+.gallery .ph.empty b{display:block;color:#dfe6ee;font-size:.9rem}
+.lightbox{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:64px 1fr 64px;align-items:center;background:rgba(3,5,8,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;display:grid;justify-items:center;gap:12px}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:12px}
+.lightbox figcaption{color:var(--mute);font-size:.9rem}
+.lightbox button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;justify-self:center}
+.lb-close{position:absolute;top:18px;right:18px}
+
+/* contactos */
+.contacts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:38px auto 8px;max-width:1100px;text-align:left}
+.contact{display:grid;gap:6px;padding:18px;border-radius:18px;background:rgba(9,13,20,.7);border:1px solid var(--line);text-decoration:none;transition:border-color .25s,transform .25s}
+a.contact:hover{border-color:rgba(58,147,230,.55);transform:translateY(-2px)}
+.contact .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(58,147,230,.25),rgba(11,101,178,.12));color:var(--brand-l);margin-bottom:6px}
+.contact .ic svg{width:20px;height:20px}
+.contact small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.contact b{font-size:.98rem;font-weight:700;word-break:break-word}
+.contact b.tbd{color:#7d8896;font-weight:500;font-style:italic}
+.foot-contact{width:100%;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.88rem;color:var(--mute)}
+.foot-contact a{text-decoration:none}
+
 /* chamada final */
 .final{position:relative;z-index:2;padding:clamp(90px,14vw,170px) 0;text-align:center;overflow:hidden;background:radial-gradient(60% 80% at 50% 100%,rgba(11,101,178,.45),transparent 70%),linear-gradient(180deg,rgba(7,10,15,0),#070A0F 40%)}
 .final h2{font-size:clamp(2.2rem,6vw,5rem);font-stretch:120%;margin:18px auto 20px;max-width:14ch}
@@ -204,7 +257,11 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
 .reveal{opacity:0;transform:translateY(26px)}
 .no-js .reveal,.reduced .reveal{opacity:1;transform:none}
 
+@media (max-width:1100px){.contacts{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:980px){
+  .frota-head{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .gallery .ph:nth-child(4),.gallery .ph:nth-child(5){grid-column:auto}
   .rotas .wrap{grid-template-columns:1fr}
   .rotas .panel{max-width:none}
   .mapcard{max-width:480px;width:100%;margin:0 auto}
@@ -234,6 +291,12 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   #cotacao,.rotas{align-items:flex-start;padding-top:110px}
   #cotacao .glass{background:rgba(9,13,20,.88)}
   .corr div{flex-direction:column;gap:2px}
+  .contacts{grid-template-columns:1fr 1fr}
+  .contacts .contact:last-child{grid-column:1/-1}
+  .values li{grid-template-columns:1fr;gap:2px}
+  .tabpanels{min-height:0}
+  .frota{align-items:flex-start;padding-top:100px}
+  .lightbox{grid-template-columns:44px 1fr 44px}
   footer img{height:70px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lg-blue,.lg-road{clip-path:none}.lg-text,.lg-hm{opacity:1;transform:none}}
@@ -262,7 +325,8 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
       <a href="#rotas">Rotas</a>
-      <a href="#estrada">Como trabalhamos</a>
+      <a href="#frota">Frota</a>
+      <a href="#contactos">Contactos</a>
       <a class="btn btn-brand" href="#cotacao">Pedir cotação</a>
     </nav>
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -296,7 +360,30 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
       <div class="panel glass">
         <span class="eyebrow reveal">Quem somos</span>
         <h2 class="reveal">Cada carga tratada como se fosse nossa.</h2>
-        <p class="lead reveal">A Trans HM Lda é uma transportadora moçambicana de carga rodoviária. Planeamos a rota, cumprimos o prazo combinado e mantemos o cliente informado em cada etapa da viagem.</p>
+        <p class="lead reveal">A Trans HM Lda é uma empresa moçambicana de transporte rodoviário de mercadorias. Levamos a carga dos nossos clientes de norte a sul do país e até aos países vizinhos, com planeamento, segurança e comunicação em cada etapa da viagem.</p>
+        <div class="tabs reveal" role="tablist" aria-label="Missão, visão e valores">
+          <button role="tab" id="t-missao" aria-controls="p-missao" aria-selected="true">Missão</button>
+          <button role="tab" id="t-visao" aria-controls="p-visao" aria-selected="false" tabindex="-1">Visão</button>
+          <button role="tab" id="t-valores" aria-controls="p-valores" aria-selected="false" tabindex="-1">Valores</button>
+          <i class="tab-ink" aria-hidden="true"></i>
+        </div>
+        <div class="tabpanels reveal">
+          <div role="tabpanel" id="p-missao" aria-labelledby="t-missao">
+            <p>Transportar a carga dos nossos clientes com segurança, pontualidade e transparência, ligando empresas e mercados em Moçambique e na região.</p>
+          </div>
+          <div role="tabpanel" id="p-visao" aria-labelledby="t-visao" hidden>
+            <p>Ser uma referência no transporte rodoviário de mercadorias em Moçambique, reconhecida pela confiança dos clientes e pela qualidade de cada entrega.</p>
+          </div>
+          <div role="tabpanel" id="p-valores" aria-labelledby="t-valores" hidden>
+            <ul class="values">
+              <li><b>Segurança</b><span>Primeiro a carga, os motoristas e quem partilha a estrada.</span></li>
+              <li><b>Pontualidade</b><span>Cumprimos as datas que combinamos.</span></li>
+              <li><b>Transparência</b><span>Preços claros e informação honesta.</span></li>
+              <li><b>Compromisso</b><span>Cada carga tratada como se fosse nossa.</span></li>
+              <li><b>Respeito</b><span>Pelos clientes, pela equipa e pelas comunidades por onde passamos.</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -398,7 +485,22 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
     </div>
   </section>
 
-  <section class="sec" id="porque" data-cam="wheels">
+  <section class="sec frota" id="frota" data-cam="wheels">
+    <div class="wrap">
+      <div class="glass frota-box">
+        <div class="frota-head">
+          <div>
+            <span class="eyebrow reveal">A nossa frota</span>
+            <h2 class="reveal">Camiões prontos para a estrada.</h2>
+          </div>
+          <p class="lead reveal">As fotografias reais da frota Trans HM vão aparecer aqui.</p>
+        </div>
+        <div class="gallery reveal"><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>Camião de frente, com o logótipo</span></div></figure><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>A frota alinhada no parque</span></div></figure><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>Carga a ser carregada</span></div></figure><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>Camião na estrada</span></div></figure><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>Motoristas e equipa</span></div></figure><figure class="ph empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Foto em breve</b>Entrega no destino</span></div></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="porque" data-cam="chase">
     <div class="wrap">
       <div class="panel glass">
         <span class="eyebrow reveal">Porquê a Trans HM</span>
@@ -443,11 +545,12 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   </section>
 </main>
 
-<section class="final">
+<section class="final" id="contactos">
   <div class="wrap">
-    <span class="eyebrow reveal">Trans HM Lda</span>
+    <span class="eyebrow reveal">Contactos</span>
     <h2 class="reveal">Pronto para mover a sua carga?</h2>
-    <p class="lead reveal">Diga-nos o que precisa de transportar e respondemos com uma cotação clara.</p>
+    <p class="lead reveal">Fale connosco pelo canal que preferir. Respondemos com uma cotação clara.</p>
+    <div class="contacts reveal"><div class="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Z"/></svg></span><small>WhatsApp</small><b class="tbd">Por confirmar</b></div><div class="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><small>Telefone</small><b class="tbd">Por confirmar</b></div><div class="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Email</small><b class="tbd">Por confirmar</b></div><div class="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><small>Escritório</small><b class="tbd">Por confirmar</b></div><div class="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Horário</small><b class="tbd">Por confirmar</b></div></div>
     <div class="ctas reveal">
       <a class="btn btn-brand" href="#cotacao">Pedir cotação</a>
       <a class="btn btn-ghost" href="#rotas">Ver rotas</a>
@@ -456,10 +559,18 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   <div class="road" aria-hidden="true"></div>
 </section>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia da frota" hidden>
+  <button class="lb-close" aria-label="Fechar">×</button>
+  <button class="lb-prev" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Seguinte">›</button>
+</div>
+
 <footer>
   <div class="wrap">
     <img src="assets/logo-branco.svg" alt="Trans HM Lda" width="1032" height="466" loading="lazy">
-    <div class="links"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#rotas">Rotas</a><a href="#estrada">Como trabalhamos</a><a href="#cotacao">Cotação</a></div>
+    <div class="links"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#rotas">Rotas</a><a href="#frota">Frota</a><a href="#estrada">Como trabalhamos</a><a href="#contactos">Contactos</a></div>
+    
     <div class="credit"><p>© <span id="yr">2026</span> Trans HM Lda · Transporte rodoviário de mercadorias</p><p>Proposta de site preparada pela YFX</p></div>
   </div>
 </footer>

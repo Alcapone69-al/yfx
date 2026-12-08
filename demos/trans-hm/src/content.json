@@ -1,0 +1,18 @@
+{
+  "_nota": "Dados do site. Campos vazios aparecem como 'Por confirmar'. Depois de editar: python3 build.py",
+  "contactos": {
+    "whatsapp": "",
+    "telefone": "",
+    "email": "",
+    "endereco": "",
+    "horario": ""
+  },
+  "frota_fotos": [
+    {"ficheiro": "", "legenda": "Camião de frente, com o logótipo"},
+    {"ficheiro": "", "legenda": "A frota alinhada no parque"},
+    {"ficheiro": "", "legenda": "Carga a ser carregada"},
+    {"ficheiro": "", "legenda": "Camião na estrada"},
+    {"ficheiro": "", "legenda": "Motoristas e equipa"},
+    {"ficheiro": "", "legenda": "Entrega no destino"}
+  ]
+}

@@ -20,7 +20,8 @@ const BRAND = {
   slogan: 'A sua carga, no destino certo.',
   sub: 'Transporte rodoviário de mercadorias · Moçambique',
   plate: 'TRANS HM',
-  whatsapp: '', // número com indicativo, só dígitos (ex.: 25884xxxxxxx). Vazio = escolher o contacto no WhatsApp.
+  // número vem do content.json (build.py põe-no numa meta). Vazio = escolher o contacto no WhatsApp.
+  whatsapp: document.querySelector('meta[name="x-whatsapp"]')?.content || '',
   name: 'Trans HM Lda',
 };
 
@@ -73,6 +74,52 @@ document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermov
   c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
 }));
 initMap(reduced);
+
+// separadores Missão / Visão / Valores
+{
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const ink = document.querySelector('.tab-ink');
+  const select = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    ink.style.transform = `translateX(calc(${i} * (100% + 4px)))`;
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') select((i + tabs.length - 1) % tabs.length, true);
+    });
+  });
+}
+
+// visualizador das fotografias da frota
+{
+  const imgs = [...document.querySelectorAll('.gallery img')];
+  const lb = document.getElementById('lightbox');
+  if (imgs.length && lb) {
+    const big = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+    let idx = 0;
+    const show = (i) => { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].src; big.alt = imgs[idx].alt; cap.textContent = imgs[idx].alt; };
+    const open = (i) => { show(i); lb.hidden = false; lenis?.stop(); lb.querySelector('.lb-close').focus(); };
+    const close = () => { lb.hidden = true; lenis?.start(); };
+    imgs.forEach((im, i) => im.addEventListener('click', () => open(i)));
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  }
+}
 
 if (!reduced) {
   document.querySelectorAll('.sec, .final, .rotas .mapcard').forEach((sec) => {
@@ -272,11 +319,12 @@ async function start() {
   // ---------- câmara guiada pelo scroll
   const KF = {
     hero:   { p: [14.6, 1.45, 5.3],  t: [0.6, 2.2, 0],   px: 0.72, n: 0 },
-    side:   { p: [-2.0, 3.0, 34],    t: [-5.5, 2.2, 0],  px: 0.27, n: 0 },
+    side:   { p: [-2.0, 3.0, 34],    t: [-5.5, 2.2, 0],  px: 0.25, n: 0 },
     detail: { p: [6.9, 0.95, 3.3],   t: [2.5, 1.65, 0.3], px: 0.69, n: 0 },
     road:   { p: [13.5, 2.3, 8.4],   t: [-1.5, 2.1, 0],  px: 0.66, n: 1 },
     aerial: { p: [24, 16, 15],       t: [-5.0, 0.6, 1.2], px: 0.5, n: 1 },
     wheels: { p: [3.4, 1.9, 14.5],   t: [0.6, 2.05, 0],  px: 0.68, n: 1 },
+    chase:  { p: [-24, 6.5, 13],     t: [-5.0, 1.6, 0],  px: 0.68, n: 1 },
     rear:   { p: [-31, 2.7, 6.2],    t: [-11.5, 2.3, 0.6], px: 0.72, n: 1 },
   };
   const KFM = { // telemóvel: camião na metade de cima
@@ -286,6 +334,7 @@ async function start() {
     road:   { p: [15, 2.8, 10.5],    t: [-2.5, 2.2, 0] },
     aerial: { p: [26, 19, 16],       t: [-5.0, 0.6, 1.2], py: 0.22 },
     wheels: { p: [1.5, 2.4, 17],     t: [-1.2, 2.1, 0] },
+    chase:  { p: [-26, 9, 18],       t: [-6.0, 1.8, 0] },
     rear:   { p: [-27, 2.8, 13],     t: [-8.5, 2.4, 0] },
   };
   const sections = [...document.querySelectorAll('[data-cam]')];
@@ -394,7 +443,7 @@ async function start() {
   setNight(0.5);
   await renderer.compileAsync(scene, camera);
   progress(0.82);
-  for (const name of ['hero', 'road', 'aerial', 'wheels']) {
+  for (const name of ['hero', 'road', 'aerial', 'wheels', 'chase']) {
     const f = frame(name);
     cur.p.copy(f.p); cur.t.copy(f.t); cur.px = f.px; cur.py = f.py;
     setNight(f.n); applyCamera(); composer.render();
