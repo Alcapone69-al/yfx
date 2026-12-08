@@ -31,7 +31,8 @@ img,svg{display:block}
 ::selection{background:var(--amber);color:#121417}
 
 /* palco 3D */
-#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:var(--bg)}
+#stage{position:fixed;top:0;left:0;width:100%;height:100vh;display:block;z-index:0;background:var(--bg)}
+@supports (height:100lvh){#stage{height:100lvh}}
 .veil{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(14,16,19,.95) 0%,rgba(14,16,19,.78) 30%,rgba(14,16,19,.22) 52%,rgba(14,16,19,0) 66%),
@@ -64,7 +65,7 @@ html.ready #loader{opacity:0;visibility:hidden}
 .demo-bar span{opacity:.75;margin-left:6px}
 nav.top{position:fixed;top:28px;left:0;right:0;z-index:35;display:flex;align-items:center;justify-content:space-between;
   padding:18px clamp(18px,4vw,52px);transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
-nav.top.solid{background:rgba(14,16,19,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:11px;padding-bottom:11px;border-color:var(--line)}
+nav.top.solid{background:rgba(14,16,19,.95);padding-top:11px;padding-bottom:11px;border-color:var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-mark{width:34px;height:34px;flex:none;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--amber) 0 6px,#121417 6px 12px);box-shadow:inset 0 0 0 2px var(--amber)}
 .brand-name{font:800 23px/1 var(--head);letter-spacing:.05em;text-transform:uppercase}
@@ -394,9 +395,9 @@ setTimeout(ready, 2600);
 var nav = document.getElementById('nav');
 var hasGsap = !!(window.gsap && window.ScrollTrigger);
 var lenis = null;
-if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+if (hasGsap) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 if (!reduce && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.14, smoothWheel: true, syncTouch: false });
   if (hasGsap) {
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
@@ -452,13 +453,15 @@ var canvas = document.getElementById('stage');
 var countEl = document.getElementById('fleetCount');
 var renderer = null;
 if (window.THREE) {
-  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' }); }
   catch (e) { renderer = null; }
 }
 if (!renderer) { root.classList.add('no-webgl'); ready(); return; }
 
 var BG = 0x0E1013, AMBER = 0xFFB81C, RUST = 0xC2562E, STEEL = 0x4E6476, BONE = 0xE4DFD4;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+var isTouch = window.matchMedia('(pointer: coarse)').matches;
+var pr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 1.75);
+renderer.setPixelRatio(pr);
 renderer.setClearColor(BG, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
@@ -668,7 +671,8 @@ var mc = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.36), M.cab); mc.posi
 var mt = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.38, 0.4), M.amber); mt.position.set(-0.12, 0.22, 0); mini.add(mt);
 
 /* ---------- estados por etapa ---------- */
-function ease(t){ t = (t - 0.15) / 0.7; t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+/* movimento contínuo entre etapas: sem paragens a meio do scroll */
+function ease(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return 0.35 * t + 0.65 * t * t * (3 - 2 * t); }
 function kf(a, s){ var n = a.length - 1; if (s <= 0) return a[0]; if (s >= n) return a[n]; var i = Math.floor(s); return a[i] + (a[i + 1] - a[i]) * ease(s - i); }
 function kv(a, s, out){ var n = a.length - 1, i, t;
   if (s <= 0) { i = 0; t = 0; } else if (s >= n) { i = n - 1; t = 1; } else { i = Math.floor(s); t = ease(s - i); }
@@ -707,16 +711,25 @@ function stageFromScroll(y){
   return anchors.length - 1;
 }
 
-var tall = false, vw = 1, vh = 1;
-function resize(){
+var tall = false, vw = 1, vh = 1, cw = 0, ch = 0;
+function measureLabels(){ cities.forEach(function(ct){ ct.lw = ct.el.firstChild.offsetWidth || 120; }); }
+/* o canvas usa 100lvh: quando a barra do navegador do telemóvel aparece ou some, o tamanho dele não muda e o 3D não é recriado */
+function resize(force){
   vw = window.innerWidth; vh = window.innerHeight;
-  renderer.setSize(vw, vh, false);
-  camera.aspect = vw / vh; tall = camera.aspect < 0.95;
-  if (tall) camera.setViewOffset(vw, vh, 0, Math.round(vh * VIEW_OFF), vw, vh); else camera.clearViewOffset();
-  camera.updateProjectionMatrix();
+  var w = canvas.clientWidth || vw, h = canvas.clientHeight || vh;
+  if (force === true || w !== cw || Math.abs(h - ch) > 1) {
+    cw = w; ch = h;
+    renderer.setSize(cw, ch, false);
+    camera.aspect = cw / ch; tall = camera.aspect < 0.95;
+    if (tall) camera.setViewOffset(cw, ch, 0, Math.round(ch * VIEW_OFF), cw, ch); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+    measureLabels();
+  }
   measure();
 }
-window.addEventListener('resize', resize); resize();
+var resizeT = 0;
+window.addEventListener('resize', function(){ clearTimeout(resizeT); resizeT = setTimeout(resize, 150); });
+resize(true);
 window.addEventListener('load', measure);
 
 var mx = 0, my = 0, tmx = 0, tmy = 0;
@@ -724,6 +737,16 @@ window.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse
 
 var camP = new THREE.Vector3(), camL = new THREE.Vector3(), tmpV = new THREE.Vector3(), proj = new THREE.Vector3();
 var clock = new THREE.Clock(), dashOff = 0, routeT = 0, lastCount = -1, first = true;
+/* resolução adaptativa: se o aparelho não aguenta, baixa a nitidez em vez de travar o scroll */
+var perfAcc = 0, perfN = 0, perfDrops = 0;
+function checkPerf(dt, time){
+  if (perfDrops >= 3 || time < 2) return;
+  perfAcc += dt; perfN++;
+  if (perfN < 40) return;
+  if (perfAcc / perfN > 0.026 && pr > 0.75) { pr = Math.max(0.75, pr - 0.25); renderer.setPixelRatio(pr); perfDrops++; }
+  perfAcc = 0; perfN = 0;
+}
+function setLabel(ct, op){ if (ct.op !== op) { ct.el.style.opacity = op; ct.op = op; } }
 
 function setOpacity(mat, o){ mat.opacity = o; mat.visible = o > 0.004; }
 
@@ -735,6 +758,7 @@ function frame(){
 
   var covered = window.scrollY > coverY + 4;
   if (covered && !first) { requestAnimationFrame(frame); return; }
+  checkPerf(dt, time);
 
   /* câmara */
   var C = tall ? CAM.tall : CAM.wide;
@@ -748,7 +772,7 @@ function frame(){
   /* estrada e camião */
   var roadW = kf(ROAD_ON, s);
   road.visible = roadW > 0.004; setOpacity(roadMat, roadW); setOpacity(dashMat, roadW); edgeMat.opacity = 0.7 * roadW;
-  var speed = reduce ? 0 : (s < 2.6 ? 9 : 0);
+  var speed = reduce ? 0 : 9 * roadW;
   dashOff += speed * dt;
   if (road.visible) {
     for (var i = 0; i < DASHN; i++) {
@@ -825,11 +849,12 @@ function frame(){
       ct.ring.scale.setScalar(1 + pulse * 2.4); ct.ring.material.opacity = (1 - pulse) * 0.8 * mw;
       ct.g.updateMatrixWorld();
       proj.copy(ct.anchor).applyMatrix4(ct.g.matrixWorld).project(camera);
-      var lx = (proj.x * 0.5 + 0.5) * vw, ly = (-proj.y * 0.5 + 0.5) * vh;
+      var lx = (proj.x * 0.5 + 0.5) * cw, ly = (-proj.y * 0.5 + 0.5) * ch;
       ct.el.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
-      ct.el.classList.toggle('left', lx + ct.el.firstChild.offsetWidth + 24 > vw);
+      var left = lx + ct.lw + 24 > vw;
+      if (ct.left !== left) { ct.el.classList.toggle('left', left); ct.left = left; }
       var inZone = !tall || ly < vh * 0.5;
-      ct.el.style.opacity = (pv > 0.9 && mw > 0.85 && !covered && inZone) ? 1 : 0;
+      setLabel(ct, (pv > 0.9 && mw > 0.85 && !covered && inZone) ? '1' : '0');
     }
     pinMat.opacity = mw;
     mini.visible = rp > 0.98;
@@ -841,7 +866,7 @@ function frame(){
       mini.rotation.y = Math.atan2(-tg.z * dir, tg.x * dir);
     }
   } else {
-    for (var q2 = 0; q2 < cities.length; q2++) cities[q2].el.style.opacity = 0;
+    for (var q2 = 0; q2 < cities.length; q2++) setLabel(cities[q2], '0');
   }
 
   renderer.render(scene, camera);
@@ -853,6 +878,7 @@ function frame(){
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(function(){
     labelCanvases.forEach(function(L){ drawContainer(L.g, L.c.width, L.c.height, L.hex, true); L.t.needsUpdate = true; });
+    measureLabels();
     measure();
   });
 }
