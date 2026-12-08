@@ -76,7 +76,7 @@ main{position:relative;z-index:1}
 .hint{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .hint .lane{width:4px;height:42px;border-radius:3px;background:repeating-linear-gradient(180deg,var(--g) 0 8px,transparent 8px 14px);background-size:4px 14px;animation:lane .8s linear infinite}
 @keyframes lane{to{background-position:0 14px}}
-.fallback{display:none}
+.fallback{display:none;height:auto}
 .no-gl .fallback{display:block;position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:min(44vw,560px)}
 
 /* rota (3D journey) */
@@ -210,12 +210,12 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="lw"><img src="assets/logo.png" alt=""><div class="bar"><i></i></div></div></div>
+<div id="loader" aria-hidden="true"><div class="lw"><img src="assets/logo.svg" alt="" width="1660" height="752"><div class="bar"><i></i></div></div></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="Trans Teixeira, início"><img src="assets/logo.png" alt="Trans Teixeira" width="213" height="99"></a>
+    <a class="brand" href="#inicio" aria-label="Trans Teixeira, início"><img src="assets/logo.svg" alt="Trans Teixeira" width="1660" height="752"></a>
     <nav aria-label="Principal"><ul>
       <li><a href="#servicos" data-p="0.43">Serviços</a></li>
       <li><a href="#frota">Frota</a></li>
@@ -238,7 +238,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
           <a class="btn btn-line" href="#servicos" data-p="0.43">Ver serviços</a>
         </div>
       </div>
-      <img class="fallback" src="assets/logo.png" alt="">
+      <img class="fallback" src="assets/logo.svg" alt="" width="1660" height="752">
     </div>
     <div class="hint" aria-hidden="true"><span class="lane"></span>Desça para arrancar</div>
   </section>
@@ -405,7 +405,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo.png" alt="Trans Teixeira" width="213" height="99" loading="lazy">
+    <img src="assets/logo.svg" alt="Trans Teixeira" width="1660" height="752" loading="lazy">
     <p>Transporte rodoviário de mercadorias · Moçambique</p>
     <div class="credit"><p>© <span id="yr">2026</span> Trans Teixeira</p><p>Proposta de site preparada pela YFX</p></div>
   </div>
