@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 700 310">
+<defs>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c5cb"/><stop offset="1" stop-color="#e9eaee"/></linearGradient>
+<linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a2a"/><stop offset=".55" stop-color="#d40d17"/><stop offset="1" stop-color="#8e050c"/></linearGradient>
+<linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dade"/><stop offset=".55" stop-color="#b9bbc1"/><stop offset=".84" stop-color="#a30811"/><stop offset="1" stop-color="#e3141f"/></linearGradient>
+</defs>
+<path class="m-a" fill="url(#gB)" d="M5 335 L265 35 L337 35 L468 252 L392 252 L299 98 L84 335 Z"/>
+<path class="m-t" fill="url(#gR)" d="M196 242 L254 152 L312 242 Z"/>
+<path class="m-top" fill="url(#gB)" d="M354 35 L668 35 L644 95 L390 95 Z"/>
+<path class="m-s" fill="url(#gR)" d="M414 150 L598 150 Q692 150 692 242 Q692 335 598 335 L452 335 L472 280 L596 280 Q634 280 634 243 Q634 208 596 208 L450 208 Z"/>
+<path class="m-bar" fill="url(#gBar)" d="M128 335 L172 280 L600 280 L600 335 Z"/>
+</svg>

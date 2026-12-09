@@ -1,0 +1,16 @@
+{
+  "_nota": "Dados do site AS Logística & Serviços. Contactos vazios aparecem como 'Por confirmar'. Depois de editar: python3 src/build.py",
+  "whatsapp": "",
+  "telefone": "",
+  "email": "",
+  "endereco": "",
+  "cidades": ["Maputo", "Matola", "Xai-Xai", "Vilankulo", "Beira", "Chimoio", "Tete", "Quelimane", "Nampula", "Nacala", "Pemba", "Joanesburgo", "Harare", "Blantyre"],
+  "servicos": [
+    {"icon": "truck", "titulo": "Transporte rodoviário de carga", "en": "Road freight", "texto": "Camiões e semi-reboques para carga completa ou parcial, de porta a porta, dentro do país.", "en_txt": "Trucks and semi-trailers for full or part loads, door to door, across the country.", "tags": [["Carga completa", "Full load"], ["Carga parcial", "Part load"], ["Porta a porta", "Door to door"]]},
+    {"icon": "box", "titulo": "Contentores", "en": "Containers", "texto": "Contentores de 20 e 40 pés entre os portos de Maputo, Beira e Nacala e o destino final.", "en_txt": "20 and 40 ft containers between the ports of Maputo, Beira and Nacala and the final destination.", "tags": [["20'", "20'"], ["40'", "40'"], ["Porto ⇄ cliente", "Port ⇄ client"]]},
+    {"icon": "dist", "titulo": "Distribuição", "en": "Distribution", "texto": "Entregas regulares a lojas, obras e armazéns, com rotas planeadas para várias paragens.", "en_txt": "Regular deliveries to shops, building sites and warehouses, with routes planned for several stops.", "tags": [["Várias paragens", "Multi-stop"], ["Rotas fixas", "Fixed routes"]]},
+    {"icon": "ware", "titulo": "Armazenagem", "en": "Warehousing", "texto": "Guarda de mercadoria entre a chegada e a entrega, com controlo de entradas e saídas.", "en_txt": "Storage between arrival and delivery, with control of what comes in and goes out.", "tags": [["Curto prazo", "Short term"], ["Controlo de stock", "Stock control"]]},
+    {"icon": "crane", "titulo": "Carga e descarga", "en": "Loading and unloading", "texto": "Manuseamento, amarração e proteção da carga, para chegar ao destino como saiu.", "en_txt": "Handling, tie-down and protection, so the cargo arrives as it left.", "tags": [["Amarração", "Tie-down"], ["Lonas", "Covers"], ["Paletes", "Pallets"]]},
+    {"icon": "doc", "titulo": "Serviços logísticos", "en": "Logistics services", "texto": "Planeamento de viagens, documentação e acompanhamento da carga, à medida de cada cliente.", "en_txt": "Trip planning, paperwork and cargo follow-up, tailored to each client.", "tags": [["Planeamento", "Planning"], ["Documentação", "Paperwork"], ["Acompanhamento", "Follow-up"]]}
+  ]
+}

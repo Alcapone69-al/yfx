@@ -1,0 +1,15 @@
+{
+  "name": "as-logistica-site",
+  "private": true,
+  "description": "Código-fonte do site AS Logística & Serviços (YFX). Na pasta acima de src: python3 src/build.py",
+  "dependencies": {
+    "gsap": "3.12.5",
+    "lenis": "1.1.13",
+    "world-atlas": "2.0.2",
+    "topojson-client": "3.1.0",
+    "d3-geo": "3.1.2",
+    "@fontsource-variable/archivo": "*",
+    "@fontsource/cinzel": "*"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

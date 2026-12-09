@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AS Logística &amp; Serviços · Transporte de carga e logística em Moçambique</title>
+<meta name="description" content="AS Logística &amp; Serviços: transporte rodoviário de carga, contentores, distribuição e armazenagem em todo Moçambique e nos corredores regionais.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Cinzel;src:url(assets/fonts/cinzel.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#0b0b0d;--bg2:#111114;--card:#141417;--ink:#f3f1ed;--mute:#9b9ba4;--dim:#6b6b73;--line:rgba(255,255,255,.09);--red:#e3141f;--red2:#ff3d40;--silver:linear-gradient(180deg,#fff 0%,#c9cbd1 55%,#8d9098 100%);--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--red);color:#fff}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--red)}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(36px,5.6vw,84px)}
+h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,var(--red2),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.35vw,20px);color:#c8c7cc;max-width:56ch}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.lni{display:block;will-change:transform}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),border-color .3s}
+.btn svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 40px -10px rgba(227,20,31,.7)}
+.btn-red::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn-red:hover::after{transform:translateX(120%)}
+.btn-line{border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);background:rgba(255,255,255,.03)}
+.btn-line:hover{border-color:#fff}
+
+/* demo bar */
+.demo{position:fixed;top:0;left:0;right:0;z-index:90;height:28px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11.5px;letter-spacing:.06em;background:#f5c400;color:#111;font-weight:600}
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
+.loader .lmark{width:min(64vw,360px);position:relative}
+.loader .lmark svg{overflow:visible}
+.loader .lword{margin-top:18px;text-align:center;font:800 clamp(15px,2.6vw,22px)/1 Cinzel,serif;letter-spacing:.08em;color:#e9e9ec;white-space:nowrap}
+.loader .lword b{color:var(--red);font-weight:800}
+.loader .lword span{display:inline-block}
+.flare{position:absolute;left:50%;top:88%;width:240%;height:6px;transform:translate(-50%,-50%) scaleX(0);background:radial-gradient(closest-side,#fff,rgba(255,255,255,.4) 40%,transparent);filter:blur(1px);mix-blend-mode:screen;pointer-events:none}
+.flare::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0,rgba(255,255,255,.6) 20%,transparent 60%)}
+.lcount{position:absolute;bottom:34px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.lbar{position:absolute;bottom:0;left:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+
+/* nav */
+.nav{position:fixed;top:28px;left:0;right:0;z-index:50;transition:transform .6s var(--ease),background .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav.solid{background:rgba(11,11,13,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav.hide{transform:translateY(-110%)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:34px;width:auto}
+.brand span{font:800 12px/1.15 Cinzel,serif;letter-spacing:.1em;color:#ddd}
+.brand span b{color:var(--red)}
+.menu{display:flex;align-items:center;gap:34px;font-size:14px;font-weight:500}
+.menu a.l{position:relative;color:#d9d8dc}
+.menu a.l::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a.l:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;font-size:12px;font-weight:600}
+.lang a{padding:5px 10px;border-radius:99px;color:var(--mute)}
+.lang a.on{background:#fff;color:#111}
+.menu .btn{height:44px;padding:0 20px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);place-items:center}
+.burger i{display:block;width:18px;height:1.6px;background:#fff;position:relative;transition:transform .4s var(--ease)}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:#fff;transition:transform .4s var(--ease)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.open .burger i{background:transparent}.open .burger i::before{transform:translateY(6px) rotate(45deg)}.open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:150px 0 56px}
+#road{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .fall{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 62%,#3a1512 0%,#120d10 40%,#0b0b0d 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.35) 45%,transparent 70%),linear-gradient(0deg,var(--bg) 0%,transparent 32%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,8.4vw,136px);max-width:11ch;margin:22px 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:70px;padding-top:26px;border-top:1px solid var(--line)}
+.facts{display:flex;gap:clamp(22px,4vw,64px)}
+.facts div b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em}
+.facts div span{font-size:13px;color:var(--mute)}
+.scrollhint{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--red),transparent);position:relative;overflow:hidden}
+.scrollhint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:drip 2s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg)}
+.mtrack{display:flex;width:max-content;will-change:transform}
+.mtrack span{font:800 clamp(30px,4.4vw,64px)/1 Cinzel,serif;letter-spacing:.02em;padding-right:.9em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.mtrack span:nth-child(odd){color:#eceaea;-webkit-text-stroke:0}
+.mtrack span i{font-style:normal;color:var(--red);-webkit-text-stroke:0;padding-left:.9em}
+
+/* sections */
+.sec{position:relative;padding:clamp(100px,14vw,190px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(50px,6vw,90px);flex-wrap:wrap}
+.head h2{max-width:14ch;margin-top:20px}
+.head .lead{max-width:44ch}
+
+/* about */
+.manifest{font-size:clamp(28px,3.9vw,58px);font-weight:600;line-height:1.14;letter-spacing:-.02em;max-width:22ch;margin-top:26px}
+.manifest .w{color:rgba(255,255,255,.14);transition:color .2s}
+.manifest .w.on{color:var(--ink)}
+.manifest .w.red.on{color:var(--red2)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.pillar{padding:34px 34px 10px 0;border-right:1px solid var(--line)}
+.pillar+.pillar{padding-left:34px}
+.pillar:last-child{border-right:0}
+.pillar small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.pillar h3{font-size:24px;margin:16px 0 12px}
+.pillar p{color:var(--mute);font-size:16px}
+
+/* services: horizontal */
+.svc{padding-bottom:0}
+.hz{position:relative;overflow:hidden}
+.hztrack{display:flex;gap:22px;padding:0 var(--pad) 90px;width:max-content}
+.card{position:relative;width:min(420px,82vw);min-height:min(500px,62vh);border-radius:26px;padding:34px;background:linear-gradient(180deg,#17171a,#101012);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(227,20,31,.22),transparent 60%);opacity:0;transition:opacity .5s}
+.card:hover::before{opacity:1}
+.card .num{font:800 15px/1 Cinzel,serif;color:var(--red2);letter-spacing:.1em}
+.card .ico{width:80px;height:80px;margin:36px 0 auto;color:#e9e8ea}
+.card .ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.card .ico .rd{stroke:var(--red2)}
+.card h3{font-size:clamp(26px,2.3vw,32px);margin:40px 0 14px}
+.card p{color:var(--mute);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags li{list-style:none;font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:#cfced3}
+.card.cta{background:var(--red);border-color:transparent;justify-content:space-between}
+.card.cta h3{font-size:clamp(32px,3vw,44px);margin:0}
+.card.cta p{color:rgba(255,255,255,.85)}
+.card.cta .btn{background:#fff;color:#111;align-self:flex-start}
+.hzbar{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;height:1px;background:var(--line)}
+.hzbar i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+
+/* routes */
+.routes-sec{background:linear-gradient(180deg,var(--bg),#0e0e11 30%,var(--bg))}
+.rgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:start}
+.mapbox{position:sticky;top:110px;height:calc(100vh - 140px);max-height:900px;display:flex;align-items:center;justify-content:center;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#0d0d10}
+.map{height:100%;width:auto;max-width:100%}
+.map .cty{font:600 9.5px Archivo;letter-spacing:.2em;fill:#3c3c43}
+.map .r-base{fill:none;stroke:#2d2d33;stroke-width:2.2}
+.map .r-line{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(255,40,40,.8))}
+.map .r-x{fill:none;stroke:#8d8d96;stroke-width:1.4;stroke-dasharray:3 5;opacity:.25;transition:opacity .6s}
+.map .r-x.on{opacity:1}
+.map .city text{font:600 12.5px Archivo;fill:#8c8c95;transition:fill .4s}
+.map .city.big text{font-size:14px}
+.map .city .dot{fill:#5a5a62;transition:fill .4s}
+.map .city .pulse{fill:none;stroke:var(--red2);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.map .city.on text{fill:#fff}.map .city.on .dot{fill:var(--red2)}
+.map .city.on .pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.map .xl{font:600 11px Archivo;fill:#7b7b84;letter-spacing:.04em}
+.map .runner{fill:#fff;opacity:0}
+.mapkm{position:absolute;left:22px;top:18px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.mapkm b{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mapkm small{display:block;font-size:12px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}
+.steps{display:flex;flex-direction:column}
+.step{padding:40px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.step h3{font-size:clamp(26px,2.6vw,38px);margin:12px 0}
+.step p{color:var(--mute);max-width:42ch}
+.step .km{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#cfced3}
+.step .km span b{color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--dim);margin-top:26px}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;padding-top:60px}
+.proc .track{position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line)}
+.proc .track i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));transform:scaleX(0);transform-origin:left}
+.pstep{position:relative}
+.pstep .dotn{position:absolute;top:-46px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid #555;transition:all .5s var(--ease)}
+.pstep.on .dotn{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(227,20,31,.18)}
+.pstep b{font:800 54px/1 Cinzel,serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28)}
+.pstep h3{font-size:22px;margin:20px 0 10px}
+.pstep p{color:var(--mute);font-size:15.5px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.why div{background:var(--bg);padding:clamp(30px,4vw,54px);position:relative;overflow:hidden}
+.why div::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.why div:hover::after{transform:scaleX(1)}
+.why small{font:800 13px Cinzel,serif;color:var(--red2);letter-spacing:.1em}
+.why h3{font-size:clamp(24px,2.4vw,34px);margin:18px 0 12px}
+.why p{color:var(--mute);max-width:44ch}
+
+/* form */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.form{background:linear-gradient(180deg,#151518,#0f0f11);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select,.f textarea{height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0b0b0d;padding:0 16px;font-size:16px;outline:none;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+.f textarea{height:96px;padding:14px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(227,20,31,.16)}
+.f.err input,.f.err select{border-color:var(--red2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.14);font-size:14px;color:#d6d5da;transition:all .3s}
+.chips input:checked+span{background:#fff;color:#111;border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.dist{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(227,20,31,.08);border:1px dashed rgba(227,20,31,.4);font-size:14.5px;color:#e2e1e5}
+.dist b{font-size:20px;color:#fff}
+.form .btn{grid-column:1/-1;justify-content:center;height:60px;font-size:16px}
+.fmsg{grid-column:1/-1;font-size:13px;color:var(--dim);text-align:center}
+.qinfo .lead{margin:24px 0 34px}
+.qlist{display:flex;flex-direction:column;gap:16px}
+.qlist div{display:flex;gap:16px;align-items:flex-start;color:#cfced3}
+.qlist i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(227,20,31,.14);color:var(--red2);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+
+/* footer */
+.big{position:relative;padding:clamp(90px,12vw,160px) 0 40px;overflow:hidden;border-top:1px solid var(--line)}
+.big .bigmark{width:min(78vw,900px);margin:0 auto;opacity:.95}
+.big .bigmark svg path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.big .bigmark svg .m-t,.big .bigmark svg .m-s{stroke:var(--red2)}
+.big h2{text-align:center;margin:50px auto 30px;max-width:16ch}
+.big .ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:clamp(70px,9vw,120px)}
+.contacts a,.contacts div{background:var(--bg);padding:26px;display:flex;flex-direction:column;gap:6px;transition:background .4s}
+.contacts a:hover{background:#141417}
+.contacts small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.contacts b{font-weight:600;font-size:16.5px}
+.contacts .tbd{color:var(--dim);font-weight:500}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;font-size:13px;color:var(--dim)}
+.foot a{color:var(--mute)}
+
+/* km chip */
+.kmchip{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;background:rgba(20,20,23,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:12px;color:var(--mute);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.kmchip.on{opacity:1;transform:none}
+.kmchip .tag{background:#fff;color:#111;border-radius:7px;padding:5px 7px;font:800 11px/1 Archivo;letter-spacing:.05em;text-align:center}
+.kmchip .tag em{display:block;font-style:normal;color:var(--red);font-size:10px}
+.kmchip b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transform:scale(0);transition:transform .6s var(--ease)}
+.wa.on{transform:scale(1)}
+.wa svg{width:28px;height:28px;fill:#fff}
+.cursor{position:fixed;top:0;left:0;z-index:99;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease);opacity:0}
+.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+
+.reveal{opacity:0;transform:translateY(30px)}
+.noanim .reveal{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .menu{position:fixed;inset:0;top:0;flex-direction:column;justify-content:center;gap:28px;font-size:24px;background:rgba(11,11,13,.97);opacity:0;pointer-events:none;transition:opacity .4s}
+  .open .menu{opacity:1;pointer-events:auto}
+  .burger{display:grid;z-index:2}
+  .pillars{grid-template-columns:1fr}.pillar,.pillar+.pillar{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .rgrid,.quote{grid-template-columns:1fr}
+  .mapbox{top:38px;height:50vh;z-index:3;box-shadow:0 20px 40px -10px #0b0b0d}
+  .mapkm{left:14px;right:14px;top:10px}.mapkm>small{display:none}
+  .kmchip{display:none}
+  .rgrid{gap:10px}
+  .step{padding:30px 0}
+  .proc{grid-template-columns:1fr 1fr;row-gap:60px}
+  .proc .track{display:none}
+  .pstep .dotn{display:none}
+  .why{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr 1fr}
+  .hztrack{flex-direction:column;width:auto;padding-bottom:100px}
+  .card{width:auto;min-height:0}
+  .card .ico{margin:30px 0 0}
+  .hzbar{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .scrollhint{display:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .form{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr}
+  .facts{flex-wrap:wrap;gap:20px 30px}
+  .brand span{display:none}
+  .hero{padding-bottom:40px}
+  .mapkm b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.scrollhint i::after{animation:none}}
+</style>
+</head>
+<body class="loading">
+<div class="demo" data-en="Website demo · proposal prepared by YFX">Demonstração de website · proposta preparada pela YFX</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div>
+    <div class="lmark"><svg viewBox="0 30 700 310" role="img" aria-label="AS"><defs>
+<linearGradient id="LgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c5cb"/><stop offset="1" stop-color="#e9eaee"/></linearGradient>
+<linearGradient id="LgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a2a"/><stop offset=".55" stop-color="#d40d17"/><stop offset="1" stop-color="#8e050c"/></linearGradient>
+<linearGradient id="LgBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dade"/><stop offset=".55" stop-color="#b9bbc1"/><stop offset=".84" stop-color="#a30811"/><stop offset="1" stop-color="#e3141f"/></linearGradient>
+</defs>
+<path class="m-a" fill="url(#LgB)" d="M5 335 L265 35 L337 35 L468 252 L392 252 L299 98 L84 335 Z"/>
+<path class="m-t" fill="url(#LgR)" d="M196 242 L254 152 L312 242 Z"/>
+<path class="m-top" fill="url(#LgB)" d="M354 35 L668 35 L644 95 L390 95 Z"/>
+<path class="m-s" fill="url(#LgR)" d="M414 150 L598 150 Q692 150 692 242 Q692 335 598 335 L452 335 L472 280 L596 280 Q634 280 634 243 Q634 208 596 208 L450 208 Z"/>
+<path class="m-bar" fill="url(#LgBar)" d="M128 335 L172 280 L600 280 L600 335 Z"/>
+</svg><i class="flare"></i></div>
+    <div class="lword"><span>L</span><span>O</span><span>G</span><span>Í</span><span>S</span><span>T</span><span>I</span><span>C</span><span>A</span><span>&nbsp;</span><span><b>&amp;</b></span><span>&nbsp;</span><span>S</span><span>E</span><span>R</span><span>V</span><span>I</span><span>Ç</span><span>O</span><span>S</span></div>
+  </div>
+  <div class="lcount"><span>AS Logística &amp; Serviços</span><span id="lpct">000</span></div>
+  <i class="lbar" id="lbar"></i>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="AS Logística &amp; Serviços, início"><img src="assets/logo-mark-dark.svg" alt="AS" width="114" height="50"><span>LOGÍSTICA<br><b>&amp;</b> SERVIÇOS</span></a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a class="l" href="#empresa" data-en="Company">Empresa</a>
+      <a class="l" href="#servicos" data-en="Services">Serviços</a>
+      <a class="l" href="#rotas" data-en="Routes">Rotas</a>
+      <a class="l" href="#processo" data-en="How we work">Como trabalhamos</a>
+      <span class="lang" role="group" aria-label="Idioma / Language"><a href="?lang=pt" data-l="pt">PT</a><a href="?lang=en" data-l="en">EN</a></span>
+      <a class="btn btn-red" href="#cotacao" data-en="Request a quote">Pedir cotação</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="fall"></div>
+  <canvas id="road" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow h-in" data-en="Road freight · Logistics · Mozambique">Transporte rodoviário · Logística · Moçambique</span>
+    <h1 class="split" data-en="Your cargo, <em>on time.</em> Every route.">A sua carga, <em>a horas.</em> Em cada rota.</h1>
+    <p class="lead h-in" data-en="AS Logística &amp; Serviços moves freight by road across Mozambique and along the regional corridors, with a plan for every load and contact at every step.">A AS Logística &amp; Serviços leva a sua mercadoria por estrada a todo o Moçambique e pelos corredores regionais, com um plano para cada carga e contacto em cada etapa.</p>
+    <div class="ctas h-in">
+      <a class="btn btn-red mag" href="#cotacao"><span data-en="Request a quote">Pedir cotação</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line mag" href="#servicos" data-en="Our services">Os nossos serviços</a>
+    </div>
+    <div class="hero-foot h-in">
+      <div class="facts">
+        <div><b>EN1</b><span data-en="Maputo to Pemba">Maputo a Pemba</span></div>
+        <div><b>20' · 40'</b><span data-en="Containers">Contentores</span></div>
+        <div><b>3</b><span data-en="Regional corridors">Corredores regionais</span></div>
+      </div>
+      <div class="scrollhint"><i></i><span data-en="Scroll">Descer</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"><span>Transporte rodoviário<i>✦</i></span><span>Contentores<i>✦</i></span><span>Distribuição<i>✦</i></span><span>Armazenagem<i>✦</i></span><span>Logística<i>✦</i></span><span>Corredores regionais<i>✦</i></span><span>Transporte rodoviário<i>✦</i></span><span>Contentores<i>✦</i></span><span>Distribuição<i>✦</i></span><span>Armazenagem<i>✦</i></span><span>Logística<i>✦</i></span><span>Corredores regionais<i>✦</i></span></div></div>
+
+<section class="sec" id="empresa">
+  <div class="wrap">
+    <span class="eyebrow" data-en="The company">A empresa</span>
+    <p class="manifest" id="manifest" data-en="We are a Mozambican logistics company. We plan, load and deliver, so that your goods arrive *as* they left, *when* we promised.">Somos uma empresa moçambicana de logística. Planeamos, carregamos e entregamos, para que a sua mercadoria chegue *como* saiu, *quando* prometemos.</p>
+    <div class="pillars">
+      <div class="pillar reveal"><small data-en="Mission">Missão</small><h3 data-en="Move with certainty">Transportar com certeza</h3><p data-en="To move our clients' goods safely and on schedule, with honest prices and clear communication.">Levar a mercadoria dos nossos clientes com segurança e no prazo, com preços honestos e comunicação clara.</p></div>
+      <div class="pillar reveal"><small data-en="Vision">Visão</small><h3 data-en="A trusted name on the road">Um nome de confiança na estrada</h3><p data-en="To be the logistics partner Mozambican businesses call first, from the south to the north of the country.">Ser o parceiro de logística a quem as empresas moçambicanas ligam primeiro, do sul ao norte do país.</p></div>
+      <div class="pillar reveal"><small data-en="Values">Valores</small><h3 data-en="Word, care and time">Palavra, cuidado e tempo</h3><p data-en="We keep our word, we treat every load as if it were ours and we respect our clients' time.">Cumprimos o que dizemos, tratamos cada carga como se fosse nossa e respeitamos o tempo de quem nos contrata.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec svc" id="servicos">
+  <div class="wrap head">
+    <div><span class="eyebrow" data-en="Services">Serviços</span><h2 class="split" data-en="Everything your cargo <em>needs.</em>">Tudo o que a sua carga <em>precisa.</em></h2></div>
+    <p class="lead reveal" data-en="From one container to a full contract: we take care of transport, handling and storage, so you can take care of your business.">De um contentor a um contrato completo: tratamos do transporte, do manuseamento e da armazenagem, para que se possa concentrar no seu negócio.</p>
+  </div>
+  <div class="hz" id="hz">
+    <div class="hztrack" id="hztrack">
+      <article class="card"><span class="num">01</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M4 42V18h32v24"/><path d="M36 26h12l8 9v7h-4"/><path d="M36 42h-2M14 42h-4"/><circle cx="20" cy="45" r="5"/><circle cx="46" cy="45" r="5"/><path class="rd" d="M10 26h16M10 32h10"/></svg></div><h3 data-en="Road freight">Transporte rodoviário de carga</h3><p data-en="Trucks and semi-trailers for full or part loads, door to door, across the country.">Camiões e semi-reboques para carga completa ou parcial, de porta a porta, dentro do país.</p><ul class="tags"><li data-en="Full load">Carga completa</li><li data-en="Part load">Carga parcial</li><li data-en="Door to door">Porta a porta</li></ul></article>
+      <article class="card"><span class="num">02</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M6 20h52v28H6z"/><path d="M14 20v28M22 20v28M30 20v28M38 20v28M46 20v28"/><path class="rd" d="M50 26v16"/><path d="M6 20l6-6h40l6 6"/></svg></div><h3 data-en="Containers">Contentores</h3><p data-en="20 and 40 ft containers between the ports of Maputo, Beira and Nacala and the final destination.">Contentores de 20 e 40 pés entre os portos de Maputo, Beira e Nacala e o destino final.</p><ul class="tags"><li data-en="20&#x27;">20&#x27;</li><li data-en="40&#x27;">40&#x27;</li><li data-en="Port ⇄ client">Porto ⇄ cliente</li></ul></article>
+      <article class="card"><span class="num">03</span><div class="ico"><svg viewBox="0 0 64 64"><circle cx="14" cy="16" r="5"/><circle cx="50" cy="14" r="5"/><circle cx="48" cy="50" r="5"/><circle cx="12" cy="48" r="5"/><path class="rd" d="M32 32 14 16M32 32 50 14M32 32 48 50M32 32 12 48"/><circle cx="32" cy="32" r="6"/></svg></div><h3 data-en="Distribution">Distribuição</h3><p data-en="Regular deliveries to shops, building sites and warehouses, with routes planned for several stops.">Entregas regulares a lojas, obras e armazéns, com rotas planeadas para várias paragens.</p><ul class="tags"><li data-en="Multi-stop">Várias paragens</li><li data-en="Fixed routes">Rotas fixas</li></ul></article>
+      <article class="card"><span class="num">04</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M6 26 32 10l26 16v28H6z"/><path d="M16 54V34h32v20"/><path class="rd" d="M16 40h32M16 47h32"/></svg></div><h3 data-en="Warehousing">Armazenagem</h3><p data-en="Storage between arrival and delivery, with control of what comes in and goes out.">Guarda de mercadoria entre a chegada e a entrega, com controlo de entradas e saídas.</p><ul class="tags"><li data-en="Short term">Curto prazo</li><li data-en="Stock control">Controlo de stock</li></ul></article>
+      <article class="card"><span class="num">05</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M14 58V8l40 8H14"/><path d="M14 16l10-8"/><path d="M44 16v14"/><path class="rd" d="M36 30h16v14H36z"/><path d="M6 58h30"/></svg></div><h3 data-en="Loading and unloading">Carga e descarga</h3><p data-en="Handling, tie-down and protection, so the cargo arrives as it left.">Manuseamento, amarração e proteção da carga, para chegar ao destino como saiu.</p><ul class="tags"><li data-en="Tie-down">Amarração</li><li data-en="Covers">Lonas</li><li data-en="Pallets">Paletes</li></ul></article>
+      <article class="card"><span class="num">06</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M14 6h26l10 10v42H14z"/><path d="M40 6v10h10"/><path d="M22 28h20M22 36h20M22 44h12"/><path class="rd" d="M36 50l4 4 8-9"/></svg></div><h3 data-en="Logistics services">Serviços logísticos</h3><p data-en="Trip planning, paperwork and cargo follow-up, tailored to each client.">Planeamento de viagens, documentação e acompanhamento da carga, à medida de cada cliente.</p><ul class="tags"><li data-en="Planning">Planeamento</li><li data-en="Paperwork">Documentação</li><li data-en="Follow-up">Acompanhamento</li></ul></article>
+
+      <article class="card cta"><span class="num">→</span><div><h3 data-en="Have a load to move?">Tem uma carga para levar?</h3><p style="margin-top:16px" data-en="Tell us the route, the cargo and the date. We reply with a clear quote.">Diga-nos a rota, a carga e a data. Respondemos com uma cotação clara.</p></div><a class="btn" href="#cotacao"><span data-en="Request a quote">Pedir cotação</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    </div>
+    <div class="hzbar"><i id="hzbar"></i></div>
+  </div>
+</section>
+
+<section class="sec routes-sec" id="rotas">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-en="Routes">Rotas</span><h2 class="split" data-en="From Maputo <em>to Pemba</em> and beyond.">De Maputo <em>a Pemba</em> e além-fronteiras.</h2></div>
+    <p class="lead reveal" data-en="The national road EN1 is our backbone. From it we reach the ports, the provinces and the neighbouring countries.">A EN1 é a nossa espinha dorsal. A partir dela chegamos aos portos, às províncias e aos países vizinhos.</p></div>
+    <div class="rgrid">
+      <div class="mapbox" id="mapbox"><svg class="map" viewBox="0 0 560 820" role="img" aria-label="Mapa de Moçambique com os corredores de transporte: EN1 de Maputo a Pemba, Beira, Tete, Quelimane, Nacala e ligações à África do Sul, Zimbabwe e Malawi">
+<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="mz" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#26262b"/><stop offset="1" stop-color="#17171a"/></radialGradient>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#ffffff" opacity=".07"/></pattern></defs>
+<rect width="560" height="820" fill="url(#dots)"/><path d="M30.1,585.6L30.7,585.6L41.9,583.6L51.5,585.2L62.9,589.8L73.5,591.4L83.4,590.1L91.5,589.8L97.7,590.5L102.6,592.1L106.1,594.5L106.4,596.8L106.7,597.8L108.5,603.8L111.4,612.6L113.2,620.9L115.8,632.2L115.8,638.4L116.4,640.9L118.7,644L121.5,649.2L122.5,652.1L123.5,654.4L126.5,658.6L128.8,665L130.8,673.5L132.5,677.5L133,679.6L133.7,683.3L133.7,691L133.7,699.9L133.7,709.9L133.9,718.2L133.6,722.4L133.7,734.3L131.2,740.6L131.5,745.5L132.3,748.7L131.3,749.1L129.3,749.7L120.1,744.7L111.3,739.4L110,739.2L108.1,739.7L103,743.6L98.3,749.7L96.2,754.8L92.6,760.1L87.1,768.7L86.5,770.6L86.3,777.6L86.6,784.3L87.2,785.2L90.2,785.5L92.3,791L97.3,799.7L105.7,805.3L113.4,807.9L124.2,808.5L132.7,808.3L132.2,802.4L133,793L134.2,786.6L135.3,786.4L137.6,786.9L138.9,787.6L142.3,787.3L148.3,788.6L153.2,788.4L157.6,788.3L165.1,788L169.3,788L167.9,798.3L162.2,814.3L160.4,821.7L155.5,848.2L149.3,861.6L145.7,867.1L135.4,877L132.6,879L130,880.3L125.6,881.4L108.1,901.4L101.6,911.1L95.7,925.1L90,932.9L81.5,949.6L74,962.4L66.7,974.2L54.2,990.4L48.6,995.2L44.8,997.3L34.8,1006.8L20.7,1022L10.1,1035.7L-6,1051.1L-15.3,1058L-29.4,1071.4L-33.2,1073.3L-49,1085.8L-60.2,1093.5L-78.6,1102.3L-85.9,1104.8L-103.2,1102.4L-110.5,1103.7L-116.6,1109L-117.2,1116.7L-119.7,1117.9L-123.6,1117.6L-135.7,1114.3L-142.2,1114.9L-146.1,1119.1L-149.2,1124.3L-158.3,1124.5L-174.7,1119.1L-193.9,1115.8L-198.3,1115.5L-207.6,1119.5L-210.8,1120.1L-224.3,1119.2L-231.9,1116.7L-239.2,1116.7L-244.6,1118.8L-251.2,1119.5L-269.3,1134L-278.7,1134L-286.7,1135.7L-290.7,1135.7L-298.2,1133.7L-300.9,1133.8L-305.2,1134.7L-309.5,1137.2L-319.1,1138.3L-322.8,1140.6L-339.2,1153.8L-342.9,1153.3L-346,1152.4L-354.4,1152.3L-364.1,1145.2L-367.8,1145.7L-366.8,1143.5L-366.5,1139.7L-368.5,1137.1L-369.9,1135.9L-373.6,1136.2L-375.6,1132.9L-381.5,1132.7L-383.5,1133.4L-386.3,1133.6L-386.5,1130.3L-386.3,1128.3L-386.5,1125.2L-387.2,1121.4L-389.4,1120.1L-391.2,1119.6L-395.1,1119.9L-398,1120.3L-399.4,1121.5L-400.8,1124.2L-400.8,1132.8L-403,1130.3L-405.2,1125.2L-406,1119.7L-405.1,1113.3L-400.7,1110.9L-401.1,1106.5L-402,1102.8L-407,1093.1L-408.8,1088.7L-412.9,1085.7L-416.2,1078.6L-419.5,1076L-420.8,1071L-423.9,1067L-425,1060.7L-423.3,1057.1L-420.5,1055.1L-417.6,1058.2L-414.2,1057L-409.2,1052.4L-406.2,1045.5L-406.1,1034.5L-406.8,1027.6L-410.8,1009.9L-412.6,1005.9L-421.6,993.2L-431.9,976.4L-445,950L-451.2,934.2L-460.6,902.5L-469,884.7L-479.3,868.1L-480.5,867L-479,865L-473.4,861.1L-471,860.1L-469.6,860.6L-468.3,859.6L-467,857L-466.7,854.6L-466.2,851.1L-464.9,849L-463.6,845L-461.3,842.3L-456.5,840.6L-452.8,843L-451.2,845.2L-450.5,848.2L-448.9,849.6L-446.4,849.5L-444.5,851.4L-443.4,855.1L-443.7,857.8L-445.1,859.6L-445,861.7L-443,864.5L-442.2,867.1L-441,870.7L-434.3,872.6L-431,873.8L-425.5,874.2L-420,875.7L-415.1,878.4L-406.8,879.1L-395.4,877.7L-386,878.3L-378.6,881L-373.2,881.5L-369.8,879.8L-368.4,877.4L-368.8,874.2L-367.2,872.2L-363.5,871.4L-360.6,868.9L-358.3,865L-353,861.9L-344.9,859.4L-340.8,859.5L-340.8,853.2L-340.8,833.3L-340.8,813.4L-340.8,793.6L-340.8,773.9L-340.8,754.3L-340.8,734.8L-340.8,715.3L-340.8,697L-338.9,698.3L-326.4,708L-323,713.1L-321.4,716.4L-316,728.2L-312,738.8L-308.7,746.8L-308.5,750.5L-308,754.1L-307.5,755.8L-307.9,757.7L-310.2,762.1L-312.4,765.5L-315.3,770.1L-315.6,776.1L-314.7,783.3L-313,786.8L-310.7,788L-305.6,786.2L-302.3,786.7L-297.8,788.1L-282.6,787.3L-280.7,787.7L-275,788.2L-273,787.7L-271.3,786.1L-269.3,781.8L-267.6,780.4L-264.3,779.7L-260.5,778.6L-257.4,776.1L-252.4,767.6L-242.4,760.1L-239.3,758.4L-237.3,756.4L-235.7,753.6L-232.2,744.2L-229.5,736.4L-228.6,732.7L-226.2,726.7L-223.4,722.9L-220.6,720.9L-219.2,720.3L-215.5,719.4L-211,718.4L-206.1,719.4L-200.9,721.8L-194.9,725.7L-188.9,730.5L-186.1,733L-183.1,734.1L-177.8,734.5L-174.3,734.4L-168.8,739.2L-166.1,739.5L-159.9,741L-152.3,742.5L-147.5,742.3L-142.4,739.7L-138.7,739.6L-134,739.8L-128.7,739L-124.9,738L-121.9,735.7L-119.3,733.2L-116.3,725.8L-114.6,719.9L-111.9,713.1L-108.6,703.9L-107.5,697.5L-106.4,695.7L-101.7,693.8L-97.7,692.4L-87.1,689.9L-85,688.5L-83,685.5L-78.5,680.4L-72.8,676.1L-69.8,673.7L-64.5,653L-63.8,650.5L-60,645L-57.5,642.7L-56,642.7L-53.8,641.2L-51,638.4L-47.6,636.6L-43.6,636L-41,634.1L-39.9,631L-37.9,629.5L-34.9,629.6L-33.4,628.6L-32.9,626.6L-31.2,624.8L-28.1,623.3L-26.5,621.6L-26.4,619.6L-22.7,614.7L-15.4,607L-8.7,602.7L-2.3,601.8L3.7,600.3L9.3,597.9L13.6,594.3L16.3,589.3L20.9,586.5ZM5.4,934.3L11.8,931.5L14.8,929.6L16.9,928.2L19.6,926L20.6,920.6L21.3,916L23.4,913.8L25.6,912.3L27.4,909.9L29.6,904.3L31,898.8L31.3,896.5L30.4,894.1L29,891.7L27.7,888.3L26,887.8L22.7,885.9L18,882.2L13.9,878.9L10.1,874.1L8.5,873.4L4.8,870.1L3.1,868.3L1.9,866.1L1,865.3L-0.8,866L-5.2,866.9L-14.6,870.7L-20.4,874.3L-25.4,878.5L-30.5,880.1L-34.2,881.5L-37.2,886.3L-40,890.9L-42.5,894.9L-43.9,896.8L-45.2,898L-46.6,900.6L-49.1,904.9L-51.7,907.8L-55.1,909.4L-59.5,911.4L-61.1,912.6L-61.2,914.4L-59.7,918.5L-58.1,922.4L-55.7,927L-53.8,930.3L-51,934.5L-49.3,936.9L-49.4,941L-48.9,942.4L-48,944.1L-47.2,944.6L-46.3,945.1L-43.9,946.3L-43.3,947.1L-41.6,948.5L-40,951L-36.9,954.5L-33.5,957.1L-27.7,958.3L-23.1,959.1L-21.5,958.6L-20,956.4L-18.7,953.7L-18.3,950.3L-16.8,948.5L-11.3,939.6L-8.3,936.4L-6.5,936.2L-4,935.6L-1,935.3L1.2,935.6L1.8,935.4ZM365.9,1792.5L364.2,1793.6L356.2,1792.6L355.3,1790.4L357.8,1786.9L359,1785.5L363.2,1786.2L366.6,1789.1L367.2,1790Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M132.3,748.7L133.2,749.3L136.7,751.3L137,755.4L136.7,760L136,762.9L136.3,765.8L137.4,770.3L138.6,773.4L138.9,787.6L137.6,786.9L135.3,786.4L134.2,786.6L133,793L132.2,802.4L132.7,808.3L124.2,808.5L113.4,807.9L105.7,805.3L97.3,799.7L92.3,791L90.2,785.5L87.2,785.2L86.6,784.3L86.3,777.6L86.5,770.6L87.1,768.7L92.6,760.1L96.2,754.8L98.3,749.7L103,743.6L108.1,739.7L110,739.2L111.3,739.4L120.1,744.7L129.3,749.7L131.3,749.1Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M106.1,594.5L102.6,592.1L97.7,590.5L91.5,589.8L83.4,590.1L73.5,591.4L62.9,589.8L51.5,585.2L41.9,583.6L30.7,585.6L30.1,585.6L28.3,584.1L25.1,580.8L20,580.2L18.6,579.3L17.5,578.2L16.6,576.5L16.3,574.8L17.2,569.3L16.7,568.7L15.3,568L12.6,567.4L5.8,564.9L-2.8,562.5L-16.6,559.9L-22,559.2L-23.2,558.4L-24.8,556.4L-27.5,550.1L-29.9,546L-35.9,539.6L-36.9,537.6L-36.6,532.5L-36.1,528.5L-35.5,525L-35.8,521.7L-35.9,517.8L-35.6,515L-36.5,513.9L-38.6,513.1L-44.7,512.7L-52.3,512.8L-52.4,508.7L-53.1,502.4L-54.6,498.8L-56.3,496.9L-59.7,494.9L-66.7,492.2L-76,488.1L-84.2,482.1L-93.3,474.6L-96.3,473.3L-99.7,466.2L-104.8,454.1L-104.5,450.1L-105.2,448.2L-110.3,442.2L-111.3,439.2L-112.3,436.1L-120.3,427.4L-123,423.6L-125.1,418.8L-127.1,415L-129,413.4L-131.3,410.8L-132.8,407.7L-133.5,405.5L-133,402.5L-132.1,400.4L-124.6,402.6L-120.3,402.8L-117,401.7L-113.1,403.1L-108.2,407L-102.9,407.8L-97.4,405.4L-89.7,406.1L-80,410L-72.1,410.8L-62.5,407.3L-54,397.8L-46,388.8L-38.2,378.4L-33.4,370.1L-26.5,363.3L-17.3,358L-8,353.7L6.2,348.2L9.2,343.8L10.1,338.9L10.1,332.2L10.8,327.8L12.3,325.9L14.6,324.3L17.7,322.3L27.1,317.1L35,313.9L44.6,311.7L55,311.7L65.1,311.7L71,311.7L71,318.1L71.4,325.4L72.5,326.1L80.2,326.3L92.5,326.9L104.1,327.3L111.7,332.6L114.2,333.7L122.1,335.1L132,344L144,344.8L152.2,347.6L159.5,350.6L163.6,354.2L166.3,355.1L170,355.4L171.9,355.7L171.5,358.3L169,362.8L169.3,369.2L172.7,378L173.2,385.7L172,399.3L172.2,412.5L172.5,417.2L173,420.3L173.7,422L173.6,424L171.6,429.6L170,435.4L169.9,437.7L169.3,439.4L168.2,440.9L162.9,443.5L162.1,445.2L162.1,448.3L162.6,450.8L164.6,451.7L167,453.2L167.9,455.1L167.9,457.1L167.2,460.8L165.1,467L167.2,474.1L169.6,478.7L172.7,484L174.2,487.3L174,489.7L173.6,492L168.8,501.8L165.2,507.9L160.9,514.4L155.2,518.5L153.8,520.5L153.2,522.7L153.4,527.7L153.2,532.7L148.4,540.7L151.4,547.4L150.7,548.1L149,549.1L142,556.7L135,564.5L129.9,570.2L123.9,576.7L117.4,583.9L111.8,590.1Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M71,311.7L65.1,311.7L55,311.7L44.6,311.7L35,313.9L27.1,317.1L17.7,322.3L14.6,324.3L12.3,325.9L10.8,327.8L10.1,332.2L10.1,338.9L9.2,343.8L6.2,348.2L-8,353.7L-17.3,358L-26.5,363.3L-33.4,370.1L-38.2,378.4L-46,388.8L-54,397.8L-62.5,407.3L-72.1,410.8L-80,410L-89.7,406.1L-97.4,405.4L-102.9,407.8L-108.2,407L-113.1,403.1L-117,401.7L-120.3,402.8L-124.6,402.6L-132.1,400.4L-138.8,393.8L-142.4,391.1L-145.1,390.1L-152.9,389L-171.1,387.5L-173,387.8L-180.5,389.1L-189.9,390.8L-197.9,392.4L-206.4,394.1L-214.2,387.2L-223.2,379.4L-232.5,370.7L-239.4,363.8L-242.9,359.9L-249,354.7L-253.4,352.2L-255.1,350.9L-259.4,337.1L-261.8,324.5L-261.8,315L-261.8,301.8L-261.8,288.7L-261.8,275.5L-261.8,262.5L-261.8,249.4L-261.8,236.3L-261.8,223.2L-261.8,210.2L-261.8,203.8L-252.7,203.8L-242.4,203.8L-231.6,203.8L-219.8,203.8L-208.1,203.8L-196.3,203.8L-188.1,203.8L-185.9,203.8L-183.4,203.3L-183.2,202.1L-186.6,195.7L-186.3,193.4L-185.5,189.1L-184.1,185.3L-182.2,180.4L-182.1,177.5L-183.5,168.1L-183.4,162.9L-182.9,157.4L-182.5,152.2L-183.1,148.6L-182.5,146.7L-181.4,143.9L-180.8,140.7L-180.1,139.3L-180.2,138L-180.9,135.7L-181.5,130.4L-182.4,123.1L-183.2,117.8L-181.8,118.1L-178.8,118.6L-177.4,121.2L-176.5,124.1L-174.5,124.2L-169.3,125.9L-167.4,128.2L-166.3,133.3L-167,135.9L-168.7,138L-167,139.8L-163.4,141.1L-161.4,140.6L-155.5,137.2L-153.2,136.6L-150.1,135.9L-147.2,135L-139.4,133.5L-135.1,132.8L-132.7,131.5L-131,131.5L-129.7,132.5L-130.8,136.1L-131.3,139.3L-129.7,145.3L-128.6,148.1L-126,150.2L-124.2,151.2L-122.2,153.4L-117.9,153L-108.6,156.1L-105.8,157.5L-101.8,158.9L-99.1,159.4L-89.4,160.5L-85.9,161.2L-79.3,162.2L-74.1,162.4L-70.2,161.9L-67.7,161L-66.1,160L-65.4,159.3L-64.2,156.3L-62.2,149.7L-61.5,147.8L-59.5,146.9L-57,146.3L-55.6,147.4L-53.8,154.6L-46.6,161.1L-44,166.6L-42.2,171.2L-40.6,172.5L-37.9,174.1L-33.4,174.7L-29.4,174.9L-21.1,178.2L-14.4,180.9L-9.6,182.8L-7.4,184.3L-5.9,186.7L-5,188.6L-3.6,193.3L-2,197.1L0.5,197.9L2.8,198.2L5.1,200.8L6.8,203.1L10.2,208.7L12.6,212.5L13.5,216.3L16.3,218.8L20.2,219.8L23.7,220L25.7,218.9L30.8,216.9L34.8,214.7L37.7,213.9L39.4,214.4L40.7,216L41.4,219L41.5,220.7L44.4,222.2L46.4,221.6L47.2,219.8L47.2,218.9L47.2,210.6L47.2,203.5L47.2,196.8L47.2,188.6L47.2,181.5L47.2,175.7L47.2,169.6L45.4,169.9L43.1,171.3L37.8,171.5L35.8,172.5L35.3,174.2L35.5,176.2L35.7,178.9L35,180.3L32.7,180.8L29.3,179.7L23.3,178.3L18.3,177.5L14.8,173.7L9.8,168.2L6.6,165.4L-1,159.6L-2.3,158.4L-4.7,155.8L-6.7,151.1L-7.7,148.1L-8.6,145.8L-9.7,142.5L-7.9,137.3L-5.2,127.4L-3.3,120.3L-2.3,115L1.5,109.7L1.8,104.9L0.2,98.8L0.7,95.3L0.8,86.8L1.1,79.5L1.1,76L0.1,69.9L-2.5,63.1L-8,53.7L-8,51.7L-4.6,49.5L0.5,45.6L3.1,43.3L6.2,40L7.6,38.3L10.6,34.1L12.5,30.7L13.2,26.3L11.8,22.1L14.6,21.3L24.3,19.8L34.8,18.2L46.1,16.5L57.3,14.7L68.3,13L78.1,11.5L84.9,10.4L86.1,13.4L88.1,18.1L90.6,21.7L93.6,24.7L96.2,26.6L97.9,27.2L108.7,26.9L112.5,28.8L115.9,31.3L116.8,34.9L119.1,37.2L121.5,39L122.5,39.2L124.2,38.8L127.2,38.8L129.9,39.6L131.2,40.4L131.3,43.5L132,44.9L135.7,45.4L139.4,45.6L143.1,47.7L147,48.1L151.5,49L153.7,51.2L158.4,53.6L164.2,55.6L168.5,57.9L170.7,59L170.9,60.1L171.9,62.1L173,63.5L173.2,65.7L173.7,67.6L175.4,68.1L176.7,68.2L178,66.8L179.7,66.8L181.6,67.8L182.3,70L183.8,73.1L186.1,75.2L187.8,77.2L187.3,80.9L186.3,84.3L189.4,87.6L193.7,90.8L194.8,92.2L195.1,96.9L195.8,98.5L198.6,102.4L200.1,105L199.9,106.5L192.2,114.3L189.8,115L187.5,115.5L185.4,117.1L184.3,118.7L184.7,119.6L185.5,122.2L187.3,126.4L189,129.4L187.5,133L184.5,139.2L183.1,139.8L182.8,144.6L183.8,146.2L185.3,147.6L185.8,150.9L186,155.3L185.8,158.8L183.8,167.9L187.4,175.8L188.5,176.7L193.4,176.7L194.1,177.4L192.9,179.6L191,182L189.7,183.1L183.6,185.8L174.7,188.8L172.9,191.7L171.7,195.9L172.7,198.3L173.9,199.8L173.4,203.4L172.7,207.2L173,210.2L172.6,212.9L171.5,214.3L169.9,218.3L168,222.4L166.5,224.2L164.3,226.2L160.9,227.8L160.9,228.6L164.9,230.5L165.9,231.8L166.2,232.7L165.3,233.5L164.6,234.7L166.5,236L168.6,237.1L170.7,239.8L172.6,243.6L173.2,244.8L173.6,245.4L174.3,245.5L175.6,244.9L178,242.8L179.7,242.1L181.8,245.1L173.3,248L168.9,249.4L156.2,253.8L145.1,257.7L142.3,258.4L136.4,260.3L133.6,261.4L123.6,264.7L119.5,266.4L116.1,268L107.8,270.5L100,272.8L91.5,275.2L81.9,277.9L76.5,279.9L73,281.6L64.4,284.9L64,285.8L64.1,288L65.3,292.8L67.4,297.1L69.1,299.6L70.3,306Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M241.9,167.8L240.5,168.1L239.6,167.4L239.8,165.2L240.3,163.7L241.6,163.4L242.6,163.8L243.3,164.6L243.3,165.7L242.9,166.9ZM238.8,163.9L238.1,166L236.4,166L234.8,164.1L235.4,162.6L236.8,162.2L238.1,162.7ZM181.8,245.1L179.7,242.1L178,242.8L175.6,244.9L174.3,245.5L173.6,245.4L173.2,244.8L172.6,243.6L170.7,239.8L168.6,237.1L166.5,236L164.6,234.7L165.3,233.5L166.2,232.7L165.9,231.8L164.9,230.5L160.9,228.6L160.9,227.8L164.3,226.2L166.5,224.2L168,222.4L169.9,218.3L171.5,214.3L172.6,212.9L173,210.2L172.7,207.2L173.4,203.4L173.9,199.8L172.7,198.3L171.7,195.9L172.9,191.7L174.7,188.8L183.6,185.8L189.7,183.1L191,182L192.9,179.6L194.1,177.4L193.4,176.7L188.5,176.7L187.4,175.8L183.8,167.9L185.8,158.8L186,155.3L185.8,150.9L185.3,147.6L183.8,146.2L182.8,144.6L183.1,139.8L184.5,139.2L187.5,133L189,129.4L187.3,126.4L185.5,122.2L184.7,119.6L184.3,118.7L185.4,117.1L187.5,115.5L189.8,115L192.2,114.3L199.9,106.5L200.1,105L198.6,102.4L195.8,98.5L195.1,96.9L194.8,92.2L193.7,90.8L189.4,87.6L186.3,84.3L187.3,80.9L187.8,77.2L186.1,75.2L183.8,73.1L182.3,70L181.6,67.8L179.7,66.8L178,66.8L176.7,68.2L175.4,68.1L173.7,67.6L173.2,65.7L173,63.5L171.9,62.1L170.9,60.1L170.7,59L171.5,58.7L172.9,58.5L179,62.5L182.8,62.7L187,63.5L190.5,67.1L192.4,67.5L194.8,67.1L201.5,66.6L204.2,67.2L207.6,69.3L209,69.6L211.2,69.6L211.6,69.1L211.9,67.8L211.4,65.3L211.9,64L213.3,62.5L216.9,64.2L226.1,72L226.4,73L232.2,80.7L234.1,84L234.1,85.7L235.9,92.5L236.4,95.6L235.9,98L236.1,100L236.8,102.7L236.5,103.9L238.6,107.9L239.6,111.3L239.8,114.6L239.2,117.9L237.4,122.6L237.1,124.5L237.5,126.2L238.6,128.1L240.6,130.1L242.2,132.6L243.2,135.5L244,136.8L245,136.7L247,137.1L248.6,138.8L250.4,141.7L251,144.9L251.3,146.3L246,146.2L239.5,146.7L237.9,148L237.4,150.8L235.4,156.6L234.2,158.8L231.7,162.6L228.2,168.2L227.5,170L227.7,171.8L229.7,179.4L231.8,187.2L232.5,190.3L234.1,200.8L234.9,208.2L234.9,212.6L235.6,218.4L237.6,221.6L239.6,223.6L247,224.8L249.3,226.3L253.4,229.9L262.7,240.2L267.8,246.9L272.2,252.7L280.2,263.5L286.5,271.8L287.2,279.7L288.3,280.9L286.2,286.7L284.7,296.2L285.7,302.5L285.3,313.2L284.2,324.6L282.8,328.8L281,330.3L276.6,331.5L267.1,332.9L265.7,334.3L264.5,336.5L262.5,341.8L260.3,347.2L259.6,349.4L260,349.9L262,352.7L264.1,359.6L264.4,371.6L263.7,372.5L261,373L257.8,372.8L256.6,372.2L255.6,370.8L254.7,368.3L256.7,366.5L257.4,363.4L256.1,360.7L253.6,360.1L250.3,357.7L243.5,349.7L237.6,344.1L234.4,339.5L230.8,337.6L230,336.5L229.1,334.6L229.1,331.7L229.4,329.6L228.2,327.3L224.8,323.7L223.3,321.7L223.1,319.4L224.5,317L227.5,314.2L229.8,308.5L230.7,304.9L234.8,297.5L235.4,291.1L235.5,286L235.2,282.1L234.1,274.3L233.4,268.9L228.2,261.8L226.5,261.1L221.7,261.8L217.4,262.8L215.4,264.2L212.2,264.3L204,265.6L201.3,266.1L199.9,267.4L199.1,267.7L193.8,262.2L189.2,256.3L183.6,246.3Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M430.8,-70L433.8,-61.5L433.3,-59.9L431.2,-59L430.1,-58.9L428.8,-60.3L427.8,-63.1L426.2,-62.4L423.5,-65.9L420.7,-66L418.2,-70.1L419.2,-73.6L418.7,-79.7L421.7,-82.8L423.4,-88L425.2,-84.4L425.6,-78.9L428.2,-72.4L430.3,-70.4ZM445.3,-120.4L445.6,-118.4L444.9,-116.5L445,-110.5L444.9,-106.5L442.6,-101L440.7,-99.1L439,-99.6L437.7,-100.5L436.6,-102L438.7,-112.2L437.7,-119.5L442,-118.8ZM170.7,59L168.5,57.9L164.2,55.6L158.4,53.6L153.7,51.2L151.5,49L147,48.1L143.1,47.7L139.4,45.6L135.7,45.4L132,44.9L131.3,43.5L131.2,40.4L129.9,39.6L127.2,38.8L124.2,38.8L122.5,39.2L121.5,39L119.1,37.2L116.8,34.9L115.9,31.3L112.5,28.8L108.7,26.9L97.9,27.2L96.2,26.6L93.6,24.7L90.6,21.7L88.1,18.1L86.1,13.4L84.9,10.4L83.8,6.9L81.1,1.6L77.4,-6L74.5,-12.2L71.4,-18.8L70.1,-23.6L67.7,-29L63.7,-35.7L61.7,-38.2L59.4,-40.5L53.8,-45L47.3,-49.4L43.8,-52.4L39.1,-61.2L37.1,-64.5L35.8,-70.1L34.7,-76L35.1,-78.3L39.4,-85.8L39.8,-88L39.2,-90.9L37.2,-96.9L35.7,-100.7L34.5,-104.1L32.4,-109.7L29.3,-117.3L28.6,-120.7L28.6,-123.2L30.3,-129.8L31.7,-136.6L31.7,-138.5L44.1,-138.3L46.2,-139.8L53.2,-144.1L61.2,-152.9L62.7,-156.6L65.9,-162.3L69.1,-165L70.3,-167L71.1,-170L72.1,-172.6L76.2,-176.4L80.2,-179.3L79.9,-180.6L79.4,-181.4L80.1,-182.1L82.2,-183.7L86.5,-185L87.3,-188L87.3,-191.3L86.6,-193.2L86.8,-195.3L86.1,-196.5L83.4,-196.9L79.2,-198.5L75.7,-199.2L73.3,-200.2L72.4,-200.9L72.1,-202.9L72.7,-205.1L73.1,-205.7L74,-208.1L72.4,-209.4L72.1,-210.1L72.8,-211.2L76.4,-218.6L77.2,-219.7L78.8,-219.8L81.2,-220.7L83.5,-221.1L85.5,-220.8L86.8,-221.2L88.1,-222.1L89,-225L89.9,-229.8L89.5,-233.7L87.6,-236.8L87.2,-241.4L88.1,-247.6L87.3,-252.8L85.3,-256.9L83.4,-259.4L80.2,-260.5L75.4,-266.8L73.8,-269.9L74.1,-271.8L75.4,-272.4L75.8,-272.6L78.9,-272.3L81.9,-273L84.6,-274.7L87.3,-275.3L87.9,-275.1L88.6,-274.9L92.9,-274.9L99.9,-274.9L106.8,-274.9L114,-274.9L120.9,-274.9L127.9,-274.9L135,-274.9L142,-274.9L149.1,-274.9L156.1,-274.9L163.1,-274.9L170.2,-274.9L177.1,-274.9L184.3,-274.9L191.2,-274.9L198.2,-274.9L205.3,-274.9L209.6,-274.9L212.6,-274.9L215.4,-273.5L218.6,-271.7L227.1,-267L235.5,-262.3L243.9,-257.6L252.3,-252.9L260.7,-248.2L269.2,-243.5L277.6,-238.8L286,-234L294.4,-229.4L302.8,-224.6L311.4,-219.9L319.8,-215.2L328.2,-210.5L336.6,-205.8L345.1,-201.1L353.5,-196.4L357.5,-194.1L358,-193.1L358.8,-188.9L359.2,-186.2L359,-183.8L356.8,-179.8L356.1,-177.7L356.1,-176.2L356.6,-175.7L358.5,-175.5L360.2,-174.5L360.7,-173.8L362,-170.7L363.6,-169.2L367.2,-166.7L373.1,-162.3L379.2,-157.9L385.4,-153.5L391.3,-149.1L397.5,-144.7L403.6,-140.4L409.6,-136L415.7,-131.6L418.7,-129.4L419.8,-128.9L419.1,-125.5L416,-117.5L415.8,-114.1L414.5,-110.1L413.4,-107.5L410.3,-96.1L407.6,-91.8L404,-81.8L403.3,-74.2L405.4,-68.8L406.1,-63.8L410.4,-58.8L413.7,-57.1L416.1,-54.8L420.1,-49.7L422.5,-44.5L429.8,-42L432.6,-36.2L431.6,-32.2L428.2,-28.9L425.1,-23.6L422.5,-16.5L422.4,-5.8L424.2,-7.4L428.1,-4.7L428.5,3.2L424.5,12.4L423.4,16.7L423.1,20.4L426.1,31.5L430.3,37.2L430.1,39L428.9,40.4L436.5,50.4L435.8,59.1L438.6,65.9L439.9,71.7L441.7,76.2L442,79.3L439.7,82.8L445.3,83.6L448.4,86.5L450,89.2L454,89.1L456.1,90.9L459.2,92.4L465.9,97L467.8,99.3L468.5,100.6L468.9,101.4L464.4,104.9L457.2,110.4L450.1,115.8L443.4,119.4L438.6,121.2L433.3,122.1L428.5,124.4L423.8,127.9L417.8,129.7L410.6,129.7L403,132.2L395.5,136.9L391.1,139.7L383.9,135.5L378.5,134.2L372.3,134.3L368.4,134.9L367,135.7L365.9,138.3L364.9,142.4L360.7,146.4L353.5,150.2L346.8,151.6L340.7,150.7L336.6,149.1L334.4,146.9L331.1,145.8L327,146L323,147.6L319.2,150.6L312.9,151.8L304.5,151.5L300.1,150L299.4,147.6L295.7,144.6L289,141.3L284,141.3L280.8,144.4L277.9,146.4L275.2,147.3L272.9,147.4L270.8,146.7L269.5,146.5L260.1,146.2L251.3,146.3L251,144.9L250.4,141.7L248.6,138.8L247,137.1L245,136.7L244,136.8L243.2,135.5L242.2,132.6L240.6,130.1L238.6,128.1L237.5,126.2L237.1,124.5L237.4,122.6L239.2,117.9L239.8,114.6L239.6,111.3L238.6,107.9L236.5,103.9L236.8,102.7L236.1,100L235.9,98L236.4,95.6L235.9,92.5L234.1,85.7L234.1,84L232.2,80.7L226.4,73L226.1,72L216.9,64.2L213.3,62.5L211.9,64L211.4,65.3L211.9,67.8L211.6,69.1L211.2,69.6L209,69.6L207.6,69.3L204.2,67.2L201.5,66.6L194.8,67.1L192.4,67.5L190.5,67.1L187,63.5L182.8,62.7L179,62.5L172.9,58.5L171.5,58.7ZM439.2,1.8L437,2.3L436.2,1.8L434.9,0.2L437.2,-1.3L439.5,-4L444.6,-8.1L446.3,-10.7L447,-11.3L446.6,-8.1L443.7,-1.3L441.2,-0.8Z" fill="#111114" stroke="#2c2c31" stroke-width=".8"/><path d="M106.1,594.5L111.8,590.1L117.4,583.9L123.9,576.7L129.9,570.2L135,564.5L142,556.7L149,549.1L150.7,548.1L151.4,547.4L148.4,540.7L153.2,532.7L153.4,527.7L153.2,522.7L153.8,520.5L155.2,518.5L160.9,514.4L165.2,507.9L168.8,501.8L173.6,492L174,489.7L174.2,487.3L172.7,484L169.6,478.7L167.2,474.1L165.1,467L167.2,460.8L167.9,457.1L167.9,455.1L167,453.2L164.6,451.7L162.6,450.8L162.1,448.3L162.1,445.2L162.9,443.5L168.2,440.9L169.3,439.4L169.9,437.7L170,435.4L171.6,429.6L173.6,424L173.7,422L173,420.3L172.5,417.2L172.2,412.5L172,399.3L173.2,385.7L172.7,378L169.3,369.2L169,362.8L171.5,358.3L171.9,355.7L170,355.4L166.3,355.1L163.6,354.2L159.5,350.6L152.2,347.6L144,344.8L132,344L122.1,335.1L114.2,333.7L111.7,332.6L104.1,327.3L92.5,326.9L80.2,326.3L72.5,326.1L71.4,325.4L71,318.1L71,311.7L70.3,306L69.1,299.6L67.4,297.1L65.3,292.8L64.1,288L64,285.8L64.4,284.9L73,281.6L76.5,279.9L81.9,277.9L91.5,275.2L100,272.8L107.8,270.5L116.1,268L119.5,266.4L123.6,264.7L133.6,261.4L136.4,260.3L142.3,258.4L145.1,257.7L156.2,253.8L168.9,249.4L173.3,248L181.8,245.1L183.6,246.3L189.2,256.3L193.8,262.2L199.1,267.7L199.9,267.4L201.3,266.1L204,265.6L212.2,264.3L215.4,264.2L217.4,262.8L221.7,261.8L226.5,261.1L228.2,261.8L233.4,268.9L234.1,274.3L235.2,282.1L235.5,286L235.4,291.1L234.8,297.5L230.7,304.9L229.8,308.5L227.5,314.2L224.5,317L223.1,319.4L223.3,321.7L224.8,323.7L228.2,327.3L229.4,329.6L229.1,331.7L229.1,334.6L230,336.5L230.8,337.6L234.4,339.5L237.6,344.1L243.5,349.7L250.3,357.7L253.6,360.1L256.1,360.7L257.4,363.4L256.7,366.5L254.7,368.3L255.6,370.8L256.6,372.2L257.8,372.8L261,373L263.7,372.5L264.4,371.6L264.1,359.6L262,352.7L260,349.9L259.6,349.4L260.3,347.2L262.5,341.8L264.5,336.5L265.7,334.3L267.1,332.9L276.6,331.5L281,330.3L282.8,328.8L284.2,324.6L285.3,313.2L285.7,302.5L284.7,296.2L286.2,286.7L288.3,280.9L287.2,279.7L286.5,271.8L280.2,263.5L272.2,252.7L267.8,246.9L262.7,240.2L253.4,229.9L249.3,226.3L247,224.8L239.6,223.6L237.6,221.6L235.6,218.4L234.9,212.6L234.9,208.2L234.1,200.8L232.5,190.3L231.8,187.2L229.7,179.4L227.7,171.8L227.5,170L228.2,168.2L231.7,162.6L234.2,158.8L235.4,156.6L237.4,150.8L237.9,148L239.5,146.7L246,146.2L251.3,146.3L260.1,146.2L269.5,146.5L270.8,146.7L272.9,147.4L275.2,147.3L277.9,146.4L280.8,144.4L284,141.3L289,141.3L295.7,144.6L299.4,147.6L300.1,150L304.5,151.5L312.9,151.8L319.2,150.6L323,147.6L327,146L331.1,145.8L334.4,146.9L336.6,149.1L340.7,150.7L346.8,151.6L353.5,150.2L360.7,146.4L364.9,142.4L365.9,138.3L367,135.7L368.4,134.9L372.3,134.3L378.5,134.2L383.9,135.5L391.1,139.7L395.5,136.9L403,132.2L410.6,129.7L417.8,129.7L423.8,127.9L428.5,124.4L433.3,122.1L438.6,121.2L443.4,119.4L450.1,115.8L457.2,110.4L464.4,104.9L468.9,101.4L471,105.6L474.7,109.4L472.6,111.5L469.9,113.5L474.2,116.2L471,120.1L470.6,122.9L471.5,124L472.2,125.7L470.1,130.2L467.2,133.7L466.5,136.4L469.1,141.1L467.8,149.5L470.2,157L470.8,160.9L471.6,163.5L470.5,168.2L470.8,176L471.3,179.2L469.9,183.2L472.3,184.6L473.6,189.1L473.2,194.1L472.5,196.7L468.3,200L467.8,201.2L467.9,203.1L473,203.2L473.3,206.2L472.9,208.5L473.2,212.9L472.5,215.7L473.6,219L472.2,222.6L472.8,225.4L472.8,229L474,238.2L474.2,249.5L474.5,251.3L476.3,252.6L478.9,253.2L478.9,256.3L475.9,260.4L475.7,262.9L476.2,266.4L479.3,261.6L481.3,261.7L483,263.5L482.7,266.3L483.3,267.7L483,270.4L484,273.8L483.6,276.8L481.3,278.9L478.3,282.4L477.7,285.8L478,288L476,288.7L475,290L476.5,293.2L476.3,296L472.8,304.7L463.1,316.6L458.8,320.9L455,325.5L455,327.4L454.5,329.1L450,335.6L445.1,336.7L442.3,338.5L444.4,344.3L441.3,345.7L435.8,350.2L420.7,359L418.2,361.1L414.4,366.4L409.4,367.8L406.6,369.3L401.5,369.9L399.7,369.4L398,369.7L396.6,370.8L386.6,374.6L377.3,377.6L375,379L373.4,380.9L365.2,383.8L352.2,391.2L341.7,398.2L334,405.3L332,406.4L329.6,408.7L328.9,412.4L328,414.4L322.3,421.8L313.8,430.6L312.2,433L308.8,437.9L308.5,441.1L305.4,442.1L302.8,439L301.8,444.9L299.7,445.3L297.4,444.1L291.7,447.1L286.7,450.4L278.8,457.5L267.4,471.4L250.9,484.8L248.6,485.1L247.2,485.1L241.9,480.5L239.1,480.1L241.6,482.9L243.3,485.2L242.9,489.7L243,496.5L241.1,509.7L241.3,512.6L243.6,516.4L248,520.9L252.3,526.7L257.6,543.2L258,551.6L263.5,562.5L263.7,567.2L266,579L265.8,588.5L265.4,594.3L268.1,596.8L269.1,594.5L268.8,590.8L269.5,584.9L270.9,582.3L272.5,582.7L272.9,585.5L273.9,587.9L274.4,590.2L274.4,593.4L272.4,605.5L272.9,610.4L275.6,618.6L272.5,628.1L267.8,650.6L267.7,654.5L268.7,656.3L271.2,656.8L272.1,653.9L273.6,653.9L274.4,655.7L272.4,666.1L270.2,670.7L263,681.9L259.1,686.7L252.6,691.5L237.5,698.9L206.9,709.6L194.8,715L187.7,718.1L172.3,728.2L165.6,734.9L162.9,742.6L160.2,746.2L157.6,750.7L159.9,754.5L162.2,757.5L164.8,759.4L166.2,761.1L167.9,762.3L169.7,756.2L170.6,754.3L172.2,754.2L171.3,761.7L169.5,787.2L169.3,788L165.1,788L157.6,788.3L153.2,788.4L148.3,788.6L142.3,787.3L138.9,787.6L138.6,773.4L137.4,770.3L136.3,765.8L136,762.9L136.7,760L137,755.4L136.7,751.3L133.2,749.3L132.3,748.7L131.5,745.5L131.2,740.6L133.7,734.3L133.6,722.4L133.9,718.2L133.7,709.9L133.7,699.9L133.7,691L133.7,683.3L133,679.6L132.5,677.5L130.8,673.5L128.8,665L126.5,658.6L123.5,654.4L122.5,652.1L121.5,649.2L118.7,644L116.4,640.9L115.8,638.4L115.8,632.2L113.2,620.9L111.4,612.6L108.5,603.8L106.7,597.8L106.4,596.8ZM238.8,163.9L238.1,162.7L236.8,162.2L235.4,162.6L234.8,164.1L236.4,166L238.1,166ZM241.9,167.8L242.9,166.9L243.3,165.7L243.3,164.6L242.6,163.8L241.6,163.4L240.3,163.7L239.8,165.2L239.6,167.4L240.5,168.1Z" fill="url(#mz)" stroke="#55555c" stroke-width="1.1"/><text class="cty" x="221.3" y="179.5" text-anchor="middle">MALAWI</text><text class="cty" x="90.9" y="671.9" text-anchor="middle">ÁFRICA DO SUL</text><text class="cty" x="94.8" y="417.4" text-anchor="middle">ZIMBABWE</text><text class="cty" x="355.7" y="119" text-anchor="middle">TANZÂNIA</text><text class="cty" x="102.7" y="252.6" text-anchor="middle">ZÂMBIA</text><g class="routes"><path class="r-base" d="M157 749 C164.2 742.2 188.4 716.8 199.3 709 C210.2 701.2 209.8 712.0 221.3 703.2 C232.8 694.4 258.8 669.0 266.7 657.2 C274.6 645.4 269.0 647.5 268 633.9 C267.0 620.3 263.1 593.2 260.9 577.4 C258.7 561.6 260.5 551.3 254.9 541.2 C249.3 531.1 235.5 532.0 228 518 C220.5 504.0 212.7 472.4 210.7 458.7 C208.7 445.0 206.5 447.1 216.2 437.4 C225.9 427.7 249.5 409.3 268 401.6 C286.5 394.0 314.2 399.3 324.9 392.4 C335.6 385.5 325.4 374.8 331.2 361 C337.0 347.2 353.1 324.0 359.3 311.1 C365.5 298.2 357.0 288.9 367.6 285.3 C378.2 281.7 407.8 290.8 421.8 290.2 C435.8 289.6 446.2 295.8 450.2 282 C454.2 268.2 441.5 222.6 445.1 209.1 C448.7 195.6 466.8 203.7 471.2 202.6"/><path class="r-line" data-r="en1" d="M157 749 C164.2 742.2 188.4 716.8 199.3 709 C210.2 701.2 209.8 712.0 221.3 703.2 C232.8 694.4 258.8 669.0 266.7 657.2 C274.6 645.4 269.0 647.5 268 633.9 C267.0 620.3 263.1 593.2 260.9 577.4 C258.7 561.6 260.5 551.3 254.9 541.2 C249.3 531.1 235.5 532.0 228 518 C220.5 504.0 212.7 472.4 210.7 458.7 C208.7 445.0 206.5 447.1 216.2 437.4 C225.9 427.7 249.5 409.3 268 401.6 C286.5 394.0 314.2 399.3 324.9 392.4 C335.6 385.5 325.4 374.8 331.2 361 C337.0 347.2 353.1 324.0 359.3 311.1 C365.5 298.2 357.0 288.9 367.6 285.3 C378.2 281.7 407.8 290.8 421.8 290.2 C435.8 289.6 446.2 295.8 450.2 282 C454.2 268.2 441.5 222.6 445.1 209.1 C448.7 195.6 466.8 203.7 471.2 202.6" pathLength="1"/><path class="r-base" d="M210.7 458.7 C213.4 459.7 220.4 459.9 226.5 464.5 C232.6 469.1 243.2 482.3 246.6 485.9"/><path class="r-line" data-r="beira" d="M210.7 458.7 C213.4 459.7 220.4 459.9 226.5 464.5 C232.6 469.1 243.2 482.3 246.6 485.9" pathLength="1"/><path class="r-base" d="M210.7 458.7 C207.7 458.2 197.8 463.7 192.9 455.7 C188.0 447.7 183.3 427.7 181.8 411.5 C180.3 395.3 181.2 374.0 183.8 360.6 C186.4 347.2 194.9 337.6 197.2 332.9"/><path class="r-line" data-r="tete" d="M210.7 458.7 C207.7 458.2 197.8 463.7 192.9 455.7 C188.0 447.7 183.3 427.7 181.8 411.5 C180.3 395.3 181.2 374.0 183.8 360.6 C186.4 347.2 194.9 337.6 197.2 332.9" pathLength="1"/><path class="r-base" d="M324.9 392.4 C325.4 394.4 327.2 402.0 327.7 404"/><path class="r-line" data-r="quel" d="M324.9 392.4 C325.4 394.4 327.2 402.0 327.7 404" pathLength="1"/><path class="r-base" d="M450.2 282 C452.3 282.6 457.9 287.8 462.5 285.3 C467.1 282.8 474.6 270.4 477.1 267.3"/><path class="r-line" data-r="nacala" d="M450.2 282 C452.3 282.6 457.9 287.8 462.5 285.3 C467.1 282.8 474.6 270.4 477.1 267.3" pathLength="1"/><path class="r-x" data-x="za" d="M157 749 C153.1 745.1 137.9 729.8 134 725.9"/><path class="r-x" data-x="zw" d="M192.9 455.7 C187.9 454.7 168.2 450.9 163.2 449.9"/><path class="r-x" data-x="mw" d="M197.2 332.9 C201.1 329.0 216.2 313.8 220.1 309.9"/></g><g class="cities"><g class="city big" data-c="maputo"><circle class="pulse" cx="157" cy="749" r="7"/><circle class="dot" cx="157" cy="749" r="4.2"/><text x="169" y="753" text-anchor="start">Maputo</text></g><g class="city big" data-c="beira"><circle class="pulse" cx="246.6" cy="485.9" r="7"/><circle class="dot" cx="246.6" cy="485.9" r="4.2"/><text x="258.6" y="489.9" text-anchor="start">Beira</text></g><g class="city" data-c="chimoio"><circle class="pulse" cx="192.9" cy="455.7" r="5"/><circle class="dot" cx="192.9" cy="455.7" r="3"/><text x="180.9" y="459.7" text-anchor="end">Chimoio</text></g><g class="city big" data-c="tete"><circle class="pulse" cx="197.2" cy="332.9" r="7"/><circle class="dot" cx="197.2" cy="332.9" r="4.2"/><text x="185.2" y="336.9" text-anchor="end">Tete</text></g><g class="city" data-c="quelimane"><circle class="pulse" cx="327.7" cy="404" r="5"/><circle class="dot" cx="327.7" cy="404" r="3"/><text x="339.7" y="408" text-anchor="start">Quelimane</text></g><g class="city big" data-c="nampula"><circle class="pulse" cx="421.8" cy="290.2" r="7"/><circle class="dot" cx="421.8" cy="290.2" r="4.2"/><text x="409.8" y="294.2" text-anchor="end">Nampula</text></g><g class="city" data-c="nacala"><circle class="pulse" cx="477.1" cy="267.3" r="5"/><circle class="dot" cx="477.1" cy="267.3" r="3"/><text x="489.1" y="271.3" text-anchor="start">Nacala</text></g><g class="city big" data-c="pemba"><circle class="pulse" cx="471.2" cy="202.6" r="7"/><circle class="dot" cx="471.2" cy="202.6" r="4.2"/><text x="483.2" y="206.6" text-anchor="start">Pemba</text></g><g class="city" data-c="vilankulo"><circle class="pulse" cx="260.9" cy="577.4" r="5"/><circle class="dot" cx="260.9" cy="577.4" r="3"/><text x="272.9" y="581.4" text-anchor="start">Vilankulo</text></g><g class="city" data-c="xaixai"><circle class="pulse" cx="199.3" cy="709" r="5"/><circle class="dot" cx="199.3" cy="709" r="3"/><text x="211.3" y="713" text-anchor="start">Xai-Xai</text></g><text class="xl" x="126" y="717.9" text-anchor="end">→ Joanesburgo</text><text class="xl" x="155.2" y="453.9" text-anchor="end">→ Harare</text><text class="xl" x="212.1" y="303.9" text-anchor="end">→ Blantyre</text></g><circle class="runner" r="6" cx="0" cy="0" filter="url(#glow)"/></svg><div class="mapkm"><div><small id="kmlab" data-en="Maputo →">Maputo →</small><b><span id="kmv">0</span> km</b></div><small data-en="Approx. road distance">Distância aprox. por estrada</small></div></div>
+      <div class="steps" id="steps">
+        <div class="step" data-route="en1" data-km="0" data-cities="maputo xaixai vilankulo"><small>01 · Sul</small><h3 data-en="Maputo and the south">Maputo e o sul</h3><p data-en="Collection in Maputo and Matola, and deliveries along the coast through Xai-Xai, Maxixe and Vilankulo.">Recolha em Maputo e na Matola e entregas ao longo da costa, por Xai-Xai, Maxixe e Vilankulo.</p></div>
+        <div class="step" data-route="beira tete" data-km="1111" data-to="Beira" data-cities="beira chimoio tete" data-x="zw mw"><small>02 · Centro</small><h3 data-en="Beira, Chimoio and Tete">Beira, Chimoio e Tete</h3><p data-en="The Beira corridor, with the port, the link to Zimbabwe and the road north to Tete and Malawi.">O corredor da Beira, com o porto, a ligação ao Zimbabwe e a estrada para Tete e o Malawi.</p><div class="km"><span>Beira <b>≈ 1 111 km</b></span><span>Chimoio <b>≈ 1 116 km</b></span></div></div>
+        <div class="step" data-route="quel nacala" data-km="2023" data-to="Nampula" data-cities="quelimane nampula nacala"><small>03 · Norte</small><h3 data-en="Nampula and Nacala">Nampula e Nacala</h3><p data-en="Through Caia and Mocuba to Nampula and the deep-water port of Nacala, with Quelimane on the way.">Por Caia e Mocuba até Nampula e ao porto de águas profundas de Nacala, com Quelimane pelo caminho.</p><div class="km"><span>Nampula <b>≈ 2 023 km</b></span></div></div>
+        <div class="step" data-route="" data-km="2428" data-to="Pemba" data-cities="pemba" data-x="za zw mw"><small>04 · Cabo Delgado</small><h3 data-en="Pemba and the region">Pemba e a região</h3><p data-en="The full length of the EN1, and cross-border links to South Africa, Zimbabwe and Malawi.">A EN1 de ponta a ponta, e as ligações a África do Sul, Zimbabwe e Malawi.</p><div class="km"><span>Pemba <b>≈ 2 428 km</b></span></div></div>
+        <p class="note" data-en="Distances are approximate. Routes to be confirmed by AS Logística &amp; Serviços.">Distâncias aproximadas. Rotas a confirmar pela AS Logística &amp; Serviços.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="processo">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-en="How we work">Como trabalhamos</span><h2 class="split" data-en="Four steps. <em>No surprises.</em>">Quatro passos. <em>Sem surpresas.</em></h2></div></div>
+    <div class="proc" id="proc">
+      <div class="track"><i id="ptrack"></i></div>
+      <div class="pstep"><i class="dotn"></i><b>01</b><h3 data-en="Request">Pedido</h3><p data-en="You send the route, the cargo and the date, by the form or WhatsApp.">Envia a rota, a carga e a data, pelo formulário ou pelo WhatsApp.</p></div>
+      <div class="pstep"><i class="dotn"></i><b>02</b><h3 data-en="Quote">Cotação</h3><p data-en="We reply with a clear price, the vehicle and the expected transit time.">Respondemos com um preço claro, a viatura e o tempo de viagem previsto.</p></div>
+      <div class="pstep"><i class="dotn"></i><b>03</b><h3 data-en="Loading">Carregamento</h3><p data-en="The load is checked, secured and documented before the truck leaves.">A carga é conferida, amarrada e documentada antes de o camião sair.</p></div>
+      <div class="pstep"><i class="dotn"></i><b>04</b><h3 data-en="Delivery">Entrega</h3><p data-en="We keep you updated on the road and confirm when the cargo is delivered.">Damos notícias durante a viagem e confirmamos quando a carga é entregue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-en="Why AS">Porquê a AS</span><h2 class="split" data-en="What we <em>promise.</em>">O que <em>garantimos.</em></h2></div></div>
+    <div class="why">
+      <div class="reveal"><small>I</small><h3 data-en="The agreed deadline">O prazo combinado</h3><p data-en="We plan each trip before it starts, so the date we give you is a date we can keep.">Planeamos cada viagem antes de partir, para que a data que lhe damos seja uma data que conseguimos cumprir.</p></div>
+      <div class="reveal"><small>II</small><h3 data-en="Cargo that arrives as it left">A carga chega como saiu</h3><p data-en="Correct loading, tie-downs and covers, and drivers who know the roads.">Carregamento correto, amarração e lonas, e motoristas que conhecem as estradas.</p></div>
+      <div class="reveal"><small>III</small><h3 data-en="Someone always answers">Há sempre quem responda</h3><p data-en="One contact for your load, from the quote to the delivery.">Um contacto para a sua carga, da cotação à entrega.</p></div>
+      <div class="reveal"><small>IV</small><h3 data-en="A price with no surprises">Preço sem surpresas</h3><p data-en="The quote says what is included. What we agree is what you pay.">A cotação diz o que está incluído. O que combinamos é o que paga.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cotacao" style="padding-top:clamp(40px,6vw,90px)">
+  <div class="wrap quote">
+    <div class="qinfo">
+      <span class="eyebrow" data-en="Quote">Cotação</span>
+      <h2 class="split" style="margin-top:20px" data-en="Tell us where. <em>We take it there.</em>">Diga-nos para onde. <em>Nós levamos.</em></h2>
+      <p class="lead reveal" data-en="Fill in what you know. The request opens in WhatsApp already organised, and we reply with a price.">Preencha o que souber. O pedido abre no WhatsApp já organizado e nós respondemos com o preço.</p>
+      <div class="qlist reveal">
+        <div><i>1</i><span data-en="Route and type of cargo">Rota e tipo de carga</span></div>
+        <div><i>2</i><span data-en="Approximate weight and date">Peso aproximado e data</span></div>
+        <div><i>3</i><span data-en="Send it, and we reply on WhatsApp">Envie, e respondemos pelo WhatsApp</span></div>
+      </div>
+    </div>
+    <form class="form reveal" id="qform" novalidate>
+      <div class="f"><label for="q-from" data-en="From">De</label><select id="q-from" required><option value="Maputo" selected>Maputo</option><option value="Matola">Matola</option><option value="Xai-Xai">Xai-Xai</option><option value="Vilankulo">Vilankulo</option><option value="Beira">Beira</option><option value="Chimoio">Chimoio</option><option value="Tete">Tete</option><option value="Quelimane">Quelimane</option><option value="Nampula">Nampula</option><option value="Nacala">Nacala</option><option value="Pemba">Pemba</option><option value="Joanesburgo">Joanesburgo</option><option value="Harare">Harare</option><option value="Blantyre">Blantyre</option></select></div>
+      <div class="f"><label for="q-to" data-en="To">Para</label><select id="q-to" required><option value="" data-en="Choose…">Escolher…</option><option value="Matola">Matola</option><option value="Xai-Xai">Xai-Xai</option><option value="Vilankulo">Vilankulo</option><option value="Beira">Beira</option><option value="Chimoio">Chimoio</option><option value="Tete">Tete</option><option value="Quelimane">Quelimane</option><option value="Nampula">Nampula</option><option value="Nacala">Nacala</option><option value="Pemba">Pemba</option><option value="Joanesburgo">Joanesburgo</option><option value="Harare">Harare</option><option value="Blantyre">Blantyre</option><option value="Outro destino" data-en="Other destination">Outro destino</option></select></div>
+      <div class="f full"><label data-en="Cargo">Carga</label>
+        <div class="chips" id="q-cargo">
+          <label><input type="radio" name="cargo" value="Contentor 20'" checked><span data-en="20' container">Contentor 20'</span></label>
+          <label><input type="radio" name="cargo" value="Contentor 40'"><span data-en="40' container">Contentor 40'</span></label>
+          <label><input type="radio" name="cargo" value="Carga geral"><span data-en="General cargo">Carga geral</span></label>
+          <label><input type="radio" name="cargo" value="Paletes"><span data-en="Pallets">Paletes</span></label>
+          <label><input type="radio" name="cargo" value="Materiais de construção"><span data-en="Building materials">Materiais de construção</span></label>
+          <label><input type="radio" name="cargo" value="Outra"><span data-en="Other">Outra</span></label>
+        </div>
+      </div>
+      <div class="f"><label for="q-t" data-en="Weight (tonnes)">Peso (toneladas)</label><input id="q-t" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ex.: 28"></div>
+      <div class="f"><label for="q-d" data-en="Date">Data</label><input id="q-d" type="date"></div>
+      <div class="f"><label for="q-n" data-en="Your name">O seu nome</label><input id="q-n" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="q-c" data-en="Company (optional)">Empresa (opcional)</label><input id="q-c" type="text" autocomplete="organization"></div>
+      <div class="f full"><label for="q-m" data-en="Notes (optional)">Notas (opcional)</label><textarea id="q-m"></textarea></div>
+      <div class="dist" id="qdist" hidden><span data-en="Approximate distance">Distância aproximada</span><b id="qkm"></b></div>
+      <button class="btn btn-red" type="submit"><span data-en="Send request on WhatsApp">Enviar pedido pelo WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fmsg" id="fmsg" data-en="Nothing is sent until you press send in WhatsApp.">Nada é enviado até carregar em enviar no WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+<section class="big" id="contactos">
+  <div class="wrap">
+    <div class="bigmark" id="bigmark"><svg viewBox="0 25 700 320" aria-hidden="true">
+<path class="m-a" d="M5 335 L265 35 L337 35 L468 252 L392 252 L299 98 L84 335 Z"/>
+<path class="m-t" d="M196 242 L254 152 L312 242 Z"/>
+<path class="m-top" d="M354 35 L668 35 L644 95 L390 95 Z"/>
+<path class="m-s" d="M414 150 L598 150 Q692 150 692 242 Q692 335 598 335 L452 335 L472 280 L596 280 Q634 280 634 243 Q634 208 596 208 L450 208 Z"/>
+<path class="m-bar" d="M128 335 L172 280 L600 280 L600 335 Z"/>
+</svg></div>
+    <h2 class="split" data-en="The road is long. <em>We know it.</em>">A estrada é longa. <em>Nós conhecemo-la.</em></h2>
+    <div class="ctas"><a class="btn btn-red mag" href="#cotacao"><span data-en="Request a quote">Pedir cotação</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="contacts"><div><small data-en="WhatsApp">WhatsApp</small><b class="tbd" data-en="To be confirmed">Por confirmar</b></div><div><small data-en="Phone">Telefone</small><b class="tbd" data-en="To be confirmed">Por confirmar</b></div><div><small data-en="Email">Email</small><b class="tbd" data-en="To be confirmed">Por confirmar</b></div><div><small data-en="Address">Endereço</small><b class="tbd" data-en="To be confirmed">Por confirmar</b></div></div>
+    <div class="foot"><span>© <span id="yr">2026</span> AS Logística &amp; Serviços</span><span><span data-en="Website demo by">Demonstração de website por</span> <a href="https://alcapone69-al.github.io/yfx/" target="_blank" rel="noopener">YFX</a></span></div>
+  </div>
+</section>
+</main>
+
+<div class="kmchip" id="kmchip" aria-hidden="true"><span class="tag">EN1<em>km</em></span><span><b id="kmc">0</b> · <span id="kmcl">Maputo</span></span></div>
+<a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+<div class="cursor" id="cursor"></div>
+<script>window.AS={wa:"",lang:"pt"};</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
