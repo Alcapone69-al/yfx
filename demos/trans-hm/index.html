@@ -11,7 +11,8 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js">
+<link rel="modulepreload" href="assets/app.js?v=4">
+<link rel="preload" href="assets/truck.glb" as="fetch" type="model/gltf-binary" crossorigin>
 <style>
 /* ============================================================
    MARCA OFICIAL TRANS HM LDA — azul #0B65B2, cinza #363435, preto.
@@ -40,8 +41,8 @@ p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;font-stretch:125%;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-l)}
 .eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--brand-l),var(--brand))}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:16px 26px;border-radius:999px;font:700 .95rem/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:1.5px solid transparent;cursor:pointer;overflow:hidden;transition:transform .2s,background .25s,color .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.97)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:16px 26px;border-radius:999px;font:700 .95rem/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:1.5px solid transparent;cursor:pointer;overflow:hidden;transition:scale .2s,background .25s,color .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.btn:active{scale:.97}
 .btn-brand{background:linear-gradient(135deg,#1C7FD6,var(--brand) 55%,var(--brand-d));color:#fff;box-shadow:0 12px 34px -12px var(--brand-glow),inset 0 1px 0 rgba(255,255,255,.22)}
 .btn-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
 .btn-brand:hover::after{transform:translateX(120%)}
@@ -105,7 +106,7 @@ main{position:relative;z-index:2}
 .hero .panel{max-width:610px}
 .hero h1{font-size:clamp(2.5rem,5.1vw,4.6rem);margin:20px 0 22px}
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand-l),#a9d3ff 55%,var(--brand-l));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{font-size:1.15rem}
+.hero .lead{font-size:1.15rem;max-width:46ch}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 .chip{font-size:.8rem;font-weight:600;color:#cfd7e1;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
@@ -255,6 +256,10 @@ footer p{font-size:.86rem;color:var(--mute)}
 footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:22px;margin-top:4px}
 
 .reveal{opacity:0;transform:translateY(26px)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .17em;margin:0 -.06em -.17em}
+.split .wi{display:inline-block;transform-origin:0 100%}
+.hero h1 em:has(.w){background:none;color:inherit}
+.hero h1 em .wi{background:linear-gradient(100deg,var(--brand-l),#a9d3ff 55%,var(--brand-l));-webkit-background-clip:text;background-clip:text;color:transparent}
 .no-js .reveal,.reduced .reveal{opacity:1;transform:none}
 
 @media (max-width:1100px){.contacts{grid-template-columns:repeat(3,1fr)}}
@@ -575,6 +580,6 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   </div>
 </footer>
 
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js?v=4"></script>
 </body>
 </html>
