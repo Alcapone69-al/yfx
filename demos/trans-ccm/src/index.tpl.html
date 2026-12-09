@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Trans CCM · Transporte rodoviário de carga · Maputo</title>
-<meta name="description" content="Trans CCM: transporte rodoviário de carga a partir de Maputo, com cavalos mecânicos Freightliner e semi-reboques de plataforma. Rotas para Beira, Chimoio, Nampula e Pemba.">
+<title>Trans CCM · Transporte rodoviário de carga em Moçambique desde 2003</title>
+<meta name="description" content="Trans CCM: empresa 100% moçambicana de transporte rodoviário de carga, desde 2003. Frota de 11 camiões e rotas em todo Moçambique: carga contentorizada, com taipal e em reboque liso.">
 <meta name="theme-color" content="#ffffff">
 <meta name="x-whatsapp" content="{{WA}}">
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -255,6 +255,9 @@ a.ccard:hover{box-shadow:inset 0 0 0 2.5px var(--blue);transform:translateY(-2px
 .ccard small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .ccard b{display:block;font-weight:800;font-size:1rem;line-height:1.3}
 .ccard.wide{grid-column:1/-1}
+.ccard .acts{display:flex;gap:6px;margin-top:6px}
+.ccard .acts a{padding:5px 10px;border-radius:8px;background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--ring);font-size:.78rem;font-weight:800;text-decoration:none}
+.ccard .acts a:hover{color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
 
 footer{position:relative;z-index:2;background:#fff;border-top:2px solid var(--ring);padding:46px 0 34px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
@@ -335,15 +338,15 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
 <main>
   <section class="sec hero" id="inicio">
     <div class="wrap">
-      <span class="eyebrow reveal" data-en="Road freight · Maputo, Mozambique">Transporte rodoviário de carga · Maputo</span>
-      <h1 class="reveal" data-en="Your cargo, from Maputo <em>to Pemba.</em>">A sua carga, de Maputo <em>a Pemba.</em></h1>
-      <p class="lead reveal" data-en="Freightliner tractor units and flatbed semi-trailers on trips to Beira, Chimoio, Nampula and Pemba, along the EN1.">Cavalos mecânicos Freightliner e semi-reboques de plataforma em viagens para Beira, Chimoio, Nampula e Pemba, pela EN1.</p>
+      <span class="eyebrow reveal" data-en="Road freight since 2003 · 100% Mozambican">Transporte rodoviário de carga desde 2003 · 100% moçambicana</span>
+      <h1 class="reveal" data-en="Your cargo, anywhere <em>in Mozambique.</em>">A sua carga, em todo <em>Moçambique.</em></h1>
+      <p class="lead reveal" data-en="Since 2003, a fleet of 11 trucks moving containerised cargo, drop-side loads and flatbed loads from Maputo to every corner of the country.">Desde 2003, uma frota de 11 camiões leva carga contentorizada, com taipal e em reboque liso de Maputo a todo o país.</p>
       <div class="ctas reveal">
         <a class="btn btn-blue" href="#pedido" data-en="Request transport">Pedir transporte</a>
         <a class="btn btn-line" href="#rotas" data-en="See the routes">Ver as rotas</a>
       </div>
       <div class="chips reveal" aria-label="Rotas">
-        <span class="chip"><i></i>Maputo ⇄ Beira</span><span class="chip"><i></i>Maputo ⇄ Chimoio</span><span class="chip"><i></i>Maputo ⇄ Nampula</span><span class="chip"><i></i>Maputo ⇄ Pemba</span>
+        <span class="chip"><i></i><span data-en="Since 2003">Desde 2003</span></span><span class="chip"><i></i><span data-en="11 trucks">11 camiões</span></span><span class="chip"><i></i><span data-en="100% Mozambican">100% moçambicana</span></span><span class="chip"><i></i><span data-en="All of Mozambique">Todo Moçambique</span></span>
       </div>
       <span class="scroll-cue" data-en="Scroll">Descer</span>
     </div>
@@ -353,8 +356,8 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap">
       <div class="card">
         <span class="eyebrow reveal" data-en="Routes">Rotas</span>
-        <h2 class="reveal" data-en="Two routes on the EN1, from the South to the North.">Duas rotas pela EN1, do Sul ao Norte.</h2>
-        <p class="lead reveal" data-en="We work inside Mozambique. Trucks leave Maputo and follow the EN1 to the centre or to the north of the country.">Trabalhamos dentro de Moçambique. Os camiões saem de Maputo e seguem pela EN1 até ao Centro ou até ao Norte do país.</p>
+        <h2 class="reveal" data-en="From Maputo to every province.">De Maputo a todas as províncias.</h2>
+        <p class="lead reveal" data-en="We carry cargo across the whole of Mozambique. These are some of our most frequent routes along the EN1.">Levamos carga a todo o território moçambicano. Estas são algumas das rotas mais frequentes, pela EN1.</p>
         <div class="rt-tabs reveal" role="tablist" aria-label="Rotas">
           <button role="tab" id="rt-a" aria-selected="true" data-route="a"><span data-en="Centre route">Rota Centro</span><small>Beira · Chimoio</small></button>
           <button role="tab" id="rt-b" aria-selected="false" data-route="b" tabindex="-1"><span data-en="North route">Rota Norte</span><small>Nampula · Pemba</small></button>
@@ -373,15 +376,16 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap">
       <div class="card">
         <span class="eyebrow reveal" data-en="What we carry">O que levamos</span>
-        <h2 class="reveal" data-en="From a pallet to an industrial tank.">Da palete ao tanque industrial.</h2>
-        <p class="lead reveal" data-en="The flatbed semi-trailer carries cargo of many shapes and sizes. These are the four types we move most.">O semi-reboque de plataforma leva carga de várias formas e tamanhos. Estes são os quatro tipos que mais transportamos.</p>
+        <h2 class="reveal" data-en="The right trailer for every load.">Para cada carga, o camião certo.</h2>
+        <p class="lead reveal" data-en="Containerised cargo, drop-side loads and flatbed trailers. Any other type of cargo, on request.">Carga contentorizada, carga com taipal e reboque liso. Outros tipos de carga, por consulta.</p>
+        <div class="chips reveal"><span class="chip"><i></i><span data-en="Containerised">Contentorizada</span></span><span class="chip"><i></i><span data-en="Drop-side">Com taipal</span></span><span class="chip"><i></i><span data-en="Flatbed trailer">Reboque liso</span></span><span class="chip"><i></i><span data-en="Others on request">Outras por consulta</span></span></div>
       </div>
     </div>
   </section>
   <section class="sec carga" data-cargo="0">
     <div class="wrap"><div class="card">
       <span class="step-n">1</span>
-      <h3 data-en="Pallets and packed goods">Paletes e carga embalada</h3>
+      <h3 data-en="Pallets and packed goods">Paletes e cargas embaladas</h3>
       <p class="lead" data-en="Palletised, film-wrapped goods, lined up in rows and strapped along the whole trailer.">Mercadoria em paletes e filmada, arrumada em filas e presa com cintas ao longo de todo o reboque.</p>
       <div class="ph"><img src="assets/frota/paletes-s.webp" alt="Semi-reboque da Trans CCM carregado com paletes" data-en-alt="Trans CCM semi-trailer loaded with pallets" loading="lazy"></div>
     </div></div>
@@ -389,8 +393,8 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
   <section class="sec carga" data-cargo="1">
     <div class="wrap"><div class="card">
       <span class="step-n">2</span>
-      <h3 data-en="Tanks and large equipment">Tanques e equipamento grande</h3>
-      <p class="lead" data-en="Bulky pieces, such as industrial tanks, are lifted onto the trailer by crane and tied down for the trip.">Peças volumosas, como tanques industriais, sobem para o reboque com grua e ficam bem amarradas para a viagem.</p>
+      <h3 data-en="Tanks and oversized equipment">Tanques e equipamentos de grandes dimensões</h3>
+      <p class="lead" data-en="Bulky pieces, such as industrial tanks, are lifted onto the trailer by crane and tied down for the trip. We have our own crane truck.">Peças volumosas, como tanques industriais, sobem para o reboque com grua e ficam bem amarradas para a viagem. Temos camião grua próprio.</p>
       <div class="ph"><img src="assets/frota/tanques-estrada-s.webp" alt="Tanques industriais num semi-reboque da Trans CCM" data-en-alt="Industrial tanks on a Trans CCM semi-trailer" loading="lazy"></div>
     </div></div>
   </section>
@@ -406,7 +410,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap"><div class="card">
       <span class="step-n">4</span>
       <h3 data-en="Boxes and smaller loads">Caixas e volumes</h3>
-      <p class="lead" data-en="Crates and smaller loads travel with us too, on the flatbed or on the light open truck.">Caixas e volumes mais pequenos também seguem connosco, no semi-reboque ou no camião ligeiro de caixa aberta.</p>
+      <p class="lead" data-en="Crates and smaller loads travel with us too, on the 4–5 t or 8–10 t trucks.">Caixas e volumes mais pequenos também seguem connosco, nos camiões de 4 a 5 t e de 8 a 10 t.</p>
       <div class="ph"><img src="assets/frota/ligeiro-caixas-s.webp" alt="Camião ligeiro da Trans CCM com caixas" data-en-alt="Trans CCM light truck with crates" loading="lazy"></div>
     </div></div>
   </section>
@@ -415,11 +419,12 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap">
       <div class="card">
         <span class="eyebrow reveal" data-en="Fleet">Frota</span>
-        <h2 class="reveal" data-en="Our fleet, with the Trans CCM name on the doors.">A nossa frota, com o nome Trans CCM nas portas.</h2>
+        <h2 class="reveal" data-en="11 trucks, ready for any load.">11 camiões, prontos para qualquer carga.</h2>
         <ul class="facts reveal">
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 16V8h11v8M13 11h4l3 3v2h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="Freightliner tractor units">Cavalos mecânicos Freightliner</b><span data-en="White and blue, painted in the Trans CCM colours.">Brancos e azuis, com a pintura da Trans CCM.</span></div></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 14h20M4 14v3M20 14v3M6 10h12v4H6z"/><circle cx="16" cy="18.5" r="1.5"/><circle cx="19.5" cy="18.5" r="1.5"/></svg></span><div><b data-en="Flatbed semi-trailers">Semi-reboques de plataforma</b><span data-en="For pallets, tanks, covered cargo and crates.">Para paletes, tanques, carga com lona e caixas.</span></div></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7h7v9H2zM9 10h7v6H9M16 12h3l3 3v1h-6"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="18" cy="17.5" r="1.6"/></svg></span><div><b data-en="Light open truck">Camião ligeiro de caixa aberta</b><span data-en="For smaller loads and crates.">Para volumes e caixas mais pequenos.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 16V8h11v8M13 11h4l3 3v2h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="30 t tractor units">Cavalos mecânicos de 30 t</b><span data-en="Freightliner, in the Trans CCM colours.">Freightliner, com a pintura da Trans CCM.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 14h20M4 14v3M20 14v3M6 10h12v4H6z"/><circle cx="16" cy="18.5" r="1.5"/><circle cx="19.5" cy="18.5" r="1.5"/></svg></span><div><b data-en="3–4 t crane truck">Camião grua de 3 a 4 t</b><span data-en="For loading and unloading heavy pieces.">Para carregar e descarregar peças pesadas.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7h7v9H2zM9 10h7v6H9M16 12h3l3 3v1h-6"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="18" cy="17.5" r="1.6"/></svg></span><div><b data-en="4–5 t light-load truck">Camião de cargas leves de 4 a 5 t</b><span data-en="For smaller loads and crates.">Para volumes e caixas mais pequenos.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l4 4v2h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="8–10 t truck">Camião de 8 a 10 t</b><span data-en="For medium loads.">Para cargas médias.</span></div></li>
         </ul>
         <div class="ctas reveal"><a class="btn btn-line" href="#galeria" data-en="See the photos">Ver as fotos</a></div>
       </div>
@@ -463,11 +468,12 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
           <label><span data-en="Type of cargo">Tipo de carga</span>
             <select id="f-carga">
               <option value="" data-en="Choose…">Escolha…</option>
-              <option value="Paletes e carga embalada" data-en="Pallets and packed goods">Paletes e carga embalada</option>
-              <option value="Tanques e equipamento grande" data-en="Tanks and large equipment">Tanques e equipamento grande</option>
-              <option value="Carga coberta com lona" data-en="Cargo covered with a tarpaulin">Carga coberta com lona</option>
-              <option value="Caixas e volumes" data-en="Boxes and smaller loads">Caixas e volumes</option>
-              <option value="Outra" data-en="Other">Outra</option>
+              <option value="Carga contentorizada" data-en="Containerised cargo">Carga contentorizada</option>
+              <option value="Carga com taipal" data-en="Drop-side load">Carga com taipal</option>
+              <option value="Reboque liso" data-en="Flatbed trailer">Reboque liso</option>
+              <option value="Paletes e cargas embaladas" data-en="Pallets and packed goods">Paletes e cargas embaladas</option>
+              <option value="Tanques e equipamentos de grandes dimensões" data-en="Tanks and oversized equipment">Tanques e equipamentos de grandes dimensões</option>
+              <option value="Outra" data-en="Other (on request)">Outra (por consulta)</option>
             </select>
           </label>
           <label><span data-en="Approx. weight (tonnes)">Peso aproximado (toneladas)</span><input id="f-peso" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ex.: 20" data-en-placeholder="E.g. 20"></label>
@@ -494,7 +500,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
       <div class="card">
         <span class="eyebrow reveal" data-en="Contact">Contactos</span>
         <h2 class="reveal" data-en="Talk to Trans CCM.">Fale com a Trans CCM.</h2>
-        <p class="lead reveal" data-en="Call or send a message. Our office is in Maputo.">Ligue ou envie uma mensagem. O escritório fica em Maputo.</p>
+        <p class="lead reveal" data-en="Both numbers take calls and WhatsApp. Our office is in Maputo.">Os dois números atendem chamadas e WhatsApp. O escritório fica em Maputo.</p>
         <div class="cgrid reveal">{{CONTACTS}}</div>
       </div>
     </div>
@@ -505,7 +511,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
   <div class="wrap">
     <img src="assets/logo.svg" alt="Trans CCM" width="160" height="56" loading="lazy">
     <div class="fl"><a href="#rotas" data-en="Routes">Rotas</a><a href="#carga" data-en="Cargo">Carga</a><a href="#frota" data-en="Fleet">Frota</a><a href="#galeria" data-en="Photos">Fotografias</a><a href="#pedido" data-en="Request transport">Pedir transporte</a><a href="#contactos" data-en="Contact">Contactos</a></div>
-    <div class="legal"><span>© <span id="yr">2026</span> Trans CCM · NUIT 400 209 588 · Maputo, Moçambique</span><span data-en="Website proposal by YFX">Proposta de website por YFX</span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> Trans CCM · Desde 2003 · NUIT 400 209 588 · Maputo, Moçambique</span><span data-en="Website proposal by YFX">Proposta de website por YFX</span></div>
   </div>
 </footer>
 

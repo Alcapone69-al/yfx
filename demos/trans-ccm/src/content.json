@@ -2,6 +2,7 @@
   "_nota": "Dados do site da Trans CCM. Lidos das portas dos camiões (fotos de 8 Dez 2026). Depois de editar: python3 src/build.py",
   "whatsapp": "258870731213",
   "telefones": ["87 07 31 213", "87 30 69 190"],
+  "email": "trans.ccm@hotmail.com",
   "endereco": "Av. da Matola, n.º 1078, R/C · Maputo",
   "nuit": "400 209 588",
   "fotos": [
