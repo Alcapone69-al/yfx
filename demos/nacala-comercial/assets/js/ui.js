@@ -3,6 +3,22 @@
 import { esc, icon, mt, dNum, hm, dShort, compact, qtyFmt } from './util.js';
 import { db, cliente, fornecedor, user, ivaDe, prod } from './store.js';
 
+// ---------- Tabelas no telemóvel ----------
+/** Copia o título de cada coluna para as células (data-label). No ecrã pequeno, cada linha vira uma ficha. */
+export function labelTables(root = document) {
+  root.querySelectorAll('table.tbl').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    if (!heads.length) return;
+    t.classList.add('stackable');
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (td.tagName === 'TD' && !td.hasAttribute('colspan')) td.dataset.label = heads[i] || ''; }));
+  });
+}
+let labelQueued = false;
+new MutationObserver(() => {
+  if (labelQueued) return; labelQueued = true;
+  requestAnimationFrame(() => { labelQueued = false; labelTables(); });
+}).observe(document.body, { childList: true, subtree: true });
+
 // ---------- Avisos ----------
 export function toast(msg, err = false) {
   const el = document.createElement('div');
@@ -32,8 +48,8 @@ export function modal({ title, body, foot = '', wide = false, onMount }) {
     if (e.key === 'Tab') {
       const f = [...m.querySelectorAll('button,input,select,textarea,a[href]')].filter((x) => !x.disabled && x.offsetParent);
       if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
-      else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
   onMount?.(m);

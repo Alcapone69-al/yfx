@@ -1,6 +1,6 @@
 // Produtos e stock: lista com filtros, ficha do produto, acertos de stock e histórico.
 
-import { esc, icon, mt, norm, thumbColor, initials, dNum, hm, download, toCSV, qtyFmt, pct } from '../util.js';
+import { esc, icon, mt, mt0, norm, thumbColor, initials, dNum, hm, download, toCSV, qtyFmt, pct } from '../util.js';
 import { db, prod, fornecedor, user, stockLabel, stockState, validadeState, guardarProduto, ajustarStock, session } from '../store.js';
 import { CATEGORIAS } from '../seed.js';
 import { modal, closeModal, tryDo, formData } from '../ui.js';
@@ -18,7 +18,7 @@ export default function produtos(el, { refresh }) {
   el.innerHTML = `
   <section class="grid g-kpi">
     <div class="card kpi dark"><div class="lbl">Produtos ativos</div><div class="val">${db.products.filter((p) => p.ativo).length}</div><div class="hint">${CATEGORIAS.length} categorias</div></div>
-    <div class="card kpi"><div class="lbl">Valor do stock (custo)</div><div class="val">${mt(valorStock).replace(',00', '')}</div><div class="hint">Preço de venda: ${mt(valorVenda).replace(',00', '')}</div></div>
+    <div class="card kpi"><div class="lbl">Valor do stock (custo)</div><div class="val">${mt0(valorStock)}</div><div class="hint">Preço de venda: ${mt0(valorVenda)}</div></div>
     <div class="card kpi"><div class="lbl">Abaixo do mínimo</div><div class="val ${nBaixo ? 'neg' : ''}">${nBaixo}</div><div class="hint">A encomendar</div></div>
     <div class="card kpi"><div class="lbl">A vencer em 21 dias</div><div class="val">${nVal}</div><div class="hint">Vender primeiro ou fazer promoção</div></div>
   </section>

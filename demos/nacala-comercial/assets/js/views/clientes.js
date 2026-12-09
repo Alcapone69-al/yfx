@@ -1,6 +1,6 @@
 // Clientes: fichas, vendas a crédito (fiado), extrato de conta e recebimentos.
 
-import { esc, icon, mt, dNum, norm, todayISO, initials, thumbColor } from '../util.js';
+import { esc, icon, mt, mt0, dNum, norm, todayISO, initials, thumbColor } from '../util.js';
 import { db, cliente, saldoCliente, totalReceber, faturasVencidas, activeSales, registarRecebimento, guardarCliente } from '../store.js';
 import { METODOS } from '../seed.js';
 import { modal, closeModal, tryDo, formData, verDocumento, docRecibo, docRelatorio, imprimir } from '../ui.js';
@@ -15,9 +15,9 @@ export default function clientes(el, { refresh }) {
 
   el.innerHTML = `
   <section class="grid g-kpi">
-    <div class="card kpi"><div class="lbl">Total a receber</div><div class="val">${mt(totalReceber()).replace(',00', '')}</div><div class="hint">${devedores.length} cliente(s) com saldo</div></div>
+    <div class="card kpi"><div class="lbl">Total a receber</div><div class="val">${mt0(totalReceber())}</div><div class="hint">${devedores.length} cliente(s) com saldo</div></div>
     <div class="card kpi dark"><div class="lbl">Faturas vencidas</div><div class="val ${venc.length ? 'neg' : ''}">${venc.length}</div><div class="hint">${mt(venc.reduce((a, s) => a + s.falta, 0))} em atraso</div></div>
-    <div class="card kpi good"><div class="lbl">Recebido este mês</div><div class="val">${mt(recMes).replace(',00', '')}</div><div class="hint">${db.receipts.filter((r) => r.data.slice(0, 7) === mes).length} recibo(s)</div></div>
+    <div class="card kpi good"><div class="lbl">Recebido este mês</div><div class="val">${mt0(recMes)}</div><div class="hint">${db.receipts.filter((r) => r.data.slice(0, 7) === mes).length} recibo(s)</div></div>
     <div class="card kpi"><div class="lbl">Clientes registados</div><div class="val">${db.customers.length}</div><div class="hint">Empresas, revendedores e particulares</div></div>
   </section>
   <section class="card">

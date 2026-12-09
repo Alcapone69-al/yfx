@@ -1,6 +1,6 @@
 // Compras: encomendas a fornecedores, receção de mercadoria, pagamentos e fichas de fornecedores.
 
-import { esc, icon, mt, dNum, isoDate, addDays, round2, todayISO } from '../util.js';
+import { esc, icon, mt, mt0, dNum, isoDate, addDays, round2, todayISO } from '../util.js';
 import { db, prod, fornecedor, saldoFornecedor, totalPagar, guardarEncomenda, receberEncomenda, pagarFornecedor, guardarFornecedor, stockLabel, alertasStock } from '../store.js';
 import { METODOS } from '../seed.js';
 import { modal, closeModal, tryDo, formData, verDocumento, docEncomenda } from '../ui.js';
@@ -18,8 +18,8 @@ export default function compras(el, { refresh }) {
 
   el.innerHTML = `
   <section class="grid g-kpi">
-    <div class="card kpi"><div class="lbl">A pagar a fornecedores</div><div class="val">${mt(totalPagar()).replace(',00', '')}</div><div class="hint">${vencidas.length ? `<span class="neg">${vencidas.length} fatura(s) vencida(s)</span>` : 'Nada vencido'}</div></div>
-    <div class="card kpi dark"><div class="lbl">Compras do mês</div><div class="val">${mt(mes).replace(',00', '')}</div><div class="hint">Mercadoria recebida</div></div>
+    <div class="card kpi"><div class="lbl">A pagar a fornecedores</div><div class="val">${mt0(totalPagar())}</div><div class="hint">${vencidas.length ? `<span class="neg">${vencidas.length} fatura(s) vencida(s)</span>` : 'Nada vencido'}</div></div>
+    <div class="card kpi dark"><div class="lbl">Compras do mês</div><div class="val">${mt0(mes)}</div><div class="hint">Mercadoria recebida</div></div>
     <div class="card kpi"><div class="lbl">Encomendas por receber</div><div class="val">${porReceber.length}</div><div class="hint">${mt(porReceber.reduce((a, c) => a + c.total, 0))}</div></div>
     <div class="card kpi good"><div class="lbl">Fornecedores</div><div class="val">${db.suppliers.length}</div><div class="hint">${alertasStock().length} produto(s) a repor</div></div>
   </section>

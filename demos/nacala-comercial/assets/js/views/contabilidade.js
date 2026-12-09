@@ -1,6 +1,6 @@
 // Contabilidade: resultado do mês, caixa, despesas e contas a receber e a pagar.
 
-import { esc, icon, mt, dNum, hm, pct, todayISO, isoDate, monthName, download, toCSV } from '../util.js';
+import { esc, icon, mt, mt0, dNum, hm, pct, todayISO, isoDate, monthName, download, toCSV } from '../util.js';
 import { db, resultado, cashMoves, saldoCaixa, registarDespesa, saldoCliente, saldoFornecedor, totalReceber, totalPagar, activeSales, faturasVencidas } from '../store.js';
 import { DESPESAS, METODOS } from '../seed.js';
 import { modal, closeModal, tryDo, formData, imprimir, docRelatorio } from '../ui.js';
@@ -38,10 +38,10 @@ function resultados(body) {
   const tabela = `<table class="tbl"><tbody>${linhas.map(([t, v, c]) => `<tr><td class="${c.includes('mute') ? 'mute' : ''}" style="${c.includes('b') ? 'font-weight:600' : ''}">${esc(t)}</td><td class="num ${c.includes('pos') ? 'pos' : ''} ${c.includes('neg') ? 'neg' : ''}" style="${c.includes('b') ? 'font-weight:700' : ''}">${mt(v)}</td></tr>`).join('')}</tbody></table>`;
   const nV = r.vendas.length;
   body.innerHTML = `<section class="grid g-kpi">
-      <div class="card kpi"><div class="lbl">Vendas</div><div class="val">${mt(r.receita).replace(',00', '')}</div><div class="hint">${nV} documentos · média ${mt(nV ? r.receita / nV : 0)}</div></div>
-      <div class="card kpi good"><div class="lbl">Lucro bruto</div><div class="val">${mt(r.bruto).replace(',00', '')}</div><div class="hint">Margem de ${pct(margem)}</div></div>
-      <div class="card kpi dark"><div class="lbl">Despesas</div><div class="val">${mt(r.despesas).replace(',00', '')}</div><div class="hint">${despCat.length} categoria(s)</div></div>
-      <div class="card kpi ${r.liquido >= 0 ? 'good' : ''}"><div class="lbl">Resultado</div><div class="val ${r.liquido >= 0 ? 'pos' : 'neg'}">${mt(r.liquido).replace(',00', '')}</div><div class="hint">${mesLabel(st.mes)}</div></div>
+      <div class="card kpi"><div class="lbl">Vendas</div><div class="val">${mt0(r.receita)}</div><div class="hint">${nV} documentos · média ${mt(nV ? r.receita / nV : 0)}</div></div>
+      <div class="card kpi good"><div class="lbl">Lucro bruto</div><div class="val">${mt0(r.bruto)}</div><div class="hint">Margem de ${pct(margem)}</div></div>
+      <div class="card kpi dark"><div class="lbl">Despesas</div><div class="val">${mt0(r.despesas)}</div><div class="hint">${despCat.length} categoria(s)</div></div>
+      <div class="card kpi ${r.liquido >= 0 ? 'good' : ''}"><div class="lbl">Resultado</div><div class="val ${r.liquido >= 0 ? 'pos' : 'neg'}">${mt0(r.liquido)}</div><div class="hint">${mesLabel(st.mes)}</div></div>
     </section>
     <section class="card"><div class="card-h"><h2>Demonstração de resultados · ${mesLabel(st.mes)}</h2><button class="btn btn-line btn-sm" id="pr">${icon('print')}Imprimir</button></div><div class="card-b flush">${tabela}</div></section>`;
   body.querySelector('#pr').addEventListener('click', () => imprimir(docRelatorio('Demonstração de resultados', mesLabel(st.mes), tabela)));
@@ -55,10 +55,10 @@ function caixa(body) {
   const hojeS = mv.filter((x) => x.data.slice(0, 10) === hoje && x.valor < 0).reduce((a, x) => a - x.valor, 0);
   const L = mv.filter((x) => !st.metodo || x.metodo === st.metodo).slice(0, 80);
   body.innerHTML = `<section class="grid g-kpi">
-      <div class="card kpi dark"><div class="lbl">Saldo total disponível</div><div class="val">${mt(saldoCaixa()).replace(',00', '')}</div><div class="hint">Caixa, carteiras móveis e banco</div></div>
-      <div class="card kpi good"><div class="lbl">Entradas de hoje</div><div class="val">${mt(hojeE).replace(',00', '')}</div><div class="hint">Vendas e recebimentos</div></div>
-      <div class="card kpi"><div class="lbl">Saídas de hoje</div><div class="val">${mt(hojeS).replace(',00', '')}</div><div class="hint">Despesas e pagamentos</div></div>
-      <div class="card kpi"><div class="lbl">Dinheiro em gaveta</div><div class="val">${mt(porMetodo[0].v).replace(',00', '')}</div><div class="hint">Inclui fundo de caixa de ${mt(db.settings.caixaInicial)}</div></div>
+      <div class="card kpi dark"><div class="lbl">Saldo total disponível</div><div class="val">${mt0(saldoCaixa())}</div><div class="hint">Caixa, carteiras móveis e banco</div></div>
+      <div class="card kpi good"><div class="lbl">Entradas de hoje</div><div class="val">${mt0(hojeE)}</div><div class="hint">Vendas e recebimentos</div></div>
+      <div class="card kpi"><div class="lbl">Saídas de hoje</div><div class="val">${mt0(hojeS)}</div><div class="hint">Despesas e pagamentos</div></div>
+      <div class="card kpi"><div class="lbl">Dinheiro em gaveta</div><div class="val">${mt0(porMetodo[0].v)}</div><div class="hint">Inclui fundo de caixa de ${mt(db.settings.caixaInicial)}</div></div>
     </section>
     <section class="grid g-main">
       <div class="card"><div class="card-h" style="flex-wrap:wrap"><h2>Movimentos</h2><select class="sel" id="met" style="width:auto"><option value="">Todas as formas</option>${METODOS.filter((m) => m !== 'Crédito').map((m) => `<option ${st.metodo === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select><button class="btn btn-line btn-sm" id="csv">${icon('download')}Exportar</button></div>

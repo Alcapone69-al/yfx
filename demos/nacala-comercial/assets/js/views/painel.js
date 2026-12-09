@@ -23,7 +23,9 @@ export default function painel(el, { go }) {
   const varV = vOntem ? ((vHoje - vOntem) / vOntem) * 100 : 0;
   const varM = resAnt.receita ? ((res.receita - resAnt.receita) / resAnt.receita) * 100 : 0;
   const serie = serieCaixa(30);
-  const chart = lineChart(serie, { labels: { ent: 'Entradas', sai: 'Saídas' } });
+  // Desenha o gráfico à largura real do ecrã, para as legendas terem tamanho legível no telemóvel.
+  const cw = Math.round(Math.max(300, Math.min(760, (el.clientWidth || 760) - (el.clientWidth < 900 ? 36 : 420))));
+  const chart = lineChart(serie, { w: cw, h: cw < 500 ? 200 : 250, labels: { ent: 'Entradas', sai: 'Saídas' } });
   const stockA = alertasStock(), valA = alertasValidade(), venc = faturasVencidas();
   const top = topProdutos(isoDate(addDays(new Date(), -29)), hoje, 1)[0];
   const ult = activeSales().slice(-7).reverse();
