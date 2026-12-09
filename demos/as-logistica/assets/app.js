@@ -17,40 +17,36 @@ void main(){
   float hz=-.02+M.y*.02+S*.10;
   float sy=uv.y-hz;
   vec3 col;
-  vec3 sky=mix(vec3(.10,.04,.035),vec3(.012,.014,.024),smoothstep(0.,.5,sy));
-  sky+=vec3(.75,.22,.08)*exp(-max(sy,0.)*16.)*.55;
+  vec3 sky=mix(vec3(.07,.012,.014),vec3(.012,.012,.014),smoothstep(0.,.5,sy));
+  sky+=vec3(.7,.03,.04)*exp(-max(sy,0.)*16.)*.5;
   vec2 sg=uv*90.;vec2 id=floor(sg);float r=h21(id);vec2 fp=fract(sg)-.5;
   sky+=step(.986,r)*smoothstep(.07,0.,length(fp))*(.45+.55*sin(T*1.7+r*50.))*smoothstep(.06,.35,sy)*.9;
-  vec2 mp=asp<1.?vec2(.30*asp,.40-S*.06):vec2(min(.34*asp,.62),.30-S*.06);
-  float d1=length(uv-mp),d2=length(uv-mp-vec2(.021,.013));
-  float moon=smoothstep(.05,.046,d1)*smoothstep(.041,.046,d2);
-  sky+=vec3(1.,.86,.62)*moon*1.3+vec3(.9,.55,.3)*exp(-d1*8.)*.10;
   col=sky;
   if(sy<0.){
     float dy=-sy;float z=1.25/dy;
     float x=uv.x*z-.00028*z*z;
     float v=1.+S*3.;
-    vec3 rd=vec3(.022,.021,.025)*(.75+.5*h21(floor(vec2(x*14.,z*3.))));
+    vec3 rd=vec3(.022,.022,.023)*(.75+.5*h21(floor(vec2(x*14.,z*3.))));
     float dash=smoothstep(.07,.04,abs(x))*step(fract(z*.06-T*v*1.1),.45);
-    rd+=vec3(.75,.68,.55)*dash*.22;
+    rd+=vec3(.75)*dash*.22;
     rd+=vec3(.55)*smoothstep(.07,0.,abs(abs(x)-3.6))*.16;
     vec3 L=vec3(0.);
-    vec3 head=vec3(1.,.9,.74),tail=vec3(1.,.07,.05);
+    vec3 head=vec3(1.),tail=vec3(1.,.04,.05);
     L+=head*(lane(x,z,-2.15,-1.,26.*v,1.)+lane(x,z,-1.45,-1.,26.*v,1.));
     L+=head*.75*(lane(x,z,-5.35,-1.,21.*v,4.3)+lane(x,z,-4.65,-1.,21.*v,4.3));
     L+=tail*(lane(x,z,1.45,1.,17.*v,2.2)+lane(x,z,2.15,1.,17.*v,2.2));
     L+=tail*.9*(lane(x,z,4.65,1.,13.*v,3.1)+lane(x,z,5.35,1.,13.*v,3.1));
     L*=smoothstep(0.,.025,dy);
     rd+=L*exp(-z*.006);
-    vec3 fog=vec3(.30,.10,.06);
+    vec3 fog=vec3(.20,.03,.035);
     col=mix(rd,fog,1.-exp(-z*.011));
-    col+=vec3(.6,.18,.07)*exp(-dy*30.)*.35;
+    col+=vec3(.6,.03,.04)*exp(-dy*30.)*.35;
   }
   for(int i=0;i<7;i++){float fi=float(i);
     vec2 p=vec2((h11(fi*1.7)*2.-1.)*asp*.55,h11(fi*5.3)*.9-.35);
     p.x+=sin(T*.07+fi)*.05;p.y+=cos(T*.05+fi*2.)*.03;
     float rr=.035+.05*h11(fi*9.1);float d=length(uv-p);
-    vec3 bc=mix(vec3(1.,.25,.12),vec3(1.,.75,.45),h11(fi*2.9));
+    vec3 bc=h11(fi*2.9)>.5?vec3(1.,.06,.07):vec3(1.);
     col+=bc*smoothstep(rr,rr*.82,d)*.045;
   }
   col*=1.-.38*dot(uv*.75,uv*.75);
