@@ -141,12 +141,20 @@ const cabProfile = (s) => {
 };
 const CAB_W = 2.36;
 
-export function buildTractor({ M, logoFlat, aniso = 8, texW = 2048, paint = 'white', livery = true, visor = 'logo' }) {
+export function buildTractor({ M, logoFlat, model = null, aniso = 8, texW = 2048, paint = 'white', livery = true, visor = 'logo' }) {
   const group = new THREE.Group();
   const { put, flush } = kit();
   const body = paint === 'white' ? M.white : M.blueCab;
 
-  // cabina + cama
+  if (model) {
+    // modelo feito no Blender (assets/tractor.glb): materiais trocados pelos PBR do site, pelo nome
+    const map = { M_Paint: body, M_Chrome: M.chrome, M_Alu: M.alu, M_Plate: M.plate, M_Glass: M.glass, M_Plastic: M.plasticDS,
+      M_Chassis: M.chassis, M_Led: M.led, M_Amber: M.amber, M_Red: M.red };
+    const m = model.clone(true);
+    m.traverse((o) => { if (o.isMesh) { o.material = map[o.material.name] || o.material; o.castShadow = o.receiveShadow = true; } });
+    group.add(m);
+  } else {
+  // cabina + cama (alternativa sem o modelo)
   put(extrude(cabProfile, CAB_W, 0.09), body);
   // capô (centro) e guarda-lamas
   put(extrude((s) => {
@@ -213,6 +221,7 @@ export function buildTractor({ M, logoFlat, aniso = 8, texW = 2048, paint = 'whi
   put(cyl(0.58, 0.1, 32), M.chassis, -2.62, 1.29, 0);        // quinta roda
   put(rb(1.0, 0.5, 0.5, 0.05), M.plastic, -0.6, 0.78, 0.0);  // caixa de baterias
   flush(group);
+  }
 
   // ===== grafismos: pintura da Trans CCM na cama (onda azul + cinzenta), logótipo e contactos na porta
   const X0 = -1.2, X1 = 2.32, Y0 = 0.94, Y1 = 4.14;
@@ -263,6 +272,11 @@ export function buildTractor({ M, logoFlat, aniso = 8, texW = 2048, paint = 'whi
       ['CELL: 87 07 31 213 / 87 30 69 190', 'Av. da Matola nº 1078 R/C', 'MAPUTO - MOÇAMBIQUE', 'NUIT: 400 209 588']
         .forEach((t2, i) => g.fillText(t2, tx, V(1.78 - i * 0.085)));
     }
+    // não pintar sobre o bisel arredondado da chapa (7,5 cm a toda a volta)
+    g.globalCompositeOperation = 'destination-out';
+    g.lineWidth = 2 * 0.08 * (w / dw); g.lineJoin = 'round';
+    g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(U(p.x), V(p.y)) : g.moveTo(U(p.x), V(p.y)))); g.closePath(); g.stroke();
+    g.globalCompositeOperation = 'source-over';
     // juntas da porta
     g.strokeStyle = 'rgba(20,24,30,.55)'; g.lineWidth = Math.max(2, w / 900);
     g.beginPath(); g.moveTo(U(1.24), V(1.04)); g.lineTo(U(1.24), V(3.2)); g.lineTo(U(1.72), V(3.2));
@@ -283,9 +297,15 @@ export function buildTractor({ M, logoFlat, aniso = 8, texW = 2048, paint = 'whi
       if (visor === 'logo') drawContain(g, logoFlat, w * 0.22, h * 0.12, w * 0.56, h * 0.76);
       else { g.fillStyle = '#fff'; g.font = '800 70px Saira, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(visor, w / 2, h / 2 + 4); }
     }, aniso);
-    const v = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.1), new THREE.MeshPhysicalMaterial({ map: vt, roughness: 0.3, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const vg = new THREE.PlaneGeometry(model ? 1.9 : 2.2, model ? 0.075 : 0.1, 24, 1);
+    if (model) { // a pala do modelo é curva: x recua para as pontas
+      const p = vg.attributes.position;
+      for (let i = 0; i < p.count; i++) { const z = -p.getX(i); p.setZ(i, -0.06 * (z / 1.18) ** 2); }
+      vg.computeVertexNormals();
+    }
+    const v = new THREE.Mesh(vg, new THREE.MeshPhysicalMaterial({ map: vt, roughness: 0.3, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
     v.rotation.set(0, HALF, 0); // virada para a frente
-    v.position.set(2.035, 3.36, 0);
+    if (model) v.position.set(2.006, 3.402, 0); else v.position.set(2.035, 3.36, 0);
     group.add(v);
   }
   // matrícula
@@ -293,7 +313,8 @@ export function buildTractor({ M, logoFlat, aniso = 8, texW = 2048, paint = 'whi
     g.fillStyle = '#f7f7f2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10);
     g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 64px Saira, sans-serif'; g.fillText('TRANS CCM', w / 2, h / 2 + 4);
   }), roughness: 0.4 }));
-  plate.position.set(4.865, 0.74, 0); plate.rotation.y = HALF;
+  if (model) plate.position.set(4.928, 0.7, 0); else plate.position.set(4.865, 0.74, 0);
+  plate.rotation.y = HALF;
   group.add(plate);
 
   // rodas: eixo da frente + tandem

@@ -7,6 +7,8 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { FinalShader } from './fx.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { materials, buildTractor, buildTrailer, buildCargo } from './truck.js';
 import { makeSky, makeEnvScene, makeGround, makeYard, makeRoad, timeOfDay } from './world.js';
 import { gsap } from 'gsap';
@@ -36,7 +38,7 @@ const fmt = (n) => n.toLocaleString('pt-PT').replace(/ |\./g, ' ');
 const T = {
   pt: {
     via: 'Passa por', other: 'Outro destino', km: (n) => `≈ ${fmt(n)} km`, toMaputo: 'Maputo',
-    miss: 'Falta preencher: ', missN: { nome: 'o seu nome', carga: 'o tipo de carga', origem: 'a origem', destino: 'o destino' },
+    miss: 'Para enviar o pedido, preencha: ', missN: { nome: 'o seu nome', carga: 'o tipo de carga', origem: 'a origem', destino: 'o destino' },
     opening: 'A abrir o WhatsApp…', hello: `Olá ${NAME}! Gostaria de pedir um transporte.`,
     L: { nome: 'Nome', empresa: 'Empresa', rota: 'Rota', km: 'Distância aprox.', carga: 'Carga', peso: 'Peso aprox.', data: 'Data', obs: 'Observações' },
     t: 't', lang: 'Mudar para inglês', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
@@ -44,7 +46,7 @@ const T = {
   },
   en: {
     via: 'Via', other: 'Other destination', km: (n) => `≈ ${n.toLocaleString('en-GB')} km`, toMaputo: 'Maputo',
-    miss: 'Please fill in: ', missN: { nome: 'your name', carga: 'the type of cargo', origem: 'the origin', destino: 'the destination' },
+    miss: 'To send the request, please fill in: ', missN: { nome: 'your name', carga: 'the type of cargo', origem: 'the origin', destino: 'the destination' },
     opening: 'Opening WhatsApp…', hello: `Hello ${NAME}! I would like to request a transport.`,
     L: { nome: 'Name', empresa: 'Company', rota: 'Route', km: 'Approx. distance', carga: 'Cargo', peso: 'Approx. weight', data: 'Date', obs: 'Notes' },
     t: 't', lang: 'Switch to Portuguese', menuOpen: 'Open menu', menuClose: 'Close menu',
@@ -333,7 +335,11 @@ async function start() {
 
   progress(0.18);
   await Promise.all([document.fonts.load('800 60px Saira'), document.fonts.load('italic 850 60px Saira')]).catch(() => {});
-  const logoFlat = await loadSVG('assets/logo-flat.svg', 2232, 732);
+  const gl = new GLTFLoader(); gl.setMeshoptDecoder(MeshoptDecoder);
+  const [logoFlat, tractorModel] = await Promise.all([
+    loadSVG('assets/logo-flat.svg', 2232, 732),
+    gl.loadAsync('assets/tractor.glb').then((g) => g.scene).catch((e) => { console.warn('modelo 3D indisponível', e); return null; }),
+  ]);
   progress(0.35);
 
   // ---------- chão, parque e estrada
@@ -347,15 +353,15 @@ async function start() {
   // ---------- frota: camião principal com reboque e carga + dois cavalos estacionados (branco e azul, como na foto)
   const M = materials();
   const rig = new THREE.Group();
-  const tractor = buildTractor({ M, logoFlat, aniso: maxAniso, texW: Q.tex / 2 });
+  const tractor = buildTractor({ M, logoFlat, model: tractorModel, aniso: maxAniso, texW: Q.tex / 2 });
   const trailer = buildTrailer({ M });
   const cargo = buildCargo({ M, aniso: maxAniso });
   trailer.group.add(cargo.group);
   rig.add(tractor.group, trailer.group);
   scene.add(rig);
-  const parkedBlue = buildTractor({ M, logoFlat, aniso: maxAniso, texW: 1024, paint: 'blue', livery: false, visor: 'ALUGUER' });
+  const parkedBlue = buildTractor({ M, logoFlat, model: tractorModel, aniso: maxAniso, texW: 1024, paint: 'blue', livery: false, visor: 'ALUGUER' });
   parkedBlue.group.position.set(0.3, 0, -4.7);
-  const parkedWhite = buildTractor({ M, logoFlat, aniso: maxAniso, texW: 1024 });
+  const parkedWhite = buildTractor({ M, logoFlat, model: tractorModel, aniso: maxAniso, texW: 1024 });
   parkedWhite.group.position.set(-0.2, 0, -9.4);
   yard.add(parkedBlue.group, parkedWhite.group);
   progress(0.6);

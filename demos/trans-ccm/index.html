@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="assets/app.js">
+<link rel="preload" href="assets/tractor.glb" as="fetch" type="model/gltf-binary" crossorigin>
 <style>
 /* ============================================================
    MARCA TRANS CCM — azul do logótipo #0000FE, anel branco e cinzento (#E6E6E8) do autocolante,
@@ -403,7 +404,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
       <div class="card">
         <span class="eyebrow reveal" data-en="What we carry">O que levamos</span>
         <h2 class="reveal" data-en="From a pallet to an industrial tank.">Da palete ao tanque industrial.</h2>
-        <p class="lead reveal" data-en="The flatbed semi-trailer takes cargo of many shapes. Scroll down and watch the trailer being loaded.">O semi-reboque de plataforma leva carga de muitas formas. Desça a página e veja o reboque a ser carregado.</p>
+        <p class="lead reveal" data-en="The flatbed semi-trailer carries cargo of many shapes and sizes. These are the four types we move most.">O semi-reboque de plataforma leva carga de várias formas e tamanhos. Estes são os quatro tipos que mais transportamos.</p>
       </div>
     </div>
   </section>
@@ -444,7 +445,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap">
       <div class="card">
         <span class="eyebrow reveal" data-en="Fleet">Frota</span>
-        <h2 class="reveal" data-en="Real trucks, with our name on the door.">Camiões a sério, com o nosso nome na porta.</h2>
+        <h2 class="reveal" data-en="Our fleet, with the Trans CCM name on the doors.">A nossa frota, com o nome Trans CCM nas portas.</h2>
         <ul class="facts reveal">
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 16V8h11v8M13 11h4l3 3v2h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="Freightliner tractor units">Cavalos mecânicos Freightliner</b><span data-en="White and blue, painted in the Trans CCM colours.">Brancos e azuis, com a pintura da Trans CCM.</span></div></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 14h20M4 14v3M20 14v3M6 10h12v4H6z"/><circle cx="16" cy="18.5" r="1.5"/><circle cx="19.5" cy="18.5" r="1.5"/></svg></span><div><b data-en="Flatbed semi-trailers">Semi-reboques de plataforma</b><span data-en="For pallets, tanks, covered cargo and crates.">Para paletes, tanques, carga com lona e caixas.</span></div></li>
@@ -458,7 +459,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
 <section class="galeria" id="galeria">
   <div class="wrap">
     <div class="gal-head">
-      <div><span class="eyebrow reveal" data-en="Photos">Fotografias</span><h2 class="reveal" data-en="The fleet, on the job.">A frota, a trabalhar.</h2></div>
+      <div><span class="eyebrow reveal" data-en="Photos">Fotografias</span><h2 class="reveal" data-en="The fleet in service.">A frota em serviço.</h2></div>
       <p class="lead reveal" data-en="Real photos of the Trans CCM trucks, in the yard and with cargo. Tap a photo to see it larger.">Fotografias reais dos camiões da Trans CCM, no parque e com carga. Toque numa foto para a ver maior.</p>
     </div>
     <div class="gallery reveal"><figure><img src="assets/frota/cavalo-lateral-s.webp" srcset="assets/frota/cavalo-lateral-s.webp 760w, assets/frota/cavalo-lateral.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/cavalo-lateral.webp" alt="Freightliner da Trans CCM com carga coberta" data-en-alt="Trans CCM Freightliner with covered cargo" loading="lazy" decoding="async"><figcaption data-en="Trans CCM Freightliner with covered cargo">Freightliner da Trans CCM com carga coberta</figcaption></figure><figure><img src="assets/frota/frota-tres-s.webp" srcset="assets/frota/frota-tres-s.webp 760w, assets/frota/frota-tres.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/frota-tres.webp" alt="Três cavalos mecânicos no parque" data-en-alt="Three tractor units in the yard" loading="lazy" decoding="async"><figcaption data-en="Three tractor units in the yard">Três cavalos mecânicos no parque</figcaption></figure><figure><img src="assets/frota/grua-tanque-s.webp" srcset="assets/frota/grua-tanque-s.webp 760w, assets/frota/grua-tanque.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/grua-tanque.webp" alt="Tanque a ser colocado no reboque com grua" data-en-alt="A tank being craned onto the trailer" loading="lazy" decoding="async"><figcaption data-en="A tank being craned onto the trailer">Tanque a ser colocado no reboque com grua</figcaption></figure><figure><img src="assets/frota/paletes-s.webp" srcset="assets/frota/paletes-s.webp 760w, assets/frota/paletes.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/paletes.webp" alt="Semi-reboque carregado com paletes" data-en-alt="Semi-trailer loaded with pallets" loading="lazy" decoding="async"><figcaption data-en="Semi-trailer loaded with pallets">Semi-reboque carregado com paletes</figcaption></figure><figure><img src="assets/frota/ligeiro-caixas-s.webp" srcset="assets/frota/ligeiro-caixas-s.webp 760w, assets/frota/ligeiro-caixas.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/ligeiro-caixas.webp" alt="Camião ligeiro com caixas de equipamento" data-en-alt="Light truck with equipment crates" loading="lazy" decoding="async"><figcaption data-en="Light truck with equipment crates">Camião ligeiro com caixas de equipamento</figcaption></figure><figure><img src="assets/frota/tanques-estrada-s.webp" srcset="assets/frota/tanques-estrada-s.webp 760w, assets/frota/tanques-estrada.webp 1600w" sizes="(max-width: 980px) 100vw, 60vw" data-full="assets/frota/tanques-estrada.webp" alt="Tanques industriais prontos para a viagem" data-en-alt="Industrial tanks ready for the trip" loading="lazy" decoding="async"><figcaption data-en="Industrial tanks ready for the trip">Tanques industriais prontos para a viagem</figcaption></figure></div>
@@ -469,8 +470,8 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
     <div class="wrap">
       <div class="card">
         <span class="eyebrow reveal" data-en="Transport request">Pedido de transporte</span>
-        <h2 class="reveal" data-en="Tell us what you need to move.">Diga-nos o que precisa de levar.</h2>
-        <p class="lead reveal" data-en="Choose the destination and the type of cargo. You will see the trip distance straight away, then send the request on WhatsApp. Trans CCM replies with the price and the date.">Escolha o destino e o tipo de carga. Vê logo a distância da viagem e envia o pedido pelo WhatsApp. A Trans CCM responde com o preço e a data.</p>
+        <h2 class="reveal" data-en="Request a transport.">Peça o seu transporte.</h2>
+        <p class="lead reveal" data-en="Choose the destination and the type of cargo to see the trip distance. Then send the request on WhatsApp and Trans CCM will reply with the price and the date.">Escolha o destino e o tipo de carga para ver a distância da viagem. Depois envie o pedido pelo WhatsApp e a Trans CCM responde com o preço e a data.</p>
         <form class="form" id="quote" novalidate>
           <div class="full"><label id="l-dest" data-en="Destination">Destino</label>
             <div class="seg-pick" id="pick" role="group" aria-labelledby="l-dest">
@@ -482,8 +483,8 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
             </div>
           </div>
           <div class="full dir" id="dir" role="group" aria-label="Sentido">
-            <button type="button" data-dir="out" aria-pressed="true" data-en="Leaving Maputo">A sair de Maputo</button>
-            <button type="button" data-dir="in" aria-pressed="false" data-en="Coming to Maputo">Com destino a Maputo</button>
+            <button type="button" data-dir="out" aria-pressed="true" data-en="From Maputo">Saída de Maputo</button>
+            <button type="button" data-dir="in" aria-pressed="false" data-en="To Maputo">Chegada a Maputo</button>
           </div>
           <div class="full other" id="other">
             <label><span data-en="From">Origem</span><input id="f-origem" autocomplete="off" placeholder="Ex.: Matola" data-en-placeholder="E.g. Matola"></label>
@@ -509,7 +510,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
             <div class="sum-meta"><span><span data-en="Distance">Distância</span>: <b id="s-km">≈ 2 430 km</b></span><span><span data-en="Cargo">Carga</span>: <b id="s-carga">—</b></span><span><span data-en="Weight">Peso</span>: <b id="s-peso">—</b></span></div>
           </div>
           <div class="full form-actions">
-            <button class="btn btn-blue" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Z"/></svg><span data-en="Send on WhatsApp">Enviar pelo WhatsApp</span></button>
+            <button class="btn btn-blue" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Z"/></svg><span data-en="Send request on WhatsApp">Enviar pedido pelo WhatsApp</span></button>
             <a class="btn btn-line" href="tel:+258870731213" data-en="Call">Ligar</a>
             <span id="f-note" role="status"></span>
           </div>
@@ -523,7 +524,7 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
       <div class="card">
         <span class="eyebrow reveal" data-en="Contact">Contactos</span>
         <h2 class="reveal" data-en="Talk to Trans CCM.">Fale com a Trans CCM.</h2>
-        <p class="lead reveal" data-en="Call us or send a message. Our office is in Maputo.">Ligue ou envie mensagem. O escritório fica em Maputo.</p>
+        <p class="lead reveal" data-en="Call or send a message. Our office is in Maputo.">Ligue ou envie uma mensagem. O escritório fica em Maputo.</p>
         <div class="cgrid reveal"><a class="ccard" href="https://wa.me/258870731213" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Z"/></svg></span><div><small>WhatsApp</small><b>87 07 31 213</b></div></a><a class="ccard" href="tel:+258870731213"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><div><small data-en="Phone">Telefone</small><b>87 07 31 213</b></div></a><a class="ccard" href="tel:+258873069190"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><div><small data-en="Phone">Telefone</small><b>87 30 69 190</b></div></a><div class="ccard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><small>NUIT</small><b>400 209 588</b></div></div><a class="ccard wide" href="https://www.google.com/maps/search/?api=1&query=Av.+da+Matola,+n.º+1078,+R/C+,+Maputo,+Moçambique" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><small data-en="Office">Escritório</small><b>Av. da Matola, n.º 1078, R/C · Maputo</b></div></a></div>
       </div>
     </div>
