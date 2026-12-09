@@ -92,13 +92,6 @@ void main(){
     col=mix(rd,fog,1.-exp(-z*.011));
     col+=vec3(.6,.03,.04)*exp(-dy*30.)*.35;
   }
-  for(int i=0;i<7;i++){float fi=float(i);
-    vec2 p=vec2((h11(fi*1.7)*2.-1.)*asp*.55,h11(fi*5.3)*.9-.35);
-    p.x+=sin(T*.07+fi)*.05;p.y+=cos(T*.05+fi*2.)*.03;
-    float rr=.035+.05*h11(fi*9.1);float d=length(uv-p);
-    vec3 bc=h11(fi*2.9)>.5?vec3(1.,.06,.07):vec3(1.);
-    col+=bc*smoothstep(rr,rr*.82,d)*.045;
-  }
   col*=1.-.38*dot(uv*.75,uv*.75);
   col=1.-exp(-col*1.7);
   col=pow(col,vec3(.92));
