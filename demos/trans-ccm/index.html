@@ -180,7 +180,10 @@ main{position:relative;z-index:2}
 .carga .ph img{width:100%;height:100%;object-fit:cover}
 .carga-head{padding-bottom:30px}
 .rotas,.pedido{background:var(--bg2)}
-.frota{min-height:88vh;background:#dfe9f7 url(assets/frota/frota-tres.webp) 70% 60%/cover no-repeat}
+.frota{min-height:88vh;background:#fff;overflow:hidden}
+.frota::after{content:"";position:absolute;top:0;right:0;bottom:0;width:56%;background:url(assets/frota/frota-tres.webp) 55% 60%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%);pointer-events:none}
+.frota .wrap{position:relative;z-index:1}
+.frota .card{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
 .contactos{background:#fff}
 .carga-head .card{max-width:560px}
 
@@ -299,7 +302,8 @@ footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwe
   .hero{align-items:flex-end;padding-top:50vh}
   .hero::after{width:100%;height:48vh;bottom:auto;top:60px;background-position:30% 50%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
   .carga[data-cargo] .card{grid-template-rows:none}
-  .frota{background-size:auto 55%;background-position:50% 0;padding-top:46vw}
+  .frota{padding-top:calc(62vw + 40px)}
+  .frota::after{width:100%;height:62vw;bottom:auto;top:0;background-position:50% 60%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
