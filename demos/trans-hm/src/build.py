@@ -52,8 +52,9 @@ for f in data['frota_fotos']:
             tiles += (f'<figure class="ph vid{cls}"><video src="assets/frota/{fn}" poster="assets/frota/{poster}" muted loop playsinline preload="none" aria-label="{cap}"></video>'
                       f'<figcaption><i class="play" aria-hidden="true"></i>{cap}</figcaption></figure>')
         else:
-            small = fn[:-4] + '-s.jpg'
-            tiles += (f'<figure class="ph{cls}"><img src="assets/frota/{small}" data-full="assets/frota/{fn}" alt="{cap}" loading="lazy" decoding="async">'
+            base = fn[:-4]
+            sizes = '(max-width:860px) 100vw, 50vw' if f.get('forma') in ('big', 'wide') else '(max-width:860px) 50vw, 25vw'
+            tiles += (f'<figure class="ph{cls}"><img src="assets/frota/{base}-s.jpg" srcset="assets/frota/{base}-s.jpg 900w, assets/frota/{base}-m.jpg 1600w" sizes="{sizes}" data-full="assets/frota/{fn}" alt="{cap}" loading="lazy" decoding="async">'
                       f'<figcaption>{cap}</figcaption></figure>')
     else:
         tiles += f'<figure class="ph empty{cls}"><div>{CAM}<span><b>Foto em breve</b>{cap}</span></div></figure>'
