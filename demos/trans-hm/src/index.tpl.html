@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=4">
+<link rel="modulepreload" href="assets/app.js?v=5">
 <link rel="preload" href="assets/truck.glb" as="fetch" type="model/gltf-binary" crossorigin>
 <style>
 /* ============================================================
@@ -197,6 +197,16 @@ input[type=date]{color-scheme:dark}
 .values{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .values li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;font-size:.92rem}
 .values b{color:var(--brand-l);font-stretch:110%}
+.vlist{grid-template-columns:1fr 1fr;gap:10px 18px}
+.vlist li{display:flex;gap:10px;align-items:baseline;font-weight:600;color:#e6ecf3;font-size:.95rem}
+.vlist li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--brand-l);transform:translateY(-1px) rotate(45deg)}
+.vlist li:last-child{grid-column:1/-1}
+.cards.c6{grid-template-columns:1fr 1fr;gap:10px}
+.cards.c6 .card{padding:15px 16px;display:grid;grid-template-columns:40px 1fr;gap:2px 13px;align-items:start}
+.cards.c6 .card .ic{grid-row:span 3;width:40px;height:40px;margin:0}
+.cards.c6 .card h3{font-size:.98rem;margin:2px 0 2px}
+.cards.c6 .card p{font-size:.84rem;line-height:1.45}
+.cards.c6 .card a{margin-top:6px}
 .values span{color:#cdd5df}
 #sobre .panel{max-width:500px}
 #sobre h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
@@ -208,8 +218,13 @@ input[type=date]{color-scheme:dark}
 .frota-head h2{margin-bottom:0}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
 .gallery .ph{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03);margin:0}
-.gallery .ph:first-child{grid-column:span 2;grid-row:span 2}
-.gallery .ph:nth-child(4),.gallery .ph:nth-child(5),.gallery .ph:nth-child(6){grid-column:span 2}
+.gallery{grid-auto-flow:dense}
+.gallery .big{grid-column:span 2;grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+.gallery .tall{grid-row:span 2}
+.gallery video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.gallery .play{display:inline-block;width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:8px}
+.gallery .vid::after{content:"VÍDEO";position:absolute;top:10px;left:10px;font-size:.64rem;font-weight:800;letter-spacing:.14em;padding:4px 8px;border-radius:6px;background:rgba(7,10,15,.6);color:#fff;backdrop-filter:blur(6px)}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
 .gallery .ph:hover img{transform:scale(1.05)}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
@@ -226,13 +241,15 @@ input[type=date]{color-scheme:dark}
 .lb-close{position:absolute;top:18px;right:18px}
 
 /* contactos */
-.contacts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:38px auto 8px;max-width:1100px;text-align:left}
+.contacts{display:grid;grid-template-columns:1fr 1fr 1.45fr 1.2fr .85fr;gap:12px;margin:38px auto 8px;max-width:1100px;text-align:left}
 .contact{display:grid;gap:6px;padding:18px;border-radius:18px;background:rgba(9,13,20,.7);border:1px solid var(--line);text-decoration:none;transition:border-color .25s,transform .25s}
 a.contact:hover{border-color:rgba(58,147,230,.55);transform:translateY(-2px)}
 .contact .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(58,147,230,.25),rgba(11,101,178,.12));color:var(--brand-l);margin-bottom:6px}
 .contact .ic svg{width:20px;height:20px}
 .contact small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.contact b{font-size:.98rem;font-weight:700;word-break:break-word}
+.contact b,.contact a{font-size:.95rem;font-weight:700;overflow-wrap:anywhere;text-decoration:none;color:#fff}
+.contact a:hover{color:var(--brand-l)}
+.contact{align-content:start}
 .contact b.tbd{color:#7d8896;font-weight:500;font-style:italic}
 .foot-contact{width:100%;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.88rem;color:var(--mute)}
 .foot-contact a{text-decoration:none}
@@ -261,11 +278,10 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
 .hero h1 em .wi{background:linear-gradient(100deg,var(--brand-l),#a9d3ff 55%,var(--brand-l));-webkit-background-clip:text;background-clip:text;color:transparent}
 .no-js .reveal,.reduced .reveal{opacity:1;transform:none}
 
-@media (max-width:1100px){.contacts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.contacts{grid-template-columns:repeat(3,1fr)}.contacts .c-email{grid-column:span 2}}
 @media (max-width:980px){
   .frota-head{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
-  .gallery .ph:nth-child(4),.gallery .ph:nth-child(5){grid-column:auto}
   .rotas .wrap{grid-template-columns:1fr}
   .rotas .panel{max-width:none}
   .mapcard{max-width:480px;width:100%;margin:0 auto}
@@ -288,6 +304,8 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   .sec.right .panel{margin-left:0}
   .cards,.points{grid-template-columns:1fr}
   .cards{gap:10px}
+  .cards.c6{grid-template-columns:1fr}
+  .vlist{grid-template-columns:1fr}
   .card{padding:16px;display:grid;grid-template-columns:42px 1fr;gap:4px 14px}
   .card .ic{margin:0;grid-row:span 3}
   form{grid-template-columns:1fr}
@@ -343,7 +361,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   <section class="sec hero" id="inicio" data-cam="hero">
     <div class="wrap">
       <div class="panel">
-        <span class="eyebrow reveal">Trans HM Lda · Moçambique</span>
+        <span class="eyebrow reveal">Trans HM Lda · Nacala-Porto, Moçambique</span>
         <h1 class="reveal">A sua carga, <em>no destino certo.</em></h1>
         <p class="lead reveal">Transporte rodoviário de mercadorias com camiões preparados, motoristas experientes e acompanhamento em cada viagem, do carregamento à entrega.</p>
         <div class="ctas reveal">
@@ -351,7 +369,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="#servicos">Os nossos serviços</a>
         </div>
-        <div class="chips reveal"><span class="chip">Carga geral</span><span class="chip">Contentores 20' e 40'</span><span class="chip">Materiais de construção</span><span class="chip">Rotas regionais</span></div>
+        <div class="chips reveal"><span class="chip">Cargas gerais</span><span class="chip">Contentores 20' e 40'</span><span class="chip">Cimento e clínquer</span><span class="chip">Adubo</span><span class="chip">Inertes</span></div>
       </div>
     </div>
     <div class="scroll-hint" aria-hidden="true">Descer<i></i></div>
@@ -364,7 +382,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
       <div class="panel glass">
         <span class="eyebrow reveal">Quem somos</span>
         <h2 class="reveal">Cada carga tratada como se fosse nossa.</h2>
-        <p class="lead reveal">A Trans HM Lda é uma empresa moçambicana de transporte rodoviário de mercadorias. Levamos a carga dos nossos clientes de norte a sul do país e até aos países vizinhos, com planeamento, segurança e comunicação em cada etapa da viagem.</p>
+        <p class="lead reveal">Fundada a 10 de Junho de 2020, com sede em Nacala-Porto, a Trans HM Lda é uma empresa moçambicana de transporte rodoviário de cargas. Com uma frota Sinotruk HOWO e uma equipa própria, transportamos cargas gerais, contentores, cimento, clínquer, adubo e inertes com segurança, eficiência e pontualidade.</p>
         <div class="tabs reveal" role="tablist" aria-label="Missão, visão e valores">
           <button role="tab" id="t-missao" aria-controls="p-missao" aria-selected="true">Missão</button>
           <button role="tab" id="t-visao" aria-controls="p-visao" aria-selected="false" tabindex="-1">Visão</button>
@@ -373,19 +391,13 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
         </div>
         <div class="tabpanels reveal">
           <div role="tabpanel" id="p-missao" aria-labelledby="t-missao">
-            <p>Transportar a carga dos nossos clientes com segurança, pontualidade e transparência, ligando empresas e mercados em Moçambique e na região.</p>
+            <p>Prestar serviços de transporte de cargas com segurança, eficiência e pontualidade, oferecendo soluções logísticas de qualidade que superem as expectativas dos nossos clientes, contribuindo para o crescimento dos seus negócios e para o desenvolvimento do país.</p>
           </div>
           <div role="tabpanel" id="p-visao" aria-labelledby="t-visao" hidden>
-            <p>Ser uma referência no transporte rodoviário de mercadorias em Moçambique, reconhecida pela confiança dos clientes e pela qualidade de cada entrega.</p>
+            <p>Ser reconhecida como uma das empresas de transporte de cargas mais confiáveis e inovadoras de Moçambique, destacando-se pela excelência operacional, compromisso com os clientes e crescimento sustentável.</p>
           </div>
           <div role="tabpanel" id="p-valores" aria-labelledby="t-valores" hidden>
-            <ul class="values">
-              <li><b>Segurança</b><span>Primeiro a carga, os motoristas e quem partilha a estrada.</span></li>
-              <li><b>Pontualidade</b><span>Cumprimos as datas que combinamos.</span></li>
-              <li><b>Transparência</b><span>Preços claros e informação honesta.</span></li>
-              <li><b>Compromisso</b><span>Cada carga tratada como se fosse nossa.</span></li>
-              <li><b>Respeito</b><span>Pelos clientes, pela equipa e pelas comunidades por onde passamos.</span></li>
-            </ul>
+            <ul class="values vlist"><li>Integridade</li><li>Segurança</li><li>Compromisso</li><li>Excelência</li><li>Responsabilidade</li><li>Inovação</li><li>Trabalho em equipa</li><li>Respeito pelos clientes e colaboradores</li></ul>
           </div>
         </div>
       </div>
@@ -397,15 +409,19 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
       <div class="panel glass">
         <span class="eyebrow reveal">Serviços</span>
         <h2 class="reveal">O que transportamos.</h2>
-        <div class="cards reveal">
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg></div>
-            <h3>Carga geral</h3><p>Paletes, caixas e mercadoria diversa, bem amarrada e protegida.</p><a href="#cotacao" data-carga="Carga geral">Pedir cotação →</a></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6.5 9v6M10 9v6M13.5 9v6M17 9v6"/></svg></div>
-            <h3>Contentores</h3><p>Contentores de 20' e 40', de e para o porto.</p><a href="#cotacao" data-carga="Contentor">Pedir cotação →</a></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-6h6v6"/></svg></div>
-            <h3>Materiais de construção</h3><p>Cimento, ferro, blocos e granel para obras e armazéns.</p><a href="#cotacao" data-carga="Materiais de construção">Pedir cotação →</a></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></div>
-            <h3>Rotas nacionais e regionais</h3><p>Viagens dentro de Moçambique e para os países vizinhos.</p><a href="#cotacao" data-carga="Rota regional">Pedir cotação →</a></div>
+        <div class="cards c6 reveal">
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg></div>
+            <h3>Cargas gerais</h3><p>Mercadoria diversa, paletes e sacaria, bem amarrada e protegida.</p><a href="#cotacao" data-carga="Cargas gerais">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6.5 9v6M10 9v6M13.5 9v6M17 9v6"/></svg></div>
+            <h3>Contentores 20' e 40'</h3><p>De e para o porto, em plataformas porta-contentores.</p><a href="#cotacao" data-carga="Contentor">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l1 16H5z"/><path d="M8 9h8M8 13h8"/></svg></div>
+            <h3>Cimento</h3><p>Cimento ensacado para obras, armazéns e revendedores.</p><a href="#cotacao" data-carga="Cimento">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18l-2-7H5z"/><path d="M7 9l2-3 3 2 3-3 2 4"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg></div>
+            <h3>Clínquer</h3><p>Transporte a granel em reboques basculantes.</p><a href="#cotacao" data-carga="Clínquer">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 7 9 5 5 5c0 4 3 6 7 6Z"/><path d="M12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5Z"/></svg></div>
+            <h3>Adubo</h3><p>Adubo em sacos ou a granel, carregado e entregue a tempo.</p><a href="#cotacao" data-carga="Adubo">Pedir cotação →</a></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M5 19l4-7 3 4 2-3 5 6"/><circle cx="16" cy="7" r="2"/></svg></div>
+            <h3>Inertes</h3><p>Areia, brita e pedra para construção e obras públicas.</p><a href="#cotacao" data-carga="Inertes">Pedir cotação →</a></div>
         </div>
       </div>
     </div>
@@ -431,11 +447,11 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
       <div class="panel glass">
         <span class="eyebrow reveal">Rotas</span>
         <h2 class="reveal">Moçambique de norte a sul.</h2>
-        <p class="lead reveal">Ligamos os principais corredores do país e as fronteiras com os países vizinhos.</p>
+        <p class="lead reveal">A partir da nossa base em Nacala-Porto, ligamos o porto, os principais corredores do país e as fronteiras com os países vizinhos.</p>
         <div class="corr reveal">
-          <div><b>Corredor de Maputo</b><span>Maputo · Ressano Garcia · África do Sul</span></div>
+          <div><b>Corredor de Nacala</b><span>Nacala-Porto · Nampula · Pemba · Malawi</span></div>
           <div><b>Corredor da Beira</b><span>Beira · Chimoio · Tete · Zimbabwe e Malawi</span></div>
-          <div><b>Corredor de Nacala</b><span>Nampula · Nacala · Pemba · Malawi</span></div>
+          <div><b>Corredor de Maputo</b><span>Maputo · Ressano Garcia · África do Sul</span></div>
         </div>
         <div class="legend reveal"><span><i></i>Cidades</span><span><i class="b"></i>Fronteiras</span></div>
       </div>
@@ -465,7 +481,7 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
         <h2 class="reveal">Compromisso em cada quilómetro.</h2>
         <div class="points reveal">
           <div><b>Pontualidade</b><span>Cumprimos as datas de carregamento e de entrega combinadas.</span></div>
-          <div><b>Carga protegida</b><span>Amarração correta e camiões revistos antes de cada viagem.</span></div>
+          <div><b>Frota própria</b><span>Cabeças-tractoras Sinotruk HOWO com plataformas, basculantes e cisternas.</span></div>
           <div><b>Contacto direto</b><span>Sabe sempre onde está a sua carga e com quem falar.</span></div>
           <div><b>Preço justo</b><span>Cotações claras, por viagem, adaptadas à sua carga.</span></div>
         </div>
@@ -482,14 +498,17 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
         <form id="quote" class="reveal" novalidate>
           <div class="f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="O seu nome" required></div>
           <div class="f"><label for="f-empresa">Empresa (opcional)</label><input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa"></div>
+          <div class="f"><label for="f-tel">Telefone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="+258 8x xxx xxxx"></div>
+          <div class="f"><label for="f-nuit">NUIT (opcional, para a factura)</label><input id="f-nuit" name="nuit" inputmode="numeric" placeholder="Número de contribuinte"></div>
+          <div class="f full"><label for="f-mail">Email (opcional)</label><input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="Para receber a factura pró-forma"></div>
           <div class="f"><label for="f-carga">Tipo de carga</label>
             <select id="f-carga" name="carga" required>
               <option value="">Escolha…</option>
-              <option>Carga geral</option><option>Contentor</option><option>Materiais de construção</option><option>Carga a granel</option><option>Rota regional</option><option>Outra</option>
+              <option>Cargas gerais</option><option>Contentor de 20'</option><option>Contentor de 40'</option><option>Cimento</option><option>Clínquer</option><option>Adubo</option><option>Inertes</option><option>Outra</option>
             </select></div>
           <div class="f"><label for="f-data">Data pretendida</label><input id="f-data" name="data" type="date"></div>
-          <div class="f"><label for="f-origem">Origem</label><input id="f-origem" name="origem" placeholder="Ex.: Maputo" required></div>
-          <div class="f"><label for="f-destino">Destino</label><input id="f-destino" name="destino" placeholder="Ex.: Beira" required></div>
+          <div class="f"><label for="f-origem">Origem</label><input id="f-origem" name="origem" placeholder="Ex.: Nacala-Porto" required></div>
+          <div class="f"><label for="f-destino">Destino</label><input id="f-destino" name="destino" placeholder="Ex.: Lichinga" required></div>
           <div class="f full"><label for="f-peso">Peso ou volume aproximado</label><input id="f-peso" name="peso" placeholder="Ex.: 30 toneladas, 1 contentor de 40'"></div>
           <div class="f full"><label for="f-obs">Observações</label><textarea id="f-obs" name="obs" placeholder="Detalhes da carga, horários, contactos…"></textarea></div>
           <div class="f-actions">
@@ -533,6 +552,6 @@ footer .credit{width:100%;display:flex;justify-content:space-between;flex-wrap:w
   </div>
 </footer>
 
-<script type="module" src="assets/app.js?v=4"></script>
+<script type="module" src="assets/app.js?v=5"></script>
 </body>
 </html>

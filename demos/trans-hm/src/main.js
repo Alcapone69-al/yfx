@@ -107,7 +107,7 @@ initMap(reduced);
   if (imgs.length && lb) {
     const big = lb.querySelector('img'), cap = lb.querySelector('figcaption');
     let idx = 0;
-    const show = (i) => { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].src; big.alt = imgs[idx].alt; cap.textContent = imgs[idx].alt; };
+    const show = (i) => { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].dataset.full || imgs[idx].src; big.alt = imgs[idx].alt; cap.textContent = imgs[idx].alt; };
     const open = (i) => { show(i); lb.hidden = false; lenis?.stop(); lb.querySelector('.lb-close').focus(); };
     const close = () => { lb.hidden = true; lenis?.start(); };
     imgs.forEach((im, i) => im.addEventListener('click', () => open(i)));
@@ -188,6 +188,13 @@ if (!reduced) {
   });
 }
 
+// vídeos da frota: tocam (sem som) só quando estão visíveis
+document.querySelectorAll('.gallery video').forEach((vd) => {
+  if (reduced) { vd.controls = true; return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { vd.preload = 'auto'; vd.play().catch(() => {}); } else vd.pause(); }, { threshold: 0.35 }).observe(vd);
+  vd.addEventListener('click', () => { vd.muted = !vd.muted; vd.closest('.ph').classList.toggle('sound', !vd.muted); });
+});
+
 // formulário → WhatsApp
 $('#quote').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -202,7 +209,7 @@ $('#quote').addEventListener('submit', (e) => {
   }
   const date = v('data') ? new Date(v('data') + 'T12:00').toLocaleDateString('pt-PT') : '';
   const lines = [`Olá ${BRAND.name}! Gostaria de pedir uma cotação.`, '',
-    'Nome: ' + v('nome'), v('empresa') && 'Empresa: ' + v('empresa'), 'Carga: ' + v('carga'),
+    'Nome: ' + v('nome'), v('empresa') && 'Empresa: ' + v('empresa'), v('nuit') && 'NUIT: ' + v('nuit'), v('tel') && 'Telefone: ' + v('tel'), v('mail') && 'Email: ' + v('mail'), 'Carga: ' + v('carga'),
     'Origem: ' + v('origem'), 'Destino: ' + v('destino'), date && 'Data: ' + date,
     v('peso') && 'Peso/volume: ' + v('peso'), v('obs') && 'Observações: ' + v('obs')].filter((x) => x !== false && x !== '');
   const text = encodeURIComponent(lines.join('\n'));

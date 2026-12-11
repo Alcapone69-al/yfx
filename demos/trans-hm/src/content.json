@@ -1,18 +1,28 @@
 {
-  "_nota": "Dados do site. Campos vazios aparecem como 'Por confirmar'. Depois de editar: python3 build.py",
+  "_nota": "Dados do site fornecidos pela Trans HM (11 Dez 2026). Depois de editar: python3 build.py",
   "contactos": {
-    "whatsapp": "",
-    "telefone": "",
-    "email": "",
-    "endereco": "",
-    "horario": ""
+    "whatsapp": ["+258 86 202 7777", "+258 84 423 8688"],
+    "telefone": ["+258 86 202 7777", "+258 84 202 7777"],
+    "email": ["transhmlda88@gmail.com", "heldermacaneta@gmail.com"],
+    "endereco": ["Nacala-Porto, Bairro Ontupaia, Parque-Nanar"],
+    "horario": ["07:00 – 17:00"]
   },
+  "localizacao": "-14.6120250,40.6877281",
+  "frota_lead": "Cabeças-tractoras Sinotruk HOWO com reboques de plataforma, basculantes, porta-contentores e cisternas.",
   "frota_fotos": [
-    {"ficheiro": "", "legenda": "Camião de frente, com o logótipo"},
-    {"ficheiro": "", "legenda": "A frota alinhada no parque"},
-    {"ficheiro": "", "legenda": "Carga a ser carregada"},
-    {"ficheiro": "", "legenda": "Camião na estrada"},
-    {"ficheiro": "", "legenda": "Motoristas e equipa"},
-    {"ficheiro": "", "legenda": "Entrega no destino"}
+    {"ficheiro": "frota-alinhada.jpg", "legenda": "A frota Sinotruk HOWO alinhada no parque", "forma": "big"},
+    {"ficheiro": "howo-parque.jpg", "legenda": "Cabeça-tractora HOWO no parque"},
+    {"ficheiro": "contentores-porto.jpg", "legenda": "Contentores no porto"},
+    {"ficheiro": "cisterna-descarga.mp4", "legenda": "Descarga de cisterna", "forma": "tall"},
+    {"ficheiro": "na-estrada.jpg", "legenda": "Em viagem"},
+    {"ficheiro": "equipa.jpg", "legenda": "A equipa Trans HM", "forma": "wide"},
+    {"ficheiro": "carregamento-sacos.jpg", "legenda": "Carregamento no armazém"},
+    {"ficheiro": "basculantes-inertes.jpg", "legenda": "Reboques basculantes", "forma": "wide"},
+    {"ficheiro": "carga-amarrada.jpg", "legenda": "Carga pesada bem amarrada", "forma": "tall"},
+    {"ficheiro": "cisterna-noite.jpg", "legenda": "Cisterna pronta a partir", "forma": "tall"},
+    {"ficheiro": "estruturas-metalicas.jpg", "legenda": "Estruturas metálicas em plataforma", "forma": "wide"},
+    {"ficheiro": "basculante-armazem.mp4", "legenda": "Basculante no armazém", "forma": "tall"},
+    {"ficheiro": "reboques-basculantes.jpg", "legenda": "Basculantes no parque"},
+    {"ficheiro": "camioes-sede.jpg", "legenda": "Camiões prontos na base"}
   ]
 }

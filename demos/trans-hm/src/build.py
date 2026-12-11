@@ -8,7 +8,7 @@ paths = re.findall(r'<path ([^>]+)/>', logo)
 classes = ['lg-blue', 'lg-road', 'lg-text', 'lg-hm']
 inner = ''.join(f'<path class="{c}" {p}/>' for c, p in zip(classes, paths))
 loader = f'<svg viewBox="{vb}" role="img" aria-label="Trans HM Lda">{inner}</svg>'
-items = ['Carga geral', 'Contentores', 'Materiais de construção', 'Carga a granel', 'Rotas regionais', 'Porta a porta']
+items = ['Cargas gerais', "Contentores de 20' e 40'", 'Cimento', 'Clínquer', 'Adubo', 'Inertes', 'Nacala-Porto']
 marquee = ''.join(f'<span>{t}<b></b></span>' for t in items)
 mapsvg = (root / 'map.svg').read_text()
 
@@ -30,31 +30,38 @@ def href(k, v):
     if k == 'whatsapp': return f'https://wa.me/{digits(v)}'
     if k == 'telefone': return f'tel:+{digits(v)}' if not v.strip().startswith('+') else f'tel:{v.replace(" ", "")}'
     if k == 'email': return f'mailto:{v}'
-    if k == 'endereco': return 'https://www.google.com/maps/search/?api=1&query=' + H.escape(v.replace(' ', '+'))
+    if k == 'endereco': return 'https://www.google.com/maps/search/?api=1&query=' + (data.get('localizacao') or H.escape(v.replace(' ', '+')))
     return None
 cards = ''
+vals = lambda k: [x.strip() for x in (C.get(k) if isinstance(C.get(k), list) else [C.get(k, '')]) if x and x.strip()]
 for k in ['whatsapp', 'telefone', 'email', 'endereco', 'horario']:
-    v = C.get(k, '').strip(); link = href(k, v)
-    val = f'<b>{H.escape(v)}</b>' if v else '<b class="tbd">Por confirmar</b>'
-    inner = f'<span class="ic">{ICON[k]}</span><small>{LABEL[k]}</small>{val}'
+    vs = vals(k)
     ext = ' target="_blank" rel="noopener"' if k in ('whatsapp', 'endereco') else ''
-    cards += f'<a class="contact" href="{link}"{ext}>{inner}</a>' if link else f'<div class="contact">{inner}</div>'
-foot = [f'<a href="{href(k, C[k])}">{H.escape(C[k])}</a>' if href(k, C[k]) else H.escape(C[k]) for k in ['telefone', 'email', 'endereco'] if C.get(k)]
+    lines = ''.join(f'<a href="{href(k, v)}"{ext}>{H.escape(v)}</a>' if href(k, v) else f'<b>{H.escape(v)}</b>' for v in vs) or '<b class="tbd">Por confirmar</b>'
+    cards += f'<div class="contact c-{k}"><span class="ic">{ICON[k]}</span><small>{LABEL[k]}</small>{lines}</div>'
+foot = [f'<a href="{href(k, vals(k)[0])}">{H.escape(vals(k)[0])}</a>' for k in ['telefone', 'email', 'endereco'] if vals(k)]
 footer_contact = f'<p class="foot-contact">{"".join(f"<span>{x}</span>" for x in foot)}</p>' if foot else ''
 CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>'
 tiles, real = '', 0
 for f in data['frota_fotos']:
-    fn, cap = f.get('ficheiro', ''), H.escape(f['legenda'])
+    fn, cap, cls = f.get('ficheiro', ''), H.escape(f['legenda']), (' ' + f['forma']) if f.get('forma') else ''
     if fn and (root / 'site/assets/frota' / fn).exists():
         real += 1
-        tiles += f'<figure class="ph"><img src="assets/frota/{fn}" alt="{cap}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
+        if fn.endswith('.mp4'):
+            poster = fn[:-4] + '.jpg'
+            tiles += (f'<figure class="ph vid{cls}"><video src="assets/frota/{fn}" poster="assets/frota/{poster}" muted loop playsinline preload="none" aria-label="{cap}"></video>'
+                      f'<figcaption><i class="play" aria-hidden="true"></i>{cap}</figcaption></figure>')
+        else:
+            small = fn[:-4] + '-s.jpg'
+            tiles += (f'<figure class="ph{cls}"><img src="assets/frota/{small}" data-full="assets/frota/{fn}" alt="{cap}" loading="lazy" decoding="async">'
+                      f'<figcaption>{cap}</figcaption></figure>')
     else:
-        tiles += f'<figure class="ph empty"><div>{CAM}<span><b>Foto em breve</b>{cap}</span></div></figure>'
-lead = 'Conheça os camiões e a equipa que transportam a sua carga.' if real else 'As fotografias reais da frota Trans HM vão aparecer aqui.'
+        tiles += f'<figure class="ph empty{cls}"><div>{CAM}<span><b>Foto em breve</b>{cap}</span></div></figure>'
+lead = H.escape(data.get('frota_lead') or 'Conheça os camiões e a equipa que transportam a sua carga.') if real else 'As fotografias reais da frota Trans HM vão aparecer aqui.'
 html = (tpl.replace('{{LOADER_LOGO}}', loader).replace('{{MARQUEE}}', marquee).replace('{{MAP_SVG}}', mapsvg)
         .replace('{{GALLERY}}', tiles).replace('{{FROTA_LEAD}}', lead).replace('{{CONTACT_CARDS}}', cards)
         .replace('{{FOOTER_CONTACT}}', footer_contact)
-        .replace('<meta name="theme-color" content="#070A0F">', f'<meta name="theme-color" content="#070A0F">\n<meta name="x-whatsapp" content="{digits(C.get("whatsapp", ""))}">'))
+        .replace('<meta name="theme-color" content="#070A0F">', f'<meta name="theme-color" content="#070A0F">\n<meta name="x-whatsapp" content="{digits((vals("whatsapp") or [""])[0])}">'))
 assert '{{' not in html
 (root / 'site/index.html').write_text(html)
 r = subprocess.run(['npx', 'esbuild', 'src/main.js', '--bundle', '--minify', '--format=esm', '--target=es2020',
